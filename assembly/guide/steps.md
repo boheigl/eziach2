@@ -31,7 +31,7 @@ Alle Teile in PETG. Die Lage auf dem Druckbett ist für die Passungen gewählt:
 - **Diskant-Deckel** flach, Oberseite nach unten, diagonal; Stützen höchstens unter den Enden der Daumenleiste.
 - **Bass-Gehäuse** stehend auf der Handfläche (die inneren Halter stehen dann auf ihren Brücken).
 - **Bass-Deckel**, **Rückdeckel** (auf seiner Innenseite) und **Spannhebel** (kopfüber auf seiner flachen Oberseite).
-- 64 **Kappen** und 64 **Kragen** für die Tasten.
+- 64 **Kappen** und 64 **Kragen** für die Tasten, davon 9 lange Kragen (13 mm) für die hintere Bassreihe.
 
 Teile: alles Gekaufte steht in `BOM.md`; Platinen: Hauptplatine, Hall-Platine Diskant, Hall-Platine Bass, Kontakt-Nutzen
 
@@ -41,7 +41,7 @@ Die vier Platinen kommen bestückt (JLCPCB). Den Kontakt-Nutzen an den Stegen au
 
 ## Tasten
 
-64 gleich aufgebaute Tasten: 46 für den Diskant, 18 für den Bass (die hintere Bassreihe mit 24 mm langer Stange). Jede Taste läuft mit einem Stahlstift in einer Bronzebuchse im Deckel; unten am Stift sitzt der Magnet, den der Hall-Sensor auf der Platinenunterseite durch die Platine hindurch misst.
+64 gleich aufgebaute Tasten: 46 für den Diskant, 18 für den Bass (die hintere Bassreihe 10 mm höher, mit langem Kragen). Jede Taste läuft mit einem Stahlstift in einer Bronzebuchse im Deckel; unten am Stift sitzt der Magnet, den der Hall-Sensor auf der Platinenunterseite durch die Platine hindurch misst.
 
 ### Die Teile einer Taste
 
@@ -52,7 +52,7 @@ cam: 25 12 1.05
 caption: Von oben: Kappe, O-Ring, Feder, Stift, Rohr im Deckel, Bronzebuchse, Anschlagscheibe, Kragen, Magnet
 ```
 
-Teile: Passstift ⌀3 × 14 (× 24); Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5; Anschlagscheibe ⌀4,5 / ⌀2,5 oder O-Ring 2,5 × 1; Magnet ⌀3 × 1 N52; Kappe und Kragen (Druck); Zweikomponenten-Epoxid, langsam
+Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5; Anschlagscheibe ⌀4,5 / ⌀2,5 oder O-Ring 2,5 × 1; Magnet ⌀3 × 1 N52; Kappe und Kragen (Druck; die hintere Bassreihe mit 13 mm langem Kragen); Zweikomponenten-Epoxid, langsam
 
 ### Stift vorbereiten, Kappe kleben
 

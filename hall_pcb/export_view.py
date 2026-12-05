@@ -73,7 +73,7 @@ if d.BOARD == "discant":
             "from the spring contacts to the ESP32 in the bass, two rows of three (J2, J3) the gauges' leads. "
             "All parts sit on the underside, so the view starts from below.")
 else:
-    lede = ("One flat board under both rows of the 18 bass keys (the back row's tubes and pins are 10 mm longer). "
+    lede = ("One flat board under both rows of the 18 bass keys (the back row's tubes and collars are 10 mm longer). "
             "A DRV5055 sensor under every key, three ADS7128 ADCs reading them, and a 5-wire bus to the ESP32's "
             "second I2C port in the bass box. All parts sit on the underside, so the view starts from below.")
 for k, v in (("__TITLE__", d.BOARD.capitalize() + " Hall Board"), ("__BOARD__", d.BOARD), ("__H1__", d.TITLE), ("__LEDE__", lede)):

@@ -60,8 +60,10 @@ board_tilt = atan(3 / 16);
 // variant A], so its top is tilted too: the skirt's lower edge keeps skirt_clear
 // from it at the lower stop on the up-slope side as well (tilt_rise below).
 // Bass back row: the board lies flat under both rows and the back row stands
-// 10 mm higher, so its spring seat, tube top and everything above rise by riser;
-// collar, magnet and step keep their place at the board [chosen].
+// 10 mm higher. Stop washer, bushing, spring seat, tube top and everything above rise
+// by riser, the collar grows by riser, and the magnet keeps its place at the board: the
+// rod is the same 3 x 14 as everywhere [given 2026-12-05: the discant's pins in the bass
+// too; a 3 x 24 rod before].
 riser = 0;
 
 /* [Cap — as the earlier contact key's] */
@@ -72,7 +74,7 @@ stroke   = 3;        // [given]
 
 /* [Plunger: a steel rod in a bronze bushing, a printed collar on its lower end] */
 rod_d    = 3;        // a stock dowel pin ISO 2338 3 h8, stainless A1 (not magnetic) [given 2026-11-21]
-rod_l0   = 14;       //   its stock length; the bass's back row (riser) 24
+rod_l0   = 14;       //   its stock length, in every key (the bass's back row too)
 bush_d   = 3;        // sintered bronze sleeve bearing, oil-impregnated: d3 x D5 x 4 [stock]
 bush_od  = 5.05;     // nominal D5, the bought ones measure 5.05 [given 2026-11-26]
 bush_l   = 4;        // [given: 4, not 3: margin when it runs dry]
@@ -83,7 +85,8 @@ rim_t    = 0.8;      // the tube's top rim over the bushing: its stop against th
 rod_clear = 0.2;     // radial, the rod above the bushing, where it does not guide
 pin_d    = rod_d;    // (the rod, as the cap and the O-ring see it)
 collar_d = 4.4;      // printed: carries magnet and stop washer, no longer guides
-collar_h = 3;        // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat)
+collar_h = 3;        // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat);
+                     //   collar_len (below) adds the bass back row's riser
 floor_gap = 0.3;     // collar above the board at the lower stop
 mu       = 0.1;      // steel in oiled sintered bronze [estimated]
 mu_dry   = 0.25;     // dry or dirty [estimated]
@@ -157,15 +160,17 @@ z_bot    = -pcb_t / 2 - cu_t;
 spring_lift = collar_h + stop_t + bush_l + rim_t - 4.5 - (cover_t - 1.2);
 z_lvl    = pcb_t / 2 + cover_t + riser + spring_lift;   // the level the shroud and skirt are reckoned from
 z_cb     = z_top + floor_gap + collar_d / 2 * tan(board_tilt) + stroke;   // collar's lower face at rest
-z_step   = z_cb + collar_h + stop_t;       // the bushing's lower face: the upper stop
+collar_len = collar_h + riser;           // the collar as printed: 13 in the bass's back row
+z_step   = z_cb + collar_len + stop_t;     // the bushing's lower face: the upper stop
 z_bush   = [z_step, z_step + bush_l];      // the bushing
-z_tt     = z_bush[1] + rim_t + riser;      // tube top: the rim over the bushing (the bass's back row: riser higher)
+z_tt     = z_bush[1] + rim_t;              // tube top: the rim over the bushing (the bass's back row: riser higher, with it)
 oring_od = oring_id + 2 * oring_cs;
 oring_out = oring_cs - oring_seat;         // O-ring below the cap's underside
 cbore_d  = oring_od + 2 * oring_gap;
 z_cu     = z_tt + oring_out + stroke;      // cap underside at rest
-rod_l    = rod_l0 + riser;                 // the pin: from the magnet up into the cap
-cap_sock = rod_l - (z_cu - z_cb - mag_seat);  // so deep in the cap: pressed and glued, it carries the spring's force
+rod_l    = rod_l0;                         // the pin: from the collar's web up into the cap
+z_rb     = z_cb + collar_len - collar_h + mag_seat;   // the rod's lower end, on the collar's floor
+cap_sock = rod_l - (z_cu - z_rb);  // so deep in the cap: pressed and glued, it carries the spring's force
 cap_h    = cap_sock + cap_roof;            // the cap grows with the pin (3.2 with the 14 mm pin; 3 with 13.8 cut from bar)
 z_ct     = z_cu + cap_h;                   // cap top at rest
 function key_cap_top() = z_ct;             // for ../discant/cover.scad (the thumb bar follows the caps)
@@ -217,7 +222,9 @@ function bz_off(h, rho) = 1000 * mag_Br * mag_V / (4 * PI) * (2 * h * h - rho * 
 b_nb     = bz_off(s_rest + mag_l / 2, pitch) - bz_off(s_rest - stroke + mag_l / 2, pitch);
 
 echo(str("plunger: rod d", rod_d, " in a bushing d", bush_d, " x D", bush_od, " x ", bush_l, " at z = ", z_bush,
-         "; collar d", collar_d, " x ", collar_h, " in d", bore_lo, "; tube d", tube_od, " up to z = ", z_tt));
+         "; collar d", collar_d, " x ", collar_len, " in d", bore_lo, "; tube d", tube_od, " up to z = ", z_tt));
+if (riser > 0) echo(str("collar: d", collar_d, " x ", collar_len, " in a bore d", bore_wide, " up to z = ", z_wide, ", then d", bore_lo, " from z = ", z_wide_lo,
+                         " (", z_step - stop_t - z_wide_lo, " under the stop washer)"));
 echo(str("guide: jams only beyond ", e_jam, " off centre, dry beyond ", e_dry, " (cap edge ", cap_d / 2, ")"));
 echo(str("spring ", l_rest, " long at rest, ", l_bot, " at the bottom; rate ", spring_k, " N/mm; ",
          f_rest / 9.81 * 1000, " g -> ", f_bot / 9.81 * 1000, " g (+", (f_bot / f_rest - 1) * 100, " %); tau ", tau_bot));
@@ -235,6 +242,8 @@ assert(tube_od <= spring_od - 2 * spring_wd - 0.5, "tube too wide for the spring
 assert((tube_od - bore_lo) / 2 >= 0.7 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.75 before 2026-11-26
 assert(z_seat >= z_seat_min - 1e-6, "spring seat too deep: the plate under it too thin");
 assert(bore_lo > collar_d + 0.4, "collar touches the lower bore");
+assert(riser == 0 || (shroud_od - bore_wide) / 2 >= 1.5, "wall round the wide bore too thin");
+assert(riser == 0 || z_wide_lo <= z_step - 2, "the wide bore runs up into the bushing's way in");
 assert(z_tt > z_seat + 1, "tube does not rise above the cover");
 assert(cbore_d <= spring_od - 2 * spring_wd, "O-ring counterbore wider than the spring's inside: the top coil loses its seat");
 assert(oring_id > bore_hi && oring_id < tube_od, "O-ring does not land on the tube's top");
@@ -277,12 +286,12 @@ module skirt() translate([0, 0, z_cu - skirt_l + dz]) difference() {
 }
 // the printed collar: magnet pocket from below, a web over it, the rod glued in from above
 module collar() translate([0, 0, z_cb + dz]) difference() {
-    cylinder(d = collar_d, h = collar_h);
+    cylinder(d = collar_d, h = collar_len);
     translate([0, 0, -0.01]) cylinder(d = mag_pocket, h = mag_l + 0.01);
-    translate([0, 0, mag_seat]) cylinder(d = rod_d, h = collar_h);
+    translate([0, 0, z_rb - z_cb]) cylinder(d = rod_d, h = collar_h);
 }
 // the steel rod: from the collar's web up into the cap
-module rod() translate([0, 0, z_cb + mag_seat + dz]) cylinder(d = rod_d, h = rod_l);
+module rod() translate([0, 0, z_rb + dz]) cylinder(d = rod_d, h = rod_l);
 module plunger() { collar(); rod(); }
 // the bushing, fixed in the tube
 module bushing() translate([0, 0, z_bush[0]]) difference() {
@@ -292,7 +301,7 @@ module bushing() translate([0, 0, z_bush[0]]) difference() {
 module magnet() translate([0, 0, z_cb + dz]) cylinder(d = mag_d, h = mag_l);
 module oring() translate([0, 0, z_cu + oring_seat - oring_cs / 2 + dz])
     rotate_extrude() translate([oring_id / 2 + oring_cs / 2, 0]) circle(d = oring_cs);
-module stop() translate([0, 0, z_cb + collar_h + dz]) difference() {
+module stop() translate([0, 0, z_cb + collar_len + dz]) difference() {
     cylinder(d = stop_od, h = stop_t);
     translate([0, 0, -1]) cylinder(d = pin_d, h = stop_t + 2);
 }
@@ -308,10 +317,23 @@ module tube_body() {
 // further up there), and a 45 deg lead-in into the seat instead of a step
 entry_c    = 0.5;
 entry_lean = (bore_lo / 2 + entry_c) * tan(board_tilt);
+// [2026-12-05] The bass's back row: its long collar reaches 13 below the stop washer, where a
+// collar glued 1 deg askew and the rod's play in the bushing move its lower end some 0.35
+// sideways, about the 0.4 gap in the bore. Below the spring seat the tube is solid out to
+// the shroud (d10.2), so the bore opens to bore_wide there, up to 1 under the seat, with a
+// 45 deg lead-in back to bore_lo for the bushing on its way up. Only the top 4 mm or so of
+// the collar run in bore_lo, close under the bushing, where it hardly moves sideways.
+bore_wide  = riser > 0 ? 6.0 : bore_lo;
+z_wide     = z_seat - 1;                                     // the wide bore's top (riser > 0)
+z_wide_lo  = z_wide + (bore_wide - bore_lo) / 2;              // its lead-in reaches bore_lo here
 module tube_cut() {
     translate([0, 0, z_top - 0.01]) cylinder(d = bore_lo, h = z_step - z_top + 0.01);
+    if (riser > 0) {
+        translate([0, 0, z_top - 0.01]) cylinder(d = bore_wide, h = z_wide - z_top + 0.01);
+        translate([0, 0, z_wide - 0.01]) cylinder(d1 = bore_wide, d2 = bore_lo, h = z_wide_lo - z_wide + 0.01);
+    }
     let(z1 = z_top + entry_lean + entry_c, z0 = z_top - entry_lean - 1)
-        translate([0, 0, z0]) cylinder(d1 = bore_lo + 2 * (z1 - z0), d2 = bore_lo, h = z1 - z0);
+        translate([0, 0, z0]) cylinder(d1 = bore_wide + 2 * (z1 - z0), d2 = bore_wide, h = z1 - z0);
     translate([0, 0, z_bush[0] - 0.01]) cylinder(d = bush_od - bush_fit, h = bush_l + 0.01);   // the bushing's seat
     translate([0, 0, z_bush[0] - 0.01]) cylinder(d1 = bore_lo, d2 = bush_od - bush_fit - 0.02, h = (bore_lo - bush_od + bush_fit) / 2 + 0.02);
     translate([0, 0, z_top]) cylinder(d = bore_hi, h = z_tt);   // through the rim

@@ -32,8 +32,10 @@ The discant's Hall key (`../switch_hall/`, `key.scad` and spec): a ground stainl
 with the magnet (⌀3 × 1 N52) below, a stock stainless spring (Misumi UY8-25) round
 the tube, an O-ring as the bottom stop and a punched washer as the rest stop; the
 board's DRV5055 senses the magnet on the key's axis. The board lies flat under both
-rows, and the back row stands 10 mm higher on a 10 mm longer rod (dowel pin 3 × 24 instead of 3 × 14);
-spring, stops and field are the same in both rows (`bass0_*`, `bass1_*`). Parts for all
+rows, and the back row stands 10 mm higher: stop washer, bushing and all above rise with it,
+the printed collar is 10 mm longer (13 instead of 3), in a bore widened to ⌀6.0 below the
+spring seat, and the rod is the same dowel pin
+3 × 14 [given 2026-12-05: the discant's pins; 3 × 24 before]; spring, stops and field are the same in both rows (`bass0_*`, `bass1_*`). Parts for all
 keys: `../BOM.md`.
 
 ## 3. Case, cover, boards (`case.scad`, `cover.scad`)

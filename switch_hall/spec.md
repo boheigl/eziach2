@@ -32,8 +32,9 @@ is above the board, and **the board has no key holes**.
   `../discant/cover.scad`) carries a fixed tube at every key, with a sintered bronze
   sleeve bearing (d3 × D5 × 4, oil-impregnated, stock; the bought ones measure D5.05
   [given 2026-11-26]) in it.
-- **Plunger:** a stock dowel pin ISO 2338 ⌀3 h8 × 14, stainless A1 (× 24 in the bass's
-  back row) [given 2026-11-21: stock lengths, no cutting], runs in the bushing; a printed collar on
+- **Plunger:** a stock dowel pin ISO 2338 ⌀3 h8 × 14, stainless A1, in every key (the
+  bass's back row too) [given 2026-11-21: stock lengths, no cutting; given 2026-12-05: the
+  discant's pins in the bass, 3 × 24 in the back row before], runs in the bushing; a printed collar on
   its lower end carries the magnet and the stop washer and touches nothing.
 - **Bushing from below, against a rim** [given 2026-11-15]: the tube's lower bore
   (⌀5.2) lets the bushing slide in from below; it is pressed into its seat (⌀5.0) up
@@ -50,7 +51,7 @@ is above the board, and **the board has no key holes**.
 
 **Assembly of one key**, before the cover is screwed onto the board:
 
-1. Take a dowel pin 3 × 14 (3 × 24 in the bass's back row); its ends come chamfered.
+1. Take a dowel pin 3 × 14 (in every key); its ends come chamfered.
    Roughen both ends over about 3 mm (240 grit; the ground surface holds glue
    poorly) and degrease them with isopropanol; keep the middle, which runs in the
    bushing, smooth and clean.
@@ -161,10 +162,21 @@ flat.
 
 **Bass back row** [chosen]: the bass board lies flat under both rows
 (`board_tilt = 0`) and the back row stands 10 mm higher. `riser` in key.scad
-raises the spring seat, the tube top and everything above by that much; collar,
-magnet, stop washer and bushing keep their place at the board. Only the rod is
-10 mm longer (3 × 24): spring, stops, field and guide are the same as in the front row
-(cap top 30.1 instead of 20.1 above the board's middle). The Makefile builds
+raises the stop washer, the bushing, the spring seat, the tube top and everything above
+by that much, and the printed collar grows by it (⌀4.4 × **13** instead of 3; the rod
+still glued 1.5 deep into its top, the magnet in its lower face); the magnet keeps its
+place at the board. So the rod is the same 3 × 14 as everywhere [given 2026-12-05; it was
+3 × 24, with collar, washer and bushing at the board], and everything from the stop washer
+up is the front row's key, 10 mm higher; spring, stops, field and guide are the same
+(cap top 30.1 instead of 20.1 above the board's middle). Taking such a key apart works
+the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14 mm under
+the bushing, so a collar glued 1° askew (0.23 mm) and the rod's play in the bushing
+(about 0.1 mm there [estimated]) take up most of the 0.4 mm gap of the ⌀5.2 bore. Below
+the spring seat the tube is solid out to the shroud (⌀10.2), so the bore opens to **⌀6.0**
+there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 12.8), with a 45° lead-in back to
+⌀5.2 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
+in ⌀5.2, where they hardly move sideways. The discant's and the bass's front row's 3 mm
+collars hang only 4 mm under the bushing (about 0.08 mm sideways) and keep ⌀5.2. Only part that differs: 9 long collars. The Makefile builds
 both rows as `bass0_*` / `bass1_*`.
 
 | | z | |

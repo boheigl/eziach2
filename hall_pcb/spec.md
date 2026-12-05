@@ -269,7 +269,7 @@ JLCPCB/LCSC part numbers: `LCSC` in `design.py`, into the schematic and the BOM
 - **Flat, not tilted** [chosen]. The back row stands 10 mm higher; a board in
   that slope would be tilted 32°, and the collar would have to stop 1.4 mm
   earlier. Instead the board lies flat under both rows, and the back row's tubes
-  and pins are 10 mm longer. Spring, stops and the magnet's distance to the sensor
+  and collars are 10 mm longer (the rods the same 3 × 14). Spring, stops and the magnet's distance to the sensor
   stay the same, so all keys behave alike (`riser` in ../switch_hall/key.scad).
 - **Outline:** a parallelogram 176 × 32 mm, both ends slanting with the rows'
   10 mm offset, 8 mm beyond the outer keys.

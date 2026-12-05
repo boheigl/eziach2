@@ -13,9 +13,10 @@ cap_top  = [11, 21];             // cap tops at rest: the example's short and ta
 
 // --- the keys: ../switch_hall/ (Hall sensor, spring under the cap) [given 2026-11-13], on
 // one Hall-sensor board under both rows (../hall_pcb/bass/), lying flat (key.scad with
-// board_tilt = 0). The back row's spring seat, tube top and all above it stand
-// key_riser higher (key.scad riser), so its caps reach the example's 21 with the same
-// board; collar, magnet and sensor keep their place at the board.
+// board_tilt = 0). The back row's stop washer, bushing, spring seat, tube top and all
+// above stand key_riser higher (key.scad riser), so its caps reach the example's 21 with
+// the same board and the same 3 x 14 rod; its collar is key_riser longer, magnet and
+// sensor keep their place at the board.
 key_top   = 17.135;              // key.scad, board_tilt = 0: cap top over the board's middle (with the 4 mm bronze bushing)
 key_riser = 10;
 assert(abs(cap_top[1] - cap_top[0] - key_riser) < 1e-6, "the back row's riser must match the caps");

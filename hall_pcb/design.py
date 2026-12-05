@@ -65,7 +65,7 @@ if BOARD == "discant":
 else:
     # --- bass: 2 x 9 keys, as ../bass/layout.scad: front row x = -80 .. 80 at y = 0,
     # back row x = -70 .. 90 at y = 14 [given 2026-11-21, was 16] and 10 mm higher. The board is flat under both
-    # rows [chosen]: the back row's tubes and pins are 10 mm longer, so the sensor sees
+    # rows [chosen]: the back row's tubes and collars are 10 mm longer, so the sensor sees
     # the same magnet travel and nothing is tilted.
     STAIR = (10, 14, 0)
     ROWS = 2
