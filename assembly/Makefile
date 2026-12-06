@@ -21,9 +21,9 @@ all: $(B)/view3d.html $(B)/guide.html
 
 # the discant's pieces come in as its built STLs
 D_STL := $(wildcard ../build/discant/*.stl)
-# layout.scad includes the bass board's data: when it changes, the discant's place in
-# the bass changes too [2026-12-06: the pieces stayed stale]
-$(PIECES): $(B)/%.stl: assembly.scad ../bass/link.scad ../bass/layout.scad ../hall_pcb/bass/board.scad $(D_STL) | parts
+# layout.scad includes the bass board's data and the inserts' sizes: when they change, the
+# discant's place in the bass changes too [2026-12-06: the pieces stayed stale]
+$(PIECES): $(B)/%.stl: assembly.scad ../bass/link.scad ../bass/layout.scad ../hall_pcb/bass/board.scad ../insert.scad $(D_STL) | parts
 	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' $<
 
 parts:

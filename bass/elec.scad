@@ -30,8 +30,8 @@
 // straight down into it, run along under the strap bar's block and down beside the
 // battery to the bottom, and beside the first bundle to the main board.
 //
-// The main board lies flat against the front wall's inside (0.47 above it), on three
-// pads with M2 pilots into the front wall, placed clear of the former hand plate recess; with the
+// The main board lies flat against the front wall's inside (pad_h above it), on three
+// pads with M2 inserts (../insert.scad) [2026-12-06: 0.47 pads with ⌀1.7 pilots before]; with the
 // back cover off they are screwed from the back. The power board goes in 2 mm to the
 // left of its place and slides right, its socket into the port.
 //
@@ -43,7 +43,11 @@ use <link.scad>
 use <../strands.scad>
 
 pcb_tk  = 1.0;
-brd_y   = [plate_y[1] + 0.47, plate_y[1] + 0.47 + pcb_tk];   // -9.03 .. -8.03
+// the pads: as high as the insert's hole needs, front wall and pad together, with skin_t left
+// to the hand's face [2026-12-06: 1.1; 0.47 before, under ⌀1.7 pilots 2 deep]
+skin_t  = 0.8;
+pad_h   = max(0.47, ins_hole + skin_t - (plate_y[1] - plate_y[0]));
+brd_y   = [plate_y[1] + pad_h, plate_y[1] + pad_h + pcb_tk];   // -8.4 .. -7.4
 pwr_x   = [box_x[1] - 2.45 - 45.5, box_x[1] - 2.45]; pwr_z = [-125.8, -92.8] + [ez, ez];   // main board: against the +x wall, under the strap's bar, the outer rib notched over it
 // USB-C receptacle, top mount at the board's edge, its mouth 0.2 inside the wall's face
 usb     = [7.35, 8.94, 3.26];               // along x (plugging), z, y
@@ -104,7 +108,7 @@ jack_u1_x  = mx([for (p = main_parts) if (p[0] == "U1") p][0][1]);   // 81.75
 jack_slide = jack_thr[1] + 0.3;
 assert(jack_x0 - jack_slide >= jack_u1_x + 0.3, str("the jack's lugs hit U1 as it goes in: ", jack_x0 - jack_slide));
 jack_bump_x0 = jack_x0 - 0.8 - 1.6 - jack_slide;
-pad_d   = 4.5;
+pad_d   = ins_boss;   // round the insert; the board's side on them carries no parts, its nearest plated pad (P15) 3.26 from a hole's middle [2026-12-06: 4.5]
 
 module bx(x, y, z) translate([x[0], y[0], z[0]]) cube([x[1] - x[0], y[1] - y[0], z[1] - z[0]]);
 
@@ -128,7 +132,7 @@ module power_board() {
     translate([usb_x1 - usb[0], usb_yc, usb_z]) rotate([0, 90, 0]) linear_extrude(usb[0])
         offset(r = 1.2) offset(delta = -1.2) square([usb[1], usb[2]], center = true);
 }
-// cut from the case: the port and the light through the +x side wall; the pilots
+// cut from the case: the port and the light through the +x side wall; the inserts' holes
 module elec_cuts() {
     translate([box_x[1] - 3, usb_yc, usb_z]) rotate([0, 90, 0]) linear_extrude(4)
         offset(r = 1.2) offset(delta = -1.2) square([usb[1] + 0.5, usb[2] + 0.5], center = true);
@@ -139,7 +143,7 @@ module elec_cuts() {
     bx([pwr_x[1] - 1, tab_x[1] + fit], [brd_y[0] - fit, brd_y[1] + fit], [tab_z[0] - fit, tab_z[1] + fit]);
     translate([box_x[1] - 3, brd_y[1] + led_h / 2, led_z]) rotate([0, 90, 0]) cylinder(d = 1.6, h = 4, $fn = 16);
     jack_cuts();
-    for (p = pilots) translate([p[0], plate_y[1] - 2.0, p[1]]) rotate([-90, 0, 0]) cylinder(d = 1.7, h = 3, $fn = 16);
+    for (p = pilots) translate([p[0], brd_y[0] - ins_hole, p[1]]) rotate([-90, 0, 0]) cylinder(d = ins_d, h = ins_hole + 0.01, $fn = 24);   // the inserts' holes
 }
 // the jack: lugs, body, flange inside; thread through the wall; the nut outside
 // the lugs as drawn [rev B], in the angle the wires are drawn for (jack_lug): tip and ring
@@ -213,9 +217,10 @@ module jack_wall_zone() translate([jack_x1, -50, jack_z - jack_bump_r - 1]) cube
 module main_board_room() translate([pwr_x[0] - 1, plate_y[1] - 1, pwr_z[0] - 1]) cube([pwr_x[1] - pwr_x[0] + 2, 20, pwr_z[1] - pwr_z[0] + 2]);
 // added to the case: the boards' pads
 module elec_pads() for (p = pilots) difference() {
-    translate([p[0], plate_y[1] - 0.01, p[1]]) rotate([-90, 0, 0]) cylinder(d = pad_d, h = 0.48, $fn = 24);
-    translate([p[0], plate_y[1] - 2.0, p[1]]) rotate([-90, 0, 0]) cylinder(d = 1.7, h = 3, $fn = 16);
+    translate([p[0], plate_y[1] - 0.01, p[1]]) rotate([-90, 0, 0]) cylinder(d = pad_d, h = pad_h + 0.01, $fn = 32);
+    translate([p[0], brd_y[0] - ins_hole, p[1]]) rotate([-90, 0, 0]) cylinder(d = ins_d, h = ins_hole + 0.01, $fn = 24);
 }
+assert(brd_y[0] - ins_hole - plate_y[0] >= skin_t - 1e-6, "too little wall between the main board's inserts and the hand's face");
 
 module elec() { power_board(); }   // the contacts' spring pins: link.scad, contact_pins()
 

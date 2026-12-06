@@ -23,7 +23,8 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Part | Count | |
 |---|---|---|
 | Housing (with the outer holders, the contacts' boss and the shoulder strap's eyes), cover | 1 + 1 | printed |
-| Countersunk screw M2 × 6, **brass**, DIN 965 CuZn | 27 | **ordered 2026-11-26**; cover through the board into the housing |
+| Countersunk screw M2 × 6, **brass**, DIN 965 CuZn | 27 | **ordered 2026-11-26**; cover through the board into the housing's M2 inserts (1.9 mm of thread) |
+| **Heat-set insert M2, short** (3 long, for a ⌀3.2 hole, e.g. Ruthex or CNC Kitchen) | 45 | **to order** [open; given 2026-12-06]: 27 discant, 12 bass key board, 3 back cover, 3 main board; buy about 60; `insert.scad` [unverified: the hole the bought ones want, ⌀3.2 assumed] |
 | Hall board, discant (assembled) | 1 | `hall_pcb/discant` |
 | Pad board | 1 | half of the contacts' panel, `contact_pcb` |
 | Shoulder strap for the right shoulder, with a carabiner at each end (wire up to 4 mm, gate 6 mm or more) | 1 | **swivel carabiners ordered 2026-11-26** (wire ≤ 4, gate ≥ 6 to check on arrival); the strap in stock [given 2026-11-26]; clipped into the housing's eyes, `discant/spec.md` §2 |
@@ -51,9 +52,9 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Case (with inner holders, the cam's shoes and lugs, contacts' block), cover, back cover, cam lever | 1 + 1 + 1 + 1 | printed, PETG; the lever upside down |
 | Cam lever's axle ⌀2 × 73, **silver steel** (hardened, e.g. 115CrV3 h8) | 1 | **ordered 2026-11-26**; bar stock, cut to length, through the four lugs and the lever; soft stainless bends [estimate, `assembly/spec.md` Latches] |
 | Grub screw **M2 × 3**, ISO 4026, flat point | 2 | **ordered 2026-11-26**; in the cams' shoes (tapped M2), sets the clamping force |
-| Countersunk screw **M2 × 6**, DIN 965, brass (as the discant's) | 12 | **ordered 2026-11-26**; cover (2.4) and board (1.67) into ⌀1.7 pilots in the case: 1.9 mm of thread, the tip 0.5 above the pilot's end; × 8 would be too long |
-| Countersunk screw M2 × 6, DIN 965 | 3 | **ordered 2026-11-26**; back cover |
-| Pan head screw **M2 × 3**, ISO 7045, stainless A2 | 3 | **ordered 2026-11-26**; main board: board (1.0) and pad (0.47) into ⌀1.7 pilots 2 mm into the front wall: 2.0 mm of thread, the tip 0.5 above the pilot's end, 1 mm of wall left to the hand's face; × 4 would go too deep. Head ⌀4 × 1.6 in the ⌀4.4 copper keepout, 3.5 short of the back cover |
+| Countersunk screw **M2 × 6**, DIN 965, brass (as the discant's) | 12 | **ordered 2026-11-26**; cover (2.4) and board (1.67) into the deck's M2 inserts: 1.9 mm of thread |
+| Countersunk screw M2 × 6, DIN 965 | 3 | **ordered 2026-11-26**; back cover, into the pillars' M2 inserts |
+| Pan head screw **M2 × 4**, ISO 7045, stainless A2 | 3 | **to order** [open; 2026-12-06]; main board: through the board (1.0) into the M2 inserts in the front wall's 1.1 pads: 3 mm of thread. Head ⌀4 × 1.6 in the ⌀4.4 copper keepout, 2.9 short of the back cover. (The 3 × M2 × 3 ordered 2026-11-26 are too short now: 2 mm into the insert) |
 | LiPo cell 1S, pouch 606090, 4000 mAh, with PCM and 10k NTC, 3 wires (e.g. DNK606090; 92 × 60 × 6.0 with the PCM) | 1 | [checked 2026-11-15: datasheet] |
 | or: the same cell with 2 wires (e.g. EREMIT 606090), and Kapton tape | 1 | **ordered 2026-11-26** (the Kapton tape bought); variant, `bass/spec.md`; no 3-wire cell found [2026-11-26], so this one |
 | NTC **MF52-103, B 3950** (10 kΩ at 25 °C, epoxy bead ⌀2–2.5), for the 2-wire cell | 1 | **ordered 2026-11-26**; chosen 2026-11-26; taped to the cell's top edge (`bass/spec.md`, variant). B 3950 instead of the design's 3435: the charger's TS window moves from 0 … 50 °C to about 4 … 46 °C (computed), inside the cell's 0 … 45 °C |
@@ -78,6 +79,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 |---|---|---|
 | Tap **M6 × 0.75** (fine) | the jack's hole in the bass's side wall (⌀5.3 printed) | **bought 2026-11-26** |
 | Tap **M2** | the cams' shoes (⌀1.6), for the M2 × 3 grub screws | **bought 2026-11-26** |
+| Soldering iron with an M2 insert tip (or a fine conical tip), about 220 °C for PETG | the M2 inserts | the M3 ones need their own tip |
 | Drill ⌀5.2 | to ream the keys' bushing bore, only if the bushings do not go in | if needed |
 | Hex keys 0.9 and 1.5 mm | the M2 and M3 grub screws | |
 | Multimeter with continuity tester | the battery's polarity, the jack's lugs | |

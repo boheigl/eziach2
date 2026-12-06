@@ -53,10 +53,9 @@ include <layout.scad>
 use <link.scad>
 use <elec.scad>
 
-pilot_d  = 1.7;                  // M2 machine screws cut their own thread; over the tap drill 1.6: printed holes come out small
 ledge    = 0.8;                  // under the board's edge, inside the rim
-boss_d   = 4.4;                  // under the board at its screw holes
-floor_keep = 0.4;                // under the pilots
+boss_d   = ins_boss;             // under the board at its screw holes, round an M2 insert (../insert.scad)
+                                 //   [2026-12-06: 4.4 round a ⌀1.7 pilot the screw cut its thread in]
 plug_h   = 6.5;                  // J1's plug below the board's underside, with its wires' bend [unverified]
 
 wall     = 2;                    // sides and back
@@ -262,11 +261,15 @@ module strap_room() for (s = [-1, 1]) let(x = slot_x(s)) {
     translate([min(x[0], x[3]) - 0.5, plate_y[1] + 3.5 - 0.01, strap_z - slot_h / 2 - 1]) cube([abs(x[3] - x[0]) + 1, box_back - back_t - plate_y[1] - 3.5, slot_h + 2]);
 }
 
-// pillars for the back cover's screws, from the front wall across the cavity
+// pillars for the back cover's screws, from the front wall across the cavity; an M2 insert
+// (../insert.scad) at each one's end, the screw's tip on through it into a ⌀2.2 bore
+// [2026-12-06: a ⌀1.7 pilot 6 deep, the screw cut its thread in it]
 module pillars() for (p = cov_screws) difference() {
     translate([p[0], plate_y[1] - 0.01, p[1]]) rotate([-90, 0, 0]) cylinder(d = pillar_d, h = box_back - back_t - plate_y[1] + 0.01);
-    translate([p[0], box_back - back_t - 6, p[1]]) rotate([-90, 0, 0]) cylinder(d = pilot_d, h = 7);
+    translate([p[0], box_back - back_t - ins_hole, p[1]]) rotate([-90, 0, 0]) cylinder(d = ins_d, h = ins_hole + 1);
+    translate([p[0], box_back - back_t - 6, p[1]]) rotate([-90, 0, 0]) cylinder(d = 2.2, h = 7);
 }
+assert(pillar_d - ins_d >= 2 * 1.2, "the pillars' wall round the insert too thin");
 // BACK COVER [given: inside, on the side away from the hand]: the back wall from the
 // strip up to the deck, with the side walls' last back_t, as one plate. It slides in from
 // the -x side along its own plane [given 2026-11-24: the deck overhangs its top edge by 27
@@ -389,7 +392,8 @@ module body() {
         difference() { translate([0, 0, w_ft]) linear_extrude(20) board2d(case_fit); tray_supports(); socket_pads(); }
         board_bodies(part_gap);
         plug_hole();
-        for (h = hall_holes) translate([h[0], h[1], z_floor + floor_keep]) cylinder(d = pilot_d, h = board_bot - z_floor);
+        // the key board's M2 inserts, from the board's underside down, flush with the bosses
+        for (h = hall_holes) translate([h[0], h[1], board_bot - ins_hole]) cylinder(d = ins_d, h = ins_hole + 0.01);
         // the stored discant's gauge ends: their pocket in the deck's underside (link.scad)
         store_pocket();
         // the contacts' wires into the box (link.scad), the charging port and its light,
@@ -448,7 +452,7 @@ if (part == "back_cover") difference() {
     }
 }
 // the back cover's screws: countersunk M2 x 6 (DIN 965, head d 3.8), flush with the back face
-// (which faces the stored discant's keys), 4.4 into the pillars' 6 deep pilots
+// (which faces the stored discant's keys), 4.4 into the pillars: through the M2 insert, the tip 1.4 past it
 csk_d = 4.0; csk_h = (csk_d - 2.2) / 2;   // 90 deg countersink: 0.9 deep, 0.7 of the 1.6 left
 module cover_screws() for (p = cov_screws) translate([p[0], box_back, p[1]]) rotate([90, 0, 0]) {
     cylinder(d1 = 3.8, d2 = 2.0, h = 0.9, $fn = 24);

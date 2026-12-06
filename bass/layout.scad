@@ -47,12 +47,14 @@ fit      = 0.3;
 // X = x, Y = y, its middle at board_mid; the tray round it as the discant's (part_gap
 // under the tallest part but the plug, case_fit and a case_wall rim)
 include <../hall_pcb/bass/board.scad>
+include <../insert.scad>
 case_fit   = 0.3;
 case_wall  = 1.2;
 case_rim   = case_fit + case_wall;
 part_gap   = 0.3;
-case_floor = 1.2;
 h_max  = max([for (q = hall_parts) if (q[0] != "J1") q[6]]);
+// as thick as the screws' M2 inserts need under the board (../insert.scad) [2026-12-06: 2.05, 1.2 before]
+case_floor = max(1.2, ins_hole + ins_keep - h_max - part_gap);
 w_ft   = board_bot - h_max - part_gap;          // the tray's floor, top (z)
 z_floor = w_ft - case_floor;                    // the deck's underside
 hx = [for (q = hall_outline) q[0]];

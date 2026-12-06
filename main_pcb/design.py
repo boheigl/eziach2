@@ -10,7 +10,7 @@ at the board's lower corner by the side wall:
     X = pwr_x[1] - x,  Y = z - pwr_z[0]       (elec.scad)
 so the USB socket, the LED and the earphone jack's hole are at X = 0, the module's antenna at the
 bottom. pos is (X, Y, rot): rot is KiCad's orientation in degrees. Every part is on
-the top; the underside lies 0.47 mm over the front wall.
+the top; the underside lies 1.1 mm over the front wall (pads with M2 inserts).
 """
 
 W, H = 45.5, 33.0                 # board outline [given: elec.scad]
@@ -259,7 +259,7 @@ part("U8", "SRV05-4", SOT236, {"1": "SDA1_C", "2": "GND", "3": "SCL1_C", "4": "I
 # pads 1.5 x 1.5 in rows at 2.0 (0.5 between pads, 0.35 between the rows invited bridges):
 # in a row 2.5 apart (1.0 between the rings), the rows 2.4 apart with the upper row shifted
 # by half a pitch, so a wire to the upper row rises between two of the lower. The wire goes
-# in from the parts' side, its end cut flush below (the underside lies 0.47 over the wall).
+# in from the parts' side, its end cut flush below (the underside lies 1.1 over the wall).
 # In groups along X from the side wall: the contacts' six (their bundle comes furthest), the
 # key board's five, the battery's four (its tail arrives first; BATP next to the fuse F1)]
 WIRE_PAD = "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"

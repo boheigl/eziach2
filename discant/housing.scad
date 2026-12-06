@@ -31,9 +31,7 @@ use <gauge_link.scad>
 fit      = case_fit;
 wall     = case_wall;
 ledge    = 0.8;      // under the board's edge, inside the rim
-boss_d   = 4.4;      // at the screw holes, under the board
-pilot_d  = 1.7;      // M2 brass machine screws (DIN 965) cut their own thread; over the tap drill 1.6: printed holes come out small
-floor_keep = 0.4;    // under the pilots
+boss_d   = ins_boss; // at the screw holes, under the board: round an M2 insert (../insert.scad) [2026-12-06: 4.4 round a ⌀1.7 pilot]
 
 $fa = 4; $fs = 0.4;
 
@@ -56,8 +54,11 @@ module supports() difference() {
     on_slab() hall_bodies(part_gap);
 }
 
+// the M2 inserts' holes, from the board's underside down [2026-12-06: ⌀1.7 pilots the screws cut
+// their thread in before]; the insert goes in from above before the board, flush with the boss
 module pilots() on_slab() for (h = hall_holes)
-    translate([h[0], h[1], w_b + floor_keep]) cylinder(d = pilot_d, h = -w_b + 1);
+    translate([h[0], h[1], -hall_t - ins_hole]) cylinder(d = ins_d, h = ins_hole + 0.01);
+assert(-hall_t - ins_hole - w_b >= ins_keep - 1e-6, "the floor under the inserts too thin");
 
 cover_gap = 0.3;     // the gauge pad's lip over the cover plate's back edge (the case's fit)
 

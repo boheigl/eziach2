@@ -53,7 +53,7 @@ keys: `../BOM.md`.
   where the gauges sit [given: integrated]. Its sides are
   straight and flush with the deck's ends: deck and box are **one rectangular block,
   211 mm wide** [given 2026-11-14: a rectangular footprint, replacing the sides that
-  slanted in along the stored discant's ends], set by the strap's slots. It reaches 9.8 mm below the hand plate (z −141.0) [given: room for the stored discant's travel, then for the socket's latch, then for the inner holders' thicker walls; then 2.1 mm for the latches' lugs and rod, 2026-11-15]. Vertical edges rounded (r 4); the cover follows them. The
+  slanted in along the stored discant's ends], set by the strap's slots. It reaches 10.65 mm below the hand plate (z −141.8) [given: room for the stored discant's travel, then for the socket's latch, then for the inner holders' thicker walls; then 2.1 mm for the latches' lugs and rod, 2026-11-15; then 0.85 for the deck's thicker floor, from which the stored discant hangs, 2026-12-06: 9.8, z −141.0 before]. Vertical edges rounded (r 4); the cover follows them. The
   front wall is 3 mm thick; the hand plate is its flat face [given 2026-11-15: no
   recess; it was 1 mm deep with rounded corners (r 6)]; the front caps keep 2 mm from
   the wall's inner face [given: ≥ 2 mm].
@@ -103,8 +103,10 @@ keys: `../BOM.md`.
   take what passes a set force (`../assembly/spec.md`, Overload stops).
 - **Deck** [given 2026-11-13: one Hall-sensor board, the cases as small as possible]: a
   thin tray round the flat board, as the discant's (`../discant/spec.md` §2): a rim up to
-  the board's top, a floor 0.3 under the parts, a ledge along the board's edge and a boss
-  at each screw hole under it, M2 pilots for the cover's screws. The keys stand entirely
+  the board's top, a floor 0.3 under the parts, a ledge along the board's edge and a ⌀6 boss
+  at each screw hole under it with an M2 heat-set insert for the cover's screws
+  (`../insert.scad`; the nearest part's courtyard, R11, 3.5 from a hole's middle); the floor
+  2.05 thick for them [2026-12-06: ⌀4.4 bosses with ⌀1.7 pilots and a 1.2 floor before]. The keys stand entirely
   above the board, in the cover (`cover.scad`). J1 and its plug go straight down through
   the tray's floor into the box. The front wall ends at the board's top; the cover
   reaches over it to the hand's face, flush with the hand plate's top.
@@ -135,8 +137,9 @@ keys: `../BOM.md`.
   inner face.
   **Top: three M2 × 6 countersunk screws** (DIN 965, modelled: `cover_screws.stl`) at z −21
   (x −45, 0, 45), above the stored discant's caps, flush in 90° countersinks (⌀4.0, 0.9
-  deep, 0.7 of the plate left under them), 4.4 mm into ⌀1.7 pilots in pillars from the
-  front wall.
+  deep, 0.7 of the plate left under them), 4.4 mm into the pillars from the front wall
+  (⌀6): through an M2 heat-set insert at each pillar's end, the tip 1.4 past it in a ⌀2.2
+  bore [2026-12-06: ⌀1.7 pilots before].
   **Under the cover nothing hangs below the split** (it would drag along the whole strip):
   through the jack's bulge, outside the plate, the split runs level at z −128.6, the
   bulge's part below it is the case's (a trough the jack lies in, see the jack below); the piece of strip in front of the main board's lowest
@@ -152,12 +155,17 @@ keys: `../BOM.md`.
   steps from 0.3 to 230 mm it is clear of case, mount, battery, electronics, wires and the
   jack in place; clear of the played discant's link.
   Assembly with it off: battery, the main board (screwed from the back into the front
-  wall's pilots; it goes in 2 mm to the left and slides right into the
+  wall's inserts; it goes in 2 mm to the left and slides right into the
   port), the key board's bus wires from J1 and the contacts' wires, all in reach. Screws
-  [chosen 2026-11-15]: main board 3 × M2 × 3 pan head (ISO 7045, A2): through board
-  (1.0) and pad (0.47), 2.0 mm into the 2 mm pilots in the 3 mm front wall, 1 mm left to
-  the hand's face; the key board 12 × M2 × 6 countersunk brass (DIN 965), 1.9 mm into
-  the case as on the discant.
+  [chosen 2026-11-15; inserts 2026-12-06]: main board 3 × M2 × 4 pan head (ISO 7045, A2):
+  through the board (1.0) into M2 heat-set inserts in ⌀6 pads 1.1 high on the 3 mm front
+  wall, 3 mm of thread, 0.8 of wall left under the insert's hole to the hand's face (the
+  pads were 0.47 with ⌀1.7 pilots and M2 × 3 before; the board lies 0.63 further back, the
+  USB port, its light and the jack with it); the key board 12 × M2 × 6 countersunk brass
+  (DIN 965) into inserts as on the discant. Every M2 screw now goes into an insert
+  (`../insert.scad`) [given 2026-12-06], so opening the bass again and again no longer
+  wears the plastic; only the cams' M2 grub screws stay in tapped holes (the shoe, 4.6
+  high, has no room for an insert, and they are set once).
   **Fit to the case** [given 2026-11-21: it was cut from the same body, 0 all round]:
   `cov_gap` = 0.3 where its edges meet the case (the ramp and strip below, the deck above,
   round the jack's bulge and wall), normal to the faces, and clear of the mount. It rests
@@ -264,7 +272,7 @@ keys: `../BOM.md`.
   - **No key electronics in the box:** the bass's Hall-sensor board reads its own keys
     (`../hall_pcb/bass/`); only its bus comes down, from J1 (JST SH, the plug from below)
     straight into the box to the main board.
-  The main board lies on the front wall's inside on three pads with M2 pilots,
+  The main board lies on the front wall's inside on three pads with M2 inserts,
   screwed from the back with the back cover off. Its lowest screw lies below the cover's
   bottom edge, behind the case's strip: a ⌀4.0 hole in the strip in front of it lets a
   screwdriver reach it [given 2026-11-15: all screws reachable].

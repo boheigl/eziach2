@@ -273,6 +273,10 @@ caption: Die Klinke über der Hauptplatine, die Drähte zu P19–P21
 
 ## Diskant
 
+### Gewindeeinsätze der Platinendome
+
+In jeden der 27 Dome unter der Platine einen **M2-Gewindeeinsatz** (kurz, 3 mm, für ein ⌀3,2-Loch) von oben mit dem Lötkolben einschmelzen (etwa 220 °C, M2-Spitze oder feine Kegelspitze), gerade und bündig mit der Domoberkante. Vor dem Aufsetzen der Platine prüfen, dass kein Einsatz übersteht: Sonst liegt die Platine nicht auf. Die Wanne dabei flach auf den Tisch legen.
+
 ### Gewindeeinsätze der Überlaststopps
 
 In die beiden Zungen außen an den Messplatten-Haltern je einen M3-Gewindeeinsatz (⌀4,0, 4 lang) von unten mit dem Lötkolben einsetzen. Die Madenschraube M3 × 6 (S2) dreht später von unten hinein; sie wird erst im letzten Kapitel eingestellt.
@@ -331,7 +335,7 @@ caption: Die Platine in der Wanne; die Drähte kommen unter der Hinterkante hoch
 
 ### Deckel mit den Tasten aufschrauben
 
-Den Deckel mit allen 46 Tasten auf die Platine setzen und mit **27 Senkschrauben M2 × 6 aus Messing** durch Deckel und Platine in die Dome der Wanne schrauben. Mit zwei Fingern am kleinen Schraubendreher anziehen und aufhören, sobald der Kopf bündig ist: Das Gewinde im Kunststoff reißt lange vor dem Messing. Beim erneuten Öffnen jede Schraube erst zurückdrehen, bis sie in ihr Gewinde fällt.
+Den Deckel mit allen 46 Tasten auf die Platine setzen und mit **27 Senkschrauben M2 × 6 aus Messing** durch Deckel und Platine in die Dome der Wanne schrauben. Sie greifen in die Gewindeeinsätze. Mit zwei Fingern am kleinen Schraubendreher anziehen, bis der Kopf bündig ist; Messing auf Messing, also nicht mit Gewalt. Öffnen und wieder Schließen schadet dem Gewinde nicht.
 
 ```view
 frame: discant
@@ -350,6 +354,10 @@ Zum Schluss den Schultergurt mit seinen Karabinern in die beiden Ösen unten an 
 1. Das Loch für die Klinke (⌀5,3 gedruckt) mit **M6 × 0,75** (Feingewinde) nachschneiden.
 2. In den Boden jedes Blocks neben den inneren Haltern einen M3-Gewindeeinsatz von unten einsetzen; dort sitzt später die Madenschraube M3 × 4 (S1).
 3. In die beiden Druckschuhe der Klemmung je eine Madenschraube **M2 × 3** eindrehen (Gewinde M2 vorher schneiden). Sie stellen später die Klemmkraft ein.
+4. **M2-Gewindeeinsätze** (kurz, 3 mm, ⌀3,2-Loch) einschmelzen, jeweils gerade und bündig:
+   - 12 in die Dome unter der Tastenplatine, von oben;
+   - 3 in die Enden der Pfeiler für den Rückdeckel, von hinten;
+   - 3 in die Pads der Hauptplatine an der Vorderwand, von hinten. Dahinter ist die Wand nur 0,8 mm dick: das Gehäuse dabei mit der Handfläche flach auf den Tisch legen und nicht nachdrücken, wenn der Einsatz bündig ist.
 
 ```view
 frame: bass
@@ -394,7 +402,7 @@ caption: Die Hauptplatine unten rechts und die Drähte, wie sie im Kasten liegen
 
 ### Hauptplatine einbauen
 
-Rückdeckel und Akku sind noch draußen. Die Platine 2 mm links von ihrem Platz einsetzen und nach rechts in die USB-Öffnung schieben. Mit **3 Linsenschrauben M2 × 3** an die Vorderwand schrauben; die unterste erreicht man durch das ⌀4-Loch in der Leiste. Den Akku-Schwanz unten vorn entlang, links an der Platine hoch und durch die Kerbe der Rippe über dem Netzteilbereich ins Feld darüber legen.
+Rückdeckel und Akku sind noch draußen. Die Platine 2 mm links von ihrem Platz einsetzen und nach rechts in die USB-Öffnung schieben. Mit **3 Linsenschrauben M2 × 4** in die Gewindeeinsätze der Vorderwand schrauben; die unterste erreicht man durch das ⌀4-Loch in der Leiste. Den Akku-Schwanz unten vorn entlang, links an der Platine hoch und durch die Kerbe der Rippe über dem Netzteilbereich ins Feld darüber legen.
 
 ```view
 frame: bass
@@ -481,7 +489,7 @@ caption: Der Akku zwischen Vorderwand und Rückdeckel, Stecker rechts oben
 
 ### Rückdeckel
 
-Den Rückdeckel von links (−x) in seiner Ebene einschieben, bis er rechts an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M2 × 6** in die Pfeiler schrauben.
+Den Rückdeckel von links (−x) in seiner Ebene einschieben, bis er rechts an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M2 × 6** in die Gewindeeinsätze der Pfeiler schrauben.
 
 ```view
 frame: bass

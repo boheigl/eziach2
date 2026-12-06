@@ -47,16 +47,17 @@ the cover's tube, cap on top, the magnet's collar below, spring round the tube.
 `housing.scad` → `housing.stl`: **one printed tray** under the board, in the slab frame
 (`hall.scad`):
 
-- **Floor** 1.2 mm thick, its top 0.3 mm under the tallest part on the board's
-  underside [chosen]. Parts deeper than the rest stand into the floor, which is thinner
+- **Floor** 2.05 mm thick, its top 0.3 mm under the tallest part on the board's
+  underside [chosen; 2026-12-06: 2.05 for the screws' M2 inserts, 1.2 before]. Parts deeper than the rest stand into the floor, which is thinner
   under them: on this board the NAU7802 (`deep_parts`).
 - **Rim** round the board up to its top face: 0.3 mm fit, 1.2 mm wall. Its outer face
   (and the cover plate's edge) follows the board's rounded corners, R 5.5; at the two front
   corners it is filled out square under the rounding's widest point, in line with the
   thumb bar's ends (`hall.scad` `case_shape2d()`) [given 2026-11-22].
-- **What carries the board:** a ledge along its edge and a ⌀4.4 boss at every screw hole,
-  from the floor up to the board's underside, clear of the parts' bodies. The bosses
-  carry the ⌀1.7 pilots for the cover's screws (§3).
+- **What carries the board:** a ledge along its edge and a ⌀6 boss at every screw hole,
+  from the floor up to the board's underside, clear of the parts' bodies (the nearest
+  parts' courtyards, R22, R28 and U8, 3.1 from a hole's middle). The bosses carry the
+  M2 inserts for the cover's screws (§3) [2026-12-06: ⌀4.4 with ⌀1.7 pilots before].
 - **Thumb bar shelf** [given 2026-11-14: stiff enough]: along the tray's front face, at its
   bottom, a ledge 2.5 mm deep and 1.6 high. The thumb bar's back sits on it, so pressed
   down the bar bears on the tray, not only on the cover plate; pressed back, on the
@@ -70,7 +71,7 @@ the cover's tube, cap on top, the magnet's collar below, spring round the tube.
 - **Shoulder strap's eyes** [given 2026-11-22: a strap for the right shoulder, on the
   discant, on the housing's back near both ends of the rows; slots as on the bass do not
   fit; then: carabiners; both eyes pulled towards (−1, −2), the upper (−X) and the lower
-  (+X) alike, not mirrored]: the floor is 1.2 thick
+  (+X) alike, not mirrored]: the floor is 2.05 thick
   with 1.65 under the board, so nothing passes inside the tray; at the thumb bar's ends the
   first row's last caps stand right behind it. So on the tray's underside (the side to the
   body), in each front corner, a fin in the pull's plane, 4 thick, 24 long, standing 7.5
@@ -107,19 +108,22 @@ and rim, in the slab frame. Nothing of it goes below the board's top face.
 - Held by **27 M2 × 6 countersunk brass machine screws** (DIN 965 CuZn, near the
   magnets [given 2026-11-15]; heads flush in 90° countersinks ⌀4 in the cover) on the
   board's 40 mm grid (`../hall_pcb/spec.md`), through cover (2.4) and board (1.67),
-  ⌀2.2 clearance in both, into ⌀1.7 pilots in ⌀4.4 bosses of the housing. The screw
-  cuts its own thread there, about 1.9 mm deep (bosses 1.65 plus the floor; the pilot
-  stops 0.4 above the outside, M2 × 8 would go through). [chosen]
+  ⌀2.2 clearance in both, into **M2 heat-set inserts** in ⌀6 bosses of the housing
+  [given 2026-12-06: inserts instead of the screws cutting their own thread in ⌀1.7
+  pilots; the boards unchanged]. The insert (`../insert.scad`: short M2, 3 long, in a
+  ⌀3.2 hole 3.3 deep from the board's underside, 0.4 of floor under it) sits flush with
+  the boss's top; the screw reaches 1.9 mm into it, about five turns of thread. That set
+  the floor's 2.05 (1.2 before); the discant is 0.85 thicker, and its gauges' plane
+  (`w_mid`, half way through the case) 0.43 lower in it [given 2026-12-06: the discant's
+  place against the bass may change].
   - **Loads:** the springs push between seat and bushing, both in the cover, so they
     load no screw; a press pushes cover and board onto the bosses. Only the thumb
     bar's side loads (shear, spread over 27 screws) and lifting the discant by its
-    cover pull or shear them. Pull-out about 100 … 200 N per screw [estimated].
-  - **Pilot ⌀1.7, not the M2 tap drill 1.6** [given 2026-11-15]: printed holes come out
-    0.1 … 0.2 under size, and soft brass would tear in its slot cutting a full thread.
-  - **Tightening:** with two fingers on a small screwdriver, stop when the head is
-    flush; the thread in the plastic strips long before the brass breaks. When
-    reopened, turn each screw back until it drops into its thread before driving it,
-    or every assembly cuts a new one.
+    cover pull or shear them.
+  - **Inserts in first** (`../assembly/guide/steps.md`): heated into the empty housing from
+    above, flush with the bosses, before the board goes in.
+  - **Tightening:** gently, until the head is flush: brass in brass, the screw's slot is
+    the weak point. Opening and closing again no longer wears a thread in the plastic.
 
 ### 3.2 Thumb bar [given: on the −y side]
 
@@ -304,7 +308,7 @@ git history.
   slanting channel it runs across it, so none cuts across another's bend [2026-11-26: as a
   ring, then as an untwisted row, they touched where they leave the plate and at the turn].
   The NAU7802 (1.75 high) stands 0.4 into the tray's floor
-  (0.8 left under it; `hall.scad` `deep_parts`).
+  (1.65 left under it; `hall.scad` `deep_parts`).
 - **Contacts** [given: closing as the bass slides on; chosen 2026-11-15: the pad half of
   `../contact_pcb/`]: a boss on the pad between the outer holders (10 × 7 mm, to y = 83.4
   in the gauge frame) carries a 1.6 mm board, 10 × 7 mm, with six gold pads ⌀2.2, 2 × 3

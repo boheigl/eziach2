@@ -248,7 +248,10 @@ module discant_side() to_bass() {
 // [given 2026-11-14: never cut]. Measured again 2026-11-21 (the keys taller since, the
 // caps 3.2 for the 14 mm dowel pins): nearest -21.494 (the caps' tops; -18.546 was stale,
 // the caps ran 2 mm into the back cover), farthest 6.24 (the housing), lowest -15.92
-// (front_d kept at -16.47: 0.55 more over the playing mount).
+// (front_d kept at -16.47: 0.55 more over the playing mount). Measured again 2026-12-06 (the
+// housing's floor 0.85 thicker for the M2 inserts): nearest unchanged, farthest 0.85 further,
+// lowest 0.35 lower, still 0.77 above front_d; the socket's top over to_store()'s origin
+// unchanged (layout.scad store_socket_top).
 socket_e   = 8.3;                 // holder y -16.7 .. -4.2: from y -12.5 (the STEP's bottom edge of the W; the
                                   // bought cell's is -10.8, the holder kept its length) to the tongue's tip
 travel     = socket_e + 1;

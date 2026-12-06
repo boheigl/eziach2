@@ -39,10 +39,10 @@ files to `<board>/fab/` and a browser view (`export_view.py`, `<board>/viewer.ht
   staircase's ends: 8 mm beyond the outermost keys along X, 8 mm in front of row
   0 and behind row 3.
 - **Screw holes:** ⌀2.2 for M2 (cover through the board into the housing; **brass**
-  countersunk machine screws, DIN 965 CuZn, which cut their own thread in the housing's
-  ⌀1.7 pilots (over the tap drill 1.6: printed holes come out small) [given 2026-11-15: brass, not steel, near the magnets]; the pilots hold
-  only about 2.2 mm under the board, too little for heat-set inserts; tighten gently,
-  brass is soft), on a regular
+  countersunk machine screws, DIN 965 CuZn [given 2026-11-15: brass, not steel, near the
+  magnets], into M2 heat-set inserts in ⌀6 bosses under the board [given 2026-12-06: the
+  housing's floor made thicker for them, the board unchanged; they cut their own thread
+  in ⌀1.7 pilots before]; tighten gently, brass is soft), on a regular
   grid every 40 mm [given 2026-11-14]. In each gap between two rows a line of them, each
   in the middle of three keys [given 2026-11-15: half way between two keys, 9.5 from
   their axes, they came too near the keys]: two of the lower row and the upper row's key

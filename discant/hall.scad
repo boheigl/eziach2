@@ -14,6 +14,7 @@
 // ../hall_pcb/discant/board.scad, written by ../hall_pcb/export_scad.py.
 
 include <../hall_pcb/discant/board.scad>
+include <../insert.scad>
 
 stair    = [10, 16, 3];          // row k+1 relative to row k
 key_ztop = 0.835;                // board top on a key's axis, key frame (key.scad z_top)
@@ -35,13 +36,15 @@ case_fit   = 0.3;
 case_wall  = 1.2;
 case_rim   = case_fit + case_wall;   // board edge to the outer faces
 part_gap   = 0.3;
-case_floor = 1.2;
 cover_t    = 2.4;                    // [given 2026-11-14: thicker, 1.2 before]
 // parts deeper than the rest stand into the floor (housing.scad cuts round them): the
 // bass board's J1, the discant board's NAU7802
 deep_parts = ["J1", "U7"];
 function is_deep(r) = len([for (d = deep_parts) if (d == r) 1]) > 0;
 h_max = max([for (p = hall_parts) if (!is_deep(p[0])) p[6]]);
+// the floor: 1.2, or as thick as the screws' M2 inserts need under the board (../insert.scad:
+// the hole from the board's underside down, ins_keep under it) [2026-12-06: 2.05 for them, 1.2 before]
+case_floor = max(1.2, ins_hole + ins_keep - h_max - part_gap);
 w_ft  = -hall_t - h_max - part_gap;  // the floor's top (W)
 w_b   = w_ft - case_floor;           // the tray's bottom
 w_mid = (w_b + 1.2) / 2;             // the gauges' plane: the middle of the case as it was with the 1.2 cover,

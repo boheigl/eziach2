@@ -15,9 +15,9 @@ includes. The scripts come from `../hall_pcb/` and from the discant's old main b
 
 ## 1. Place and size [given: elec.scad]
 
-- **45.5 × 33 mm, 1.0 mm thick**, flat on the front wall's inside, 0.47 mm above it
-  on three pads; parts on one side only, facing the back cover. 5.1 mm from the
-  board's top to the back cover.
+- **45.5 × 33 mm, 1.0 mm thick**, flat on the front wall's inside, 1.1 mm above it
+  on three pads; parts on one side only, facing the back cover. 4.5 mm from the
+  board's top to the back cover [2026-12-06: the pads 1.1 for M2 inserts, 0.47 and 5.1 before].
 - **Board frame:** X from the board's edge at the +x side wall towards −x, Y up (the
   bass's z), seen from the parts. USB-C and charge light sit at X = 0, in the side
   wall: USB-C at Y 21.3 (z −104.5), light at Y 29.0. The earphone jack is the case's
@@ -52,9 +52,12 @@ includes. The scripts come from `../hall_pcb/` and from the discant's old main b
     the DAC run there directly). Without, the last nets found the pins shut in.
   - The router keeps 0.005 mm more than the clearance: its grid's discs fell short on
     diagonals (KiCad measured 0.1254 for 0.127).
-- **Screws:** three M2 × 3 pan head (ISO 7045, A2 [chosen 2026-11-15]; head ⌀4 × 1.6) from
-  the parts' side through the board and the 0.47 pads, 2.0 mm into ⌀1.7 pilots 2 mm deep
-  in the front wall (1 mm of wall left to the hand's face; M2 × 4 would go too deep),
+- **Screws:** three M2 × 4 pan head (ISO 7045, A2 [chosen 2026-11-15; × 4 since 2026-12-06];
+  head ⌀4 × 1.6) from the parts' side through the board into M2 heat-set inserts in ⌀6
+  pads 1.1 high on the front wall (`../bass/elec.scad`, `../insert.scad`; 0.8 of wall left
+  under the insert's hole to the hand's face) [given 2026-12-06: inserts, the board
+  unchanged; M2 × 3 into ⌀1.7 pilots through 0.47 pads before]. The pads' ⌀6 stays 0.26
+  clear of the nearest plated pad (P15). Holes at
   (4.4, 30.6), (25.0, 30.6), (22.4, 2.6). No copper on the top under the heads
   (⌀4.4). The pilots were placed clear of the hand plate's 1 mm recess (2 mm wall
   behind it); the recess is gone since [given 2026-11-15], the wall 3 mm everywhere.
@@ -202,7 +205,7 @@ which invited bridges]. The pads step 1.25 mm in X from X 1.2 to 18.7, every oth
 the upper row (Y 3.45, the lower at 1.05): within a row 2.5 apart (1.0 between the rings),
 and a wire to the upper row rises between two of the lower. The wire goes in from the
 parts' side and is soldered there; its end is cut flush below, since the underside lies
-only 0.47 over the front wall. In groups along X from the side wall:
+only 1.1 over the front wall (0.47 before 2026-12-06). In groups along X from the side wall:
 
 | pads | X | wires |
 |---|---|---|
