@@ -7,6 +7,9 @@ opens, with ../key_proto/plate.py's writer: each part lying as printed (print.sc
                                                                the bass's inner holders (the
                                                                cam's, the detent's) with one
                                                                cam lever, to try the fits first
+                                    BUILD_DIR/fit_test.3mf     the bushing's tubes and the
+                                                               screws' holes (fit_test.scad)
+Each is written when its parts are built.
 """
 import os, sys
 
@@ -18,6 +21,14 @@ HOLDER_TEST = [("holder_test", 1, [(128, 140)]),
                ("inner_detent", 1, [(148, 110)]),     # the stored position's
                ("lever_one", 1, [(108, 85)])]         # one cam with its arm, for inner_cam
 
+# [2026-12-06] the bushing's tubes (12 sizes) and the screws' holes, level and upright (fit_test.scad)
+FIT_TEST = [("tubes", 1, [(128, 140)]),
+            ("screws_h", 1, [(128, 95)]),
+            ("screws_v", 1, [(128, 75)])]
+
 if __name__ == "__main__":
     build = sys.argv[1] if len(sys.argv) > 1 else "../build/discant"
-    write_3mf(os.path.join(build, "holder_test.3mf"), HOLDER_TEST, build, "Discant holder test")
+    if os.path.exists(os.path.join(build, "print_holder_test.stl")):
+        write_3mf(os.path.join(build, "holder_test.3mf"), HOLDER_TEST, build, "Discant holder test")
+    if os.path.exists(os.path.join(build, "print_tubes.stl")):
+        write_3mf(os.path.join(build, "fit_test.3mf"), FIT_TEST, build, "Discant fit test: tubes and screws")

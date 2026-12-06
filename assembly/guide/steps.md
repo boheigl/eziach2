@@ -28,7 +28,7 @@ Die Reihenfolge: zuerst alle 64 Tasten (sie brauchen 12 h zum Aushärten), dann 
 Alle Teile in PETG. Die Lage auf dem Druckbett ist für die Passungen gewählt:
 
 - **Diskant-Gehäuse** stehend auf seiner Vorderkante, die Halter nach oben, diagonal aufs Bett; breiter Rand (8–10 mm) und ein paar Stützrippen im Slicer gegen Wackeln oben.
-- **Diskant-Deckel** flach, Oberseite nach unten, diagonal; Stützen höchstens unter den Enden der Daumenleiste.
+- **Diskant-Deckel** flach, die Platte auf dem Bett, die Rohre nach oben (sie stehen 10,6° schräg), diagonal; Stützen höchstens unter den Enden der Daumenleiste.
 - **Bass-Gehäuse** stehend auf der Handfläche (die inneren Halter stehen dann auf ihren Brücken).
 - **Bass-Deckel**, **Rückdeckel** (auf seiner Innenseite) und **Spannhebel** (kopfüber auf seiner flachen Oberseite).
 - 64 **Kappen** und 64 **Kragen** für die Tasten, davon 9 lange Kragen (13 mm) für die hintere Bassreihe.

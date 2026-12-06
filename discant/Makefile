@@ -91,10 +91,33 @@ bambu: $(B)/holder_test_x2d.3mf
 $(B)/holder_test_x2d.3mf: ../key_proto/bambu.py $(B)/holder_test.3mf
 	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) holder_test
 
+# --- fit tests [2026-12-06] (fit_test.scad, spec.md Printing): the keys' tubes with other sizes
+# of the bushing's way in (bush_slip) and its seat (bush_fit), and the screws' holes; as they
+# print. `make fit_test` writes fit_test.3mf, `make fit_test_bambu` the sliced X2D project.
+SLIPS := 0.15 0.25 0.35 0.45
+FITS  := 0.05 0 -0.05
+FIT   := $(B)/fit
+comma := ,
+TUBES := $(foreach s,$(SLIPS),$(foreach f,$(FITS),$(FIT)/tube_body_$(s)_$(f).stl $(FIT)/tube_cut_$(s)_$(f).stl))
+$(FIT)/tube_%.stl: ../switch_hall/key.scad
+	@mkdir -p $(FIT) && echo "  OPENSCAD $@" && set -- $(subst _, ,$*) && \
+	$(OPENSCAD) -q -o $@ -D "part=\"tube_$$1\"" -D bush_slip=$$2 -D bush_fit=$$3 -D fit_test=true $<
+FIT_LISTS := -D 'slips=[$(subst $(eval) ,$(comma),$(SLIPS))]' -D 'fits=[$(subst $(eval) ,$(comma),$(FITS))]'
+$(B)/print_tubes.stl: fit_test.scad hall.scad $(TUBES)
+	$(call scad,$<,-D 'part="tubes"' $(FIT_LISTS))
+$(B)/print_screws_h.stl $(B)/print_screws_v.stl: $(B)/print_%.stl: fit_test.scad
+	$(call scad,$<,-D 'part="$*"')
+fit_test: $(B)/fit_test.3mf
+$(B)/fit_test.3mf: plate.py ../key_proto/plate.py $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl
+	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
+fit_test_bambu: $(B)/fit_test_x2d.3mf
+$(B)/fit_test_x2d.3mf: ../key_proto/bambu.py $(B)/fit_test.3mf
+	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) fit_test
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean key gauge bambu
+.PHONY: all clean key gauge bambu fit_test fit_test_bambu
 .DELETE_ON_ERROR:
 
 -include $(wildcard $(B)/.deps/*.d)

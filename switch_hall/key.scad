@@ -235,11 +235,13 @@ echo(str("height: cap top ", z_ct, " .. board underside ", z_bot, " = ", z_ct - 
          "; sensor reaches ", z_bot - sens_h));
 
 assert(e_dry >= cap_d / 2, "guide too short: a press at the cap's edge can jam it once the bushing runs dry");
-assert((tube_od - (bush_od - bush_fit)) / 2 >= 0.8 - 1e-6, "tube wall too thin round the bushing");
+// the two walls round the bushing are not checked for ../discant/fit_test.scad's wider sizes
+fit_test = false;
+assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.8 - 1e-6, "tube wall too thin round the bushing");
 assert(l_bot >= spring_lmin, "spring too short at the lower stop");
 assert(l_rest < spring_l0, "spring has no preload");
 assert(tube_od <= spring_od - 2 * spring_wd - 0.5, "tube too wide for the spring");
-assert((tube_od - bore_lo) / 2 >= 0.7 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.75 before 2026-11-26
+assert(fit_test || (tube_od - bore_lo) / 2 >= 0.7 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.75 before 2026-11-26
 assert(z_seat >= z_seat_min - 1e-6, "spring seat too deep: the plate under it too thin");
 assert(bore_lo > collar_d + 0.4, "collar touches the lower bore");
 assert(riser == 0 || (shroud_od - bore_wide) / 2 >= 1.5, "wall round the wide bore too thin");

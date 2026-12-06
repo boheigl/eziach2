@@ -109,6 +109,10 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
     new, the force sign, the synth's load at full polyphony and the latency.
     `firmware/spec.md`.
 
+15b. **Fit test, tubes and screws** [2026-12-06] (`discant/`: `make fit_test_bambu`): which way
+     in and seat take the bushing, which pilot or insert hole holds; then the sizes into
+     `key.scad`, `pilot_d` or `insert.scad` (`discant/spec.md`, Printing).
+
 26a. **Bare boards first** [given 2026-12-06]: when the boards arrive, the function tests of
      `assembly/bringup.md` (German), before any of them goes in; they cover 20, 23 and 24, and
      use the console's `i2c` scan.

@@ -214,9 +214,26 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   - Against wobbling at the top, where the holders are: a wide brim (8–10 mm), slower
     outer walls in the top third, and a few break-off ribs at the sides, added in the
     slicer.
-- **Cover: flat, top down, diagonal** (271 × 73 × 29 mm, about 214 mm along the
-  diagonal): the plate on the bed, the tubes up; supports only under the thumb bar's lobes
-  if needed (point 2).
+- **Cover: flat, underside down, diagonal** (271 × 73 × 29 mm, about 214 mm along the
+  diagonal): the plate on the bed, the tubes up, leaning 10.6°; supports only under the
+  thumb bar's lobes if needed (point 2). [2026-12-06: "top down" before, which meant this]
+- **Fit tests** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
+  holes to choose]: `make fit_test_bambu` (`fit_test.scad`, about 1 h 15 min, 27 g) prints,
+  as the parts lie:
+  - a piece of cover with 12 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
+    the cover): the bushing's way in ⌀5.20 / 5.30 / 5.40 / 5.50 across, its seat
+    ⌀5.00 / 5.05 / 5.10 along, engraved on the top. Today's are 5.20 and 5.00. The way in
+    must let the bushing (⌀5.05 measured) slide freely, the seat hold it with a firm press
+    up against the rim. Over 5.20 and 5.00 the tube's wall falls below the 0.7 / 0.8 that
+    `key.scad` asks (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50.
+    If only a wider size works, the slicer's X-Y hole compensation is the other way out,
+    as `../key_proto/spec.md` says.
+  - the screws' holes in two blocks, the axes level (as the housing and the bass's deck
+    print, standing) and upright (as the bass's pillars and the main board's pads): pilots
+    ⌀1.6 / 1.7 / 1.8 for the brass screws to cut their own thread (P), holes ⌀3.0 … 3.3 for
+    ⌀3.6 inserts (A: Ruthex, CNC Kitchen) and ⌀2.5 … 2.8 for ⌀3.0 inserts (B: Hanglife).
+  The chosen sizes go into `../switch_hall/key.scad` (`bush_slip`, `bush_fit`), the
+  housing's and the bass's `pilot_d`, or `../insert.scad`.
 
 ## 5. Files
 
