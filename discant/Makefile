@@ -91,11 +91,14 @@ bambu: $(B)/holder_test_x2d.3mf
 $(B)/holder_test_x2d.3mf: ../key_proto/bambu.py $(B)/holder_test.3mf
 	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) holder_test
 
-# --- fit tests [2026-12-06] (fit_test.scad, spec.md Printing): the keys' tubes with other sizes
-# of the bushing's way in (bush_slip) and its seat (bush_fit), and the screws' holes; as they
-# print. `make fit_test` writes fit_test.3mf, `make fit_test_bambu` the sliced X2D project.
+# --- the test print [2026-12-06] (spec.md Printing), one plate: the keys' tubes with other sizes
+# of the bushing's way in (bush_slip) and its seat (bush_fit) and the screws' holes (fit_test.scad),
+# the self-tapping screws' joints (screw_test.scad); as they print. `make test_print` writes
+# test_print.3mf, `make test_print_bambu` the sliced X2D project, `make test_view` the 3D view.
 SLIPS := 0.15 0.25 0.35 0.45
-FITS  := 0.05 0 -0.05
+# the seat: 5.05 .. 5.25 [2026-12-06: Bambu's forum measured PETG HF holes 0.27 small; 5.00 .. 5.10
+# before, which would all have printed too tight]
+FITS  := 0 -0.05 -0.1 -0.15 -0.2
 FIT   := $(B)/fit
 comma := ,
 TUBES := $(foreach s,$(SLIPS),$(foreach f,$(FITS),$(FIT)/tube_body_$(s)_$(f).stl $(FIT)/tube_cut_$(s)_$(f).stl))
@@ -107,30 +110,27 @@ $(B)/print_tubes.stl: fit_test.scad hall.scad $(TUBES)
 	$(call scad,$<,-D 'part="tubes"' $(FIT_LISTS))
 $(B)/print_screws_h.stl $(B)/print_screws_v.stl: $(B)/print_%.stl: fit_test.scad
 	$(call scad,$<,-D 'part="$*"')
-fit_test: $(B)/fit_test.3mf
-$(B)/fit_test.3mf: plate.py ../key_proto/plate.py $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl
-	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
-fit_test_bambu: $(B)/fit_test_x2d.3mf
-$(B)/fit_test_x2d.3mf: ../key_proto/bambu.py $(B)/fit_test.3mf
-	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) fit_test
-
-# --- screw test [2026-12-06] (screw_test.scad): the self-tapping screws' three joints in five pilot
-# sizes each, as built and as printed, with their spacers. `make screw_test`, `make screw_test_bambu`.
 SCREW_PARTS := keyboard keyboard_spacer pillars cover_spacer pads board_spacer
 SCREW_STL   := $(addprefix $(B)/print_,$(addsuffix .stl,$(SCREW_PARTS)))
 $(SCREW_STL): $(B)/print_%.stl: screw_test.scad
 	$(call scad,$<,-D 'part="$*"')
-screw_test: $(B)/screw_test.3mf
-$(B)/screw_test.3mf: plate.py ../key_proto/plate.py $(SCREW_STL)
+TEST_STL := $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl $(SCREW_STL)
+test_print: $(B)/test_print.3mf
+$(B)/test_print.3mf: plate.py ../key_proto/plate.py $(TEST_STL)
 	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
-screw_test_bambu: $(B)/screw_test_x2d.3mf
-$(B)/screw_test_x2d.3mf: ../key_proto/bambu.py $(B)/screw_test.3mf
-	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) screw_test
+test_print_bambu: $(B)/test_print_x2d.3mf
+$(B)/test_print_x2d.3mf: ../key_proto/bambu.py $(B)/test_print.3mf
+	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) test_print
+
+# the test print in 3D, as it lies on the plate [2026-12-06] (test_view.py)
+test_view: $(B)/test_view3d.html
+$(B)/test_view3d.html: test_view3d.html test_view.py plate.py embed_parts.py viewer_nav.js $(TEST_STL)
+	@echo "  EMBED    $@" && $(PYTHON) test_view.py $(B) $@
 
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean key gauge bambu fit_test fit_test_bambu screw_test screw_test_bambu
+.PHONY: all clean key gauge bambu test_print test_print_bambu test_view
 .DELETE_ON_ERROR:
 
 -include $(wildcard $(B)/.deps/*.d)

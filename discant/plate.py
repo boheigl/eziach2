@@ -7,10 +7,10 @@ opens, with ../key_proto/plate.py's writer: each part lying as printed (print.sc
                                                                the bass's inner holders (the
                                                                cam's, the detent's) with one
                                                                cam lever, to try the fits first
-                                    BUILD_DIR/fit_test.3mf     the bushing's tubes and the
-                                                               screws' holes (fit_test.scad)
-                                    BUILD_DIR/screw_test.3mf   the self-tapping screws' joints
-                                                               (screw_test.scad)
+                                    BUILD_DIR/test_print.3mf   the bushing's tubes, the screws'
+                                                               holes (fit_test.scad) and the
+                                                               self-tapping screws' joints
+                                                               (screw_test.scad), one plate
 Each is written when its parts are built.
 """
 import os, sys
@@ -23,24 +23,22 @@ HOLDER_TEST = [("holder_test", 1, [(128, 140)]),
                ("inner_detent", 1, [(148, 110)]),     # the stored position's
                ("lever_one", 1, [(108, 85)])]         # one cam with its arm, for inner_cam
 
-# [2026-12-06] the bushing's tubes (12 sizes) and the screws' holes, level and upright (fit_test.scad)
-FIT_TEST = [("tubes", 1, [(128, 140)]),
-            ("screws_h", 1, [(128, 95)]),
-            ("screws_v", 1, [(128, 75)])]
-
-# [2026-12-06] the self-tapping screws' joints, five pilot sizes each, and their spacers (screw_test.scad)
-SCREW_TEST = [("keyboard", 1, [(128, 150)]),          # standing, its foot along y
-              ("keyboard_spacer", 1, [(128, 125)]),
-              ("pillars", 1, [(128, 105)]),
-              ("cover_spacer", 1, [(128, 85)]),
-              ("pads", 1, [(128, 68)]),
-              ("board_spacer", 1, [(128, 50)])]
+# [2026-12-06] one test print: on the left the bushing's tubes (12 sizes) and the screws' holes,
+# level and upright (fit_test.scad); on the right the self-tapping screws' three joints, five
+# pilot sizes each, with their spacers (screw_test.scad)
+TEST_PRINT = [("tubes", 1, [(80, 200)]),         # 5 rows of tubes: y 160 .. 240
+              ("screws_h", 1, [(80, 150)]),
+              ("screws_v", 1, [(80, 135)]),
+              ("keyboard", 1, [(190, 200)]),          # standing, its foot along y
+              ("keyboard_spacer", 1, [(190, 180)]),
+              ("pillars", 1, [(190, 162)]),
+              ("cover_spacer", 1, [(190, 145)]),
+              ("pads", 1, [(190, 128)]),
+              ("board_spacer", 1, [(190, 112)])]
 
 if __name__ == "__main__":
     build = sys.argv[1] if len(sys.argv) > 1 else "../build/discant"
     if os.path.exists(os.path.join(build, "print_holder_test.stl")):
         write_3mf(os.path.join(build, "holder_test.3mf"), HOLDER_TEST, build, "Discant holder test")
     if os.path.exists(os.path.join(build, "print_tubes.stl")):
-        write_3mf(os.path.join(build, "fit_test.3mf"), FIT_TEST, build, "Discant fit test: tubes and screws")
-    if os.path.exists(os.path.join(build, "print_keyboard.stl")):
-        write_3mf(os.path.join(build, "screw_test.3mf"), SCREW_TEST, build, "Screw test: self-tapping M2, five pilots")
+        write_3mf(os.path.join(build, "test_print.3mf"), TEST_PRINT, build, "Test print: bushings and screws")

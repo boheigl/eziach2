@@ -6,7 +6,8 @@
 // slope, cover.scad). Each tube is ../switch_hall/key.scad's tube_body() / tube_cut(),
 // built by the Makefile with other sizes (../build/discant/fit/tube_body_<slip>_<fit>.stl):
 // across (columns) the bushing's way in, bore_lo = bush_od + slip (5.2 is today's), along
-// (rows) its seat, bush_od - fit (5.0 is today's). The sizes are engraved on the
+// (rows) its seat, bush_od - fit (5.0 is today's; the test 5.05 … 5.25, as holes print about
+// 0.27 small in PETG HF [Bambu's forum], so 5.0 holds the bushing far too tight). The sizes are engraved on the
 // plate's top: the way in in front of each column, the seat left of each row.
 //
 // "screws_h", "screws_v": a row of holes in a block, their axes level (as the discant's
@@ -24,7 +25,7 @@ include <hall.scad>
 
 part  = "tubes";                  // "tubes", "screws_h", "screws_v"
 slips = [0.15, 0.25, 0.35, 0.45]; // the Makefile passes the same lists it built the tubes for
-fits  = [0.05, 0, -0.05];
+fits  = [0, -0.05, -0.1, -0.15, -0.2];
 bush_od = 5.05;                   // as key.scad (measured)
 F = "../build/discant/fit/";
 

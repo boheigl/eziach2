@@ -109,10 +109,11 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
     new, the force sign, the synth's load at full polyphony and the latency.
     `firmware/spec.md`.
 
-15b. **Fit test, tubes and screws** [2026-12-06] (`discant/`: `make fit_test_bambu`): which way
+15b. **Fit test, tubes and screws** [2026-12-06] (`discant/`: `make test_print_bambu`, one print
+     with 15c): which way
      in and seat take the bushing, which pilot or insert hole holds; then the sizes into
      `key.scad`, `pilot_d` or `insert.scad` (`discant/spec.md`, Printing).
-15c. **Screw test** [2026-12-06] (`discant/`: `make screw_test_bambu`): the self-tapping brass
+15c. **Screw test** [2026-12-06] (in the same test print): the self-tapping brass
      screws in the three joints, pilots 1.5 … 1.9; decides `pilot_d` and whether the M2
      inserts (branch `gewindeeinsaetze`) are needed.
 

@@ -217,15 +217,23 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
 - **Cover: flat, underside down, diagonal** (271 × 73 × 29 mm, about 214 mm along the
   diagonal): the plate on the bed, the tubes up, leaning 10.6°; supports only under the
   thumb bar's lobes if needed (point 2). [2026-12-06: "top down" before, which meant this]
-- **Fit tests** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
-  holes to choose]: `make fit_test_bambu` (`fit_test.scad`, about 1 h 15 min, 27 g) prints,
-  as the parts lie:
+- **Test print** [given 2026-12-06: one print for both]: `make test_print_bambu` (about
+  2 h 7 min, 44 g; `make test_view` shows it in 3D) puts the two tests below on one plate,
+  the fit test on the left, the screw test on the right.
+- **Fit test** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
+  holes to choose] (`fit_test.scad`), as the parts lie:
   - a piece of cover with 12 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
     the cover): the bushing's way in ⌀5.20 / 5.30 / 5.40 / 5.50 across, its seat
-    ⌀5.00 / 5.05 / 5.10 along, engraved on the top. Today's are 5.20 and 5.00. The way in
+    ⌀5.05 / 5.10 / 5.15 / 5.20 / 5.25 along, engraved on the top. Today's are 5.20 and 5.00.
+    [2026-12-06: Bambu's forum measured PETG HF holes about 0.27 mm small (their wiki
+    starts PETG's X-Y hole compensation at 0.1 a side); our prints run without it, so
+    5.20 prints about 4.93 (the bushing sticks, as found) and 5.00 about 4.73 (0.32 too
+    tight); the seat's row was 5.00 … 5.10 before. The compensation stays 0: it widens
+    every hole, the gauge plates' slots too, which were fitted without it.] The way in
     must let the bushing (⌀5.05 measured) slide freely, the seat hold it with a firm press
     up against the rim. Over 5.20 and 5.00 the tube's wall falls below the 0.7 / 0.8 that
-    `key.scad` asks (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50.
+    `key.scad` asks (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50;
+    round the seat 0.67 at 5.25.
     If only a wider size works, the slicer's X-Y hole compensation is the other way out,
     as `../key_proto/spec.md` says.
   - the screws' holes in two blocks, the axes level (as the housing and the bass's deck
@@ -234,8 +242,8 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
     ⌀3.6 inserts (A: Ruthex, CNC Kitchen) and ⌀2.5 … 2.8 for ⌀3.0 inserts (B: Hanglife).
   The chosen sizes go into `../switch_hall/key.scad` (`bush_slip`, `bush_fit`), the
   housing's and the bass's `pilot_d`, or `../insert.scad`.
-- **Screw test** [given 2026-12-06: the self-tapping screws, with variants]: `make
-  screw_test_bambu` (`screw_test.scad`, about 34 min, 10 g): the three joints as built and
+- **Screw test** [given 2026-12-06: the self-tapping screws, with variants]
+  (`screw_test.scad`): the three joints as built and
   as printed, each with pilots ⌀1.5 … 1.9, the size engraved beside each, with a spacer as
   thick as what the screw goes through, so it reaches as deep as in the instrument: the key
   boards' (a standing piece of floor with ⌀4.4 bosses; cover and board as one 4.07 plate;
