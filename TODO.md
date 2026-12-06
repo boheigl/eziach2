@@ -109,6 +109,10 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
     new, the force sign, the synth's load at full polyphony and the latency.
     `firmware/spec.md`.
 
+26a. **Bare boards first** [given 2026-12-06]: when the boards arrive, the function tests of
+     `assembly/bringup.md` (German), before any of them goes in; they cover 20, 23 and 24, and
+     use the console's `i2c` scan.
+
 ## Ordering
 
 27. Main board, Hall boards and contact panel at JLCPCB; buy PG2541-03-003P ahead.

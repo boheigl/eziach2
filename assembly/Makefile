@@ -1,6 +1,6 @@
 # Discant and bass together: the discant's parts moved into the bass's frame
 # (assembly.scad), the 3D view view3d.html. Builds discant/ and bass/ first.
-#   make        everything, with the assembly guide build/assembly/guide.html (guide/guide.py:
+#   make        everything, the bring-up plan build/assembly/bringup.html, and the assembly guide build/assembly/guide.html (guide/guide.py:
 #               steps.md and pictures rendered from the built parts; only changed pictures
 #               are rendered again)
 #   make clean  deletes ../build/assembly/
@@ -17,7 +17,11 @@ B_COLS := red black blue yellow green white purple
 PIECES := $(addprefix $(B)/,d_housing.stl d_cover.stl d_boards.stl d_parts.stl d_cables.stl \
                            keys_bass.stl keys_discant.stl store_discant.stl $(foreach c,$(D_COLS),d_wires_$(c).stl))
 
-all: $(B)/view3d.html $(B)/guide.html
+all: $(B)/view3d.html $(B)/guide.html $(B)/bringup.html
+
+# the function tests of the bare boards (bringup.md), as a page with check boxes
+$(B)/bringup.html: bringup.md bringup_page.py
+	@mkdir -p $(B) && echo "  PAGE     $@" && python3 bringup_page.py $< $@
 
 # the discant's pieces come in as its built STLs
 D_STL := $(wildcard ../build/discant/*.stl)

@@ -142,10 +142,12 @@ span, travel), `cal begin` / `cal end` (each key once to the bottom; saved), `si
 pushing; saved), `tare`, `force` (zero, tracking, log), `force log on|off` (the drift log,
 §4), `force track on|off` (zero tracking, not saved), `log on|off` (notes), `play <board> <row> <key>`, `history`
 (the log since power-on, kept over restarts and crashes; the notes of `log on` and the
-console's own output are not in it), `crash` / `crash erase` (the stored crash), `download`
+console's own output are not in it), `crash` / `crash erase` (the stored crash), `i2c` (scan both buses, the
+expected devices by name [2026-12-06, for ../assembly/bringup.md]), `download`
 (restart into the download mode over USB).
 
-Bring-up order: `status` (boards, gauges, DAC); `keys`, pressing keys one after the other:
+Bring-up of the bare boards, before they go in: `../assembly/bringup.md` (German, step by
+step). On the instrument: `status` (boards, gauges, DAC); `keys`, pressing keys one after the other:
 does each move its own line (the place assumption of §1)?; `cal`; `sign`; `play` and
 `log on` against the old instrument's tones; `status` for the synth's load while playing
 chords.

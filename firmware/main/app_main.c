@@ -278,6 +278,28 @@ static int cmd_crash(int argc, char **argv) {
 	return 0;
 }
 
+// bring-up (../../assembly/bringup.md): who answers on either bus, by name where expected
+static const char *i2c_name(int bus, uint8_t a) {
+	if(a >= 0x10 && a <= 0x15) return bus == 1 ? "discant ADC (ADS7128)" : (a <= 0x12 ? "bass ADC (ADS7128)" : "?");
+	if(bus == 1 && a == 0x2A) return "gauges (NAU7802)";
+	if(bus == 2 && a == 0x18) return "DAC (TLV320DAC3100)";
+	return "unexpected";
+}
+static int cmd_i2c(int argc, char **argv) {
+	(void)argc; (void)argv;
+	xSemaphoreTake(lock, portMAX_DELAY);
+	for(int bus = 1; bus <= 2; bus++) {
+		int n = 0;
+		printf("bus %d (%s):", bus, bus == 1 ? "discant, through the contacts" : "bass");
+		for(uint8_t a = 0x08; a < 0x78; a++)
+			if(bus_probe(bus, a)) { printf("%s %02Xh %s", n ? "," : "", a, i2c_name(bus, a)); n++; }
+		printf(n ? "\n" : " nothing\n");
+	}
+	xSemaphoreGive(lock);
+	printf("expected: bus 1 10h-15h, 2Ah (discant plugged, or DET to GND); bus 2 10h-12h, 18h\n");
+	return 0;
+}
+
 static int cmd_download(int argc, char **argv) {
 	(void)argc; (void)argv;
 	printf("restarting into the download mode: flash with idf.py -p /dev/ttyACM0 flash\n");
@@ -303,6 +325,7 @@ static void console_init(void) {
 		{.command = "play", .help = "play <board> <row> <key>: the key's tones for the current direction", .func = cmd_play},
 		{.command = "history", .help = "the log since the last power-on (kept over restarts and crashes)", .func = cmd_history},
 		{.command = "crash", .help = "crash | crash erase: the stored crash's task, address and backtrace", .func = cmd_crash},
+		{.command = "i2c", .help = "scan both buses: who answers (bring-up)", .func = cmd_i2c},
 		{.command = "download", .help = "restart into the ROM's download mode over USB, to flash", .func = cmd_download},
 	};
 	for(unsigned i = 0; i < sizeof(cmds) / sizeof(cmds[0]); i++)
