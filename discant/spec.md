@@ -234,6 +234,15 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
     ⌀3.6 inserts (A: Ruthex, CNC Kitchen) and ⌀2.5 … 2.8 for ⌀3.0 inserts (B: Hanglife).
   The chosen sizes go into `../switch_hall/key.scad` (`bush_slip`, `bush_fit`), the
   housing's and the bass's `pilot_d`, or `../insert.scad`.
+- **Screw test** [given 2026-12-06: the self-tapping screws, with variants]: `make
+  screw_test_bambu` (`screw_test.scad`, about 34 min, 10 g): the three joints as built and
+  as printed, each with pilots ⌀1.5 … 1.9, the size engraved beside each, with a spacer as
+  thick as what the screw goes through, so it reaches as deep as in the instrument: the key
+  boards' (a standing piece of floor with ⌀4.4 bosses; cover and board as one 4.07 plate;
+  M2 × 6 brass, 1.9 into the pilot), the back cover's (⌀6 pillars; a 1.6 plate; M2 × 6,
+  4.4 deep) and the main board's (the front wall with 0.47 pads; a 1.0 plate; M2 × 3 A2,
+  2.0 deep). Each size: starts straight, cuts without force, holds by two fingers, and
+  still holds after five times out and in.
 
 ## 5. Files
 

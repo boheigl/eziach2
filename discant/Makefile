@@ -114,10 +114,23 @@ fit_test_bambu: $(B)/fit_test_x2d.3mf
 $(B)/fit_test_x2d.3mf: ../key_proto/bambu.py $(B)/fit_test.3mf
 	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) fit_test
 
+# --- screw test [2026-12-06] (screw_test.scad): the self-tapping screws' three joints in five pilot
+# sizes each, as built and as printed, with their spacers. `make screw_test`, `make screw_test_bambu`.
+SCREW_PARTS := keyboard keyboard_spacer pillars cover_spacer pads board_spacer
+SCREW_STL   := $(addprefix $(B)/print_,$(addsuffix .stl,$(SCREW_PARTS)))
+$(SCREW_STL): $(B)/print_%.stl: screw_test.scad
+	$(call scad,$<,-D 'part="$*"')
+screw_test: $(B)/screw_test.3mf
+$(B)/screw_test.3mf: plate.py ../key_proto/plate.py $(SCREW_STL)
+	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
+screw_test_bambu: $(B)/screw_test_x2d.3mf
+$(B)/screw_test_x2d.3mf: ../key_proto/bambu.py $(B)/screw_test.3mf
+	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) screw_test
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean key gauge bambu fit_test fit_test_bambu
+.PHONY: all clean key gauge bambu fit_test fit_test_bambu screw_test screw_test_bambu
 .DELETE_ON_ERROR:
 
 -include $(wildcard $(B)/.deps/*.d)
