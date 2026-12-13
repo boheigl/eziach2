@@ -143,7 +143,8 @@ pushing; saved), `tare`, `force` (zero, tracking, log), `force log on|off` (the 
 §4), `force track on|off` (zero tracking, not saved), `log on|off` (notes), `play <board> <row> <key>`, `history`
 (the log since power-on, kept over restarts and crashes; the notes of `log on` and the
 console's own output are not in it), `crash` / `crash erase` (the stored crash), `i2c` (scan both buses, the
-expected devices by name [2026-12-06, for ../assembly/bringup.md]), `download`
+expected devices by name [2026-12-06, for ../assembly/bringup.md]), `bench` (the synth's
+render time for 1, 3, 7 and 14 notes, on a copy of the synthesizer [2026-12-13]), `download`
 (restart into the download mode over USB).
 
 Bring-up of the bare boards, before they go in: `../assembly/bringup.md` (German, step by
@@ -170,6 +171,17 @@ chords.
   than it starts [to judge by ear].
 - The bass's lowest tones lie up to 13 half tones under the lowest sample (39): played
   slower, so darker than the sampled range [to judge by ear].
-- Not yet run on hardware. Open: the synth's load at full
-  polyphony (TinySoundFont keeps the samples as float in PSRAM), the force's scale
+- Synth load [2026-12-13]: a bass chord peaked at about 200 % and crackled on the first
+  board. The samples are stereo pairs, so each note takes two voices: 14 notes at most, 28
+  voices (of 32). `bench` measured 262 us per voice and 64-frame block (about 1000 cycles per
+  sample): TinySoundFont took the soundfont's default cutoff, 13500 cents, as a filter at
+  19.9 kHz and ran a double low-pass on every voice, which the ESP32-S3 computes in software.
+  Changed in `tsf.h` (marked `eziach:`): 13500 cents is no filter (on the host: unchanged
+  below 8 kHz, 0.4-1 dB less at 12-19 kHz, the filter's Q 1 had lifted them), and the
+  sample position in 32.32 fixed point instead of double (equal to 5e-7 of the peak). Then
+  50 us per voice: 1 note 9 %, 3 (a bass chord) 23 %, 7 52 %, 14 107 % average load. Left
+  for full polyphony: a double pow per voice and block for the pitch, and the float samples
+  in PSRAM.
+- Open: the synth's load at full
+  polyphony (`bench`; TinySoundFont keeps the samples as float in PSRAM), the force's scale
   (2190 counts/N estimated), the actuation points.

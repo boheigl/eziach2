@@ -304,6 +304,12 @@ static int cmd_i2c(int argc, char **argv) {
 	return 0;
 }
 
+static int cmd_bench(int argc, char **argv) {
+	(void)argc; (void)argv;
+	synthesizer_bench();
+	return 0;
+}
+
 static int cmd_download(int argc, char **argv) {
 	(void)argc; (void)argv;
 	printf("restarting into the download mode: flash with idf.py -p /dev/ttyACM0 flash\n");
@@ -330,6 +336,7 @@ static void console_init(void) {
 		{.command = "history", .help = "the log since the last power-on (kept over restarts and crashes)", .func = cmd_history},
 		{.command = "crash", .help = "crash | crash erase: the stored crash's task, address and backtrace", .func = cmd_crash},
 		{.command = "i2c", .help = "scan both buses: who answers (bring-up)", .func = cmd_i2c},
+		{.command = "bench", .help = "the synth render time for 1, 3, 7, 14 notes (hold no keys)", .func = cmd_bench},
 		{.command = "download", .help = "restart into the ROM's download mode over USB, to flash", .func = cmd_download},
 	};
 	for(unsigned i = 0; i < sizeof(cmds) / sizeof(cmds[0]); i++)

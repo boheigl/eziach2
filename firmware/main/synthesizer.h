@@ -44,4 +44,10 @@ void synthesizer_load(float *avg, float *peak);
 // voices sounding now
 int synthesizer_voices(void);
 
+// Render cost against the number of notes (1, 3, 7, 14; two voices each, the samples are
+// stereo pairs): a copy of the synthesizer renders blocks in the calling task, the instrument
+// keeps playing. Prints per step the voices, the time per block (min / avg / max) against
+// its 1.3 ms, and the time per voice. Takes a few seconds; hold no keys meanwhile.
+void synthesizer_bench(void);
+
 #endif
