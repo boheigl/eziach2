@@ -270,6 +270,48 @@ static int cmd_play(int argc, char **argv) {
 	return 0;
 }
 
+// a short waltz in C as the instrument plays it (bass note, two chord beats, a melody in
+// thirds; thirds of the bar's chord tuned low), ending on 14 notes at once, the most the
+// instrument sounds: to hear the synth with many voices, `status` shows the load after
+static void demo_tones(int ch, const int *k, int n, int root, bool on) {
+	for(int i = 0; i < n; i++)
+		out_note(ch, k[i], on ? CONF_VELOCITY : 0, on,
+		         on && (k[i] - root + 120) % 12 == 4 ? CONF_THIRD_CENTS : 0.0f);
+}
+
+static int cmd_demo(int argc, char **argv) {
+	(void)argc; (void)argv;
+	static const struct { int root, bass; int mel[3][2]; } bars[] = {
+		{48, 48, {{76, 79}, {72, 76}, {67, 72}}},       // C
+		{43, 43, {{74, 77}, {71, 74}, {67, 71}}},       // G7
+		{43, 38, {{71, 74}, {74, 77}, {77, 83}}},       // G7, bass D
+		{48, 48, {{76, 79}, {72, 76}, {72, 76}}},       // C
+	};
+	static const int full[14] = {36, 43, 48, 52, 55, 60, 64, 67, 72, 76, 79, 84, 88, 91};
+	const int beat_ms = 400;
+	xSemaphoreTake(lock, portMAX_DELAY);    // the control loop would set the volume from the bellows
+	out_volume(100);
+	for(int rep = 0; rep < 2; rep++)
+		for(unsigned b = 0; b < sizeof(bars) / sizeof(bars[0]); b++) {
+			int r = bars[b].root, chord[3] = {r + 12, r + 16, r + 19};
+			for(int beat = 0; beat < 3; beat++) {
+				demo_tones(0, bars[b].mel[beat], 2, r, true);
+				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, true);
+				else demo_tones(2, chord, 3, r, true);
+				vTaskDelay(pdMS_TO_TICKS(beat_ms - 60));
+				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, false);
+				else demo_tones(2, chord, 3, r, false);
+				vTaskDelay(pdMS_TO_TICKS(60));
+				demo_tones(0, bars[b].mel[beat], 2, r, false);
+			}
+		}
+	demo_tones(0, full, 14, 48, true);
+	vTaskDelay(pdMS_TO_TICKS(2000));
+	demo_tones(0, full, 14, 48, false);
+	xSemaphoreGive(lock);
+	return 0;
+}
+
 static int cmd_history(int argc, char **argv) {
 	(void)argc; (void)argv;
 	history_print();
@@ -333,6 +375,7 @@ static void console_init(void) {
 		{.command = "force", .help = "force log on|off: a CSV line every 100 ms (drift); force track on|off: follow the zero", .func = cmd_force},
 		{.command = "log", .help = "log on | off: print notes", .func = cmd_log},
 		{.command = "play", .help = "play <board> <row> <key>: the key's tones for the current direction", .func = cmd_play},
+		{.command = "demo", .help = "a waltz in C, ending on 14 notes at once (then status: the synth load)", .func = cmd_demo},
 		{.command = "history", .help = "the log since the last power-on (kept over restarts and crashes)", .func = cmd_history},
 		{.command = "crash", .help = "crash | crash erase: the stored crash's task, address and backtrace", .func = cmd_crash},
 		{.command = "i2c", .help = "scan both buses: who answers (bring-up)", .func = cmd_i2c},

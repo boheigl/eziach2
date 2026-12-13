@@ -107,8 +107,9 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
     scale) and about 70 N on the strap (luggage scale). `assembly/spec.md`.
 26. **Firmware bring-up**: runs on the first main board since 2026-12-13 (console, USB-MIDI,
     DAC, `play`). Check the key direction old → new, the force sign, the synth's load at
-    full polyphony and the latency. Seen: a bass key (a chord) peaks at about 200 % synth
-    load and crackles in the earphones; the discant keys sound clean. `firmware/spec.md`.
+    full polyphony and the latency. Synth load done 2026-12-13: a bass chord peaked at about
+    200 % and crackled; after three fixes in TinySoundFont 14 notes (28 voices) take 46 %
+    (`bench`), `demo` peaks at 80 % and sounds clean. `firmware/spec.md`.
 
 15b. **Fit test, tubes and screws** [2026-12-06] (`discant/`: `make test_print_bambu`, one print
      with 15c): which way

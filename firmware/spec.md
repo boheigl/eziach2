@@ -144,7 +144,8 @@ pushing; saved), `tare`, `force` (zero, tracking, log), `force log on|off` (the 
 (the log since power-on, kept over restarts and crashes; the notes of `log on` and the
 console's own output are not in it), `crash` / `crash erase` (the stored crash), `i2c` (scan both buses, the
 expected devices by name [2026-12-06, for ../assembly/bringup.md]), `bench` (the synth's
-render time for 1, 3, 7 and 14 notes, on a copy of the synthesizer [2026-12-13]), `download`
+render time for 1, 3, 7 and 14 notes, on a copy of the synthesizer [2026-12-13]), `demo` (a waltz
+in C ending on 14 notes at once; `status` after it shows the load), `download`
 (restart into the download mode over USB).
 
 Bring-up of the bare boards, before they go in: `../assembly/bringup.md` (German, step by
@@ -184,6 +185,8 @@ chords.
   pow; output bit-identical on the host): 22 us per voice, 1 note 4 %, 3 11 %, 7 22 %,
   14 46 % average, 14 notes' max 644 us of the block's 1333 [2026-12-13, bench on the first
   board]. Left as it is: the float samples in PSRAM.
+  `demo` on the first board: 16 % average, 80 % peak (the 14 notes starting in one block),
+  clean in the earphones [2026-12-13].
 - Open: the synth's load at full
   polyphony (`bench`; TinySoundFont keeps the samples as float in PSRAM), the force's scale
   (2190 counts/N estimated), the actuation points.
