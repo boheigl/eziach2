@@ -456,6 +456,7 @@ struct tsf_voice
 	int playingPreset, playingKey, playingChannel, heldSustain;
 	struct tsf_region* region;
 	double pitchInputTimecents, pitchOutputFactor;
+	unsigned long long pitchStep; // eziach: the steady pitch ratio in 32.32, set with the pitch
 	unsigned long long sourceSamplePosition; // eziach: 32.32 fixed point, was double
 	float detune; // eziach: this voice's detuning in semitones
 	float  noteGainDB, panFactorLeft, panFactorRight;
@@ -1219,6 +1220,8 @@ static void tsf_voice_calcpitchratio(struct tsf_voice* v, float pitchShift, floa
 	if (pitchShift) adjustedPitch += pitchShift;
 	v->pitchInputTimecents = adjustedPitch * 100.0;
 	v->pitchOutputFactor = v->region->sample_rate / (tsf_timecents2Secsd(v->region->pitch_keycenter * 100.0) * outSampleRate);
+	// eziach: computed here, when the pitch changes, not per block in tsf_voice_render (a double pow)
+	v->pitchStep = (unsigned long long)(tsf_timecents2Secsd(v->pitchInputTimecents) * v->pitchOutputFactor * 4294967296.0);
 }
 
 static void tsf_voice_render(tsf* f, struct tsf_voice* v, float* outputBuffer, int numSamples)
@@ -1238,7 +1241,7 @@ static void tsf_voice_render(tsf* f, struct tsf_voice* v, float* outputBuffer, i
 	// double operation per sample was a library call; now integer adds and compares.
 	unsigned long long tmpSampleEndFx = (unsigned long long)region->end << 32, tmpLoopEndFx = ((unsigned long long)tmpLoopEnd + 1) << 32;
 	unsigned long long tmpLoopLenFx = ((unsigned long long)tmpLoopEnd - tmpLoopStart + 1) << 32;
-	unsigned long long tmpSourceSamplePosition = v->sourceSamplePosition, pitchStep;
+	unsigned long long tmpSourceSamplePosition = v->sourceSamplePosition, pitchStep = v->pitchStep;
 	struct tsf_voice_lowpass tmpLowpass = v->lowpass;
 
 	TSF_BOOL dynamicLowpass = (region->modLfoToFilterFc || region->modEnvToFilterFc);
@@ -1255,7 +1258,7 @@ static void tsf_voice_render(tsf* f, struct tsf_voice* v, float* outputBuffer, i
 	else tmpInitialFilterFc = 0, tmpModLfoToFilterFc = 0, tmpModEnvToFilterFc = 0;
 
 	if (dynamicPitchRatio) pitchRatio = 0, tmpModLfoToPitch = (float)region->modLfoToPitch, tmpVibLfoToPitch = (float)region->vibLfoToPitch, tmpModEnvToPitch = (float)region->modEnvToPitch;
-	else pitchRatio = tsf_timecents2Secsd(v->pitchInputTimecents) * v->pitchOutputFactor, tmpModLfoToPitch = 0, tmpVibLfoToPitch = 0, tmpModEnvToPitch = 0;
+	else tmpModLfoToPitch = 0, tmpVibLfoToPitch = 0, tmpModEnvToPitch = 0; // eziach: pitchStep from tsf_voice_calcpitchratio
 
 	if (dynamicGain) tmpModLfoToVolume = (float)region->modLfoToVolume * 0.1f;
 	else noteGain = tsf_decibelsToGain(v->noteGainDB), tmpModLfoToVolume = 0;
@@ -1275,13 +1278,15 @@ static void tsf_voice_render(tsf* f, struct tsf_voice* v, float* outputBuffer, i
 		}
 
 		if (dynamicPitchRatio)
+		{
 			pitchRatio = tsf_timecents2Secsd(v->pitchInputTimecents + (v->modlfo.level * tmpModLfoToPitch + v->viblfo.level * tmpVibLfoToPitch + v->modenv.level * tmpModEnvToPitch)) * v->pitchOutputFactor;
+			pitchStep = (unsigned long long)(pitchRatio * 4294967296.0); // eziach: 32.32
+		}
 
 		if (dynamicGain)
 			noteGain = tsf_decibelsToGain(v->noteGainDB + (v->modlfo.level * tmpModLfoToVolume));
 
 		gainMono = noteGain * v->ampenv.level;
-		pitchStep = (unsigned long long)(pitchRatio * 4294967296.0); // eziach: once per block
 
 		// Update EG.
 		tsf_voice_envelope_process(&v->ampenv, blockSamples, tmpSampleRate);

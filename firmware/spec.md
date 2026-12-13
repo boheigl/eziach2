@@ -179,9 +179,11 @@ chords.
   Changed in `tsf.h` (marked `eziach:`): 13500 cents is no filter (on the host: unchanged
   below 8 kHz, 0.4-1 dB less at 12-19 kHz, the filter's Q 1 had lifted them), and the
   sample position in 32.32 fixed point instead of double (equal to 5e-7 of the peak). Then
-  50 us per voice: 1 note 9 %, 3 (a bass chord) 23 %, 7 52 %, 14 107 % average load. Left
-  for full polyphony: a double pow per voice and block for the pitch, and the float samples
-  in PSRAM.
+  50 us per voice: 1 note 9 %, 3 (a bass chord) 23 %, 7 52 %, 14 107 % average load. Then
+  the steady pitch ratio is computed when the pitch is set, not per voice and block (a double
+  pow; output bit-identical on the host): 22 us per voice, 1 note 4 %, 3 11 %, 7 22 %,
+  14 46 % average, 14 notes' max 644 us of the block's 1333 [2026-12-13, bench on the first
+  board]. Left as it is: the float samples in PSRAM.
 - Open: the synth's load at full
   polyphony (`bench`; TinySoundFont keeps the samples as float in PSRAM), the force's scale
   (2190 counts/N estimated), the actuation points.
