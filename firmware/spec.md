@@ -137,7 +137,10 @@ UART0 (the main board's TX / RX test pads, a USB-serial adapter) stays for the f
 flashing, the boot messages before USB is up, and a firmware that does not start (boot
 pad to GND at power-on for the download mode).
 
-Console commands (`help`): `status`, `keys` (every key's place, ADC input, raw reading,
+Console commands (`help`): `status` (boards, force, the control loop's rounds per second
+and its longest round since the last `status`, synth, battery [2026-12-13: 1000 rounds/s
+without key boards; a command holding the loop, as `play` or `demo`, starts them afresh]),
+`keys` (every key's place, ADC input, raw reading,
 span, travel), `cal begin` / `cal end` (each key once to the bottom; saved), `sign` (while
 pushing; saved), `tare`, `force` (zero, tracking, log), `force log on|off` (the drift log,
 §4), `force track on|off` (zero tracking, not saved), `log on|off` (notes), `play <board> <row> <key>`, `history`

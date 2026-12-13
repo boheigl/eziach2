@@ -38,6 +38,7 @@
 #include "usb_console.h"
 #include "esp_console.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -51,6 +52,11 @@ static const char *TAG = "eziach";
 static const float channel_volumes[CONF_NUM_CHANNELS] = CONF_CHANNEL_VOLUMES;
 static SemaphoreHandle_t lock;          // the control loop against console commands
 static volatile bool log_notes = false;
+// the control loop's rounds, start to start, since the last `status`: count and longest.
+// A command holding the loop (play, demo, i2c ...) starts them afresh when it lets go, or
+// its whole run would count as one round.
+static int64_t loop_n = 0, loop_max = 0, loop_since = 0;
+static portMUX_TYPE loop_mux = portMUX_INITIALIZER_UNLOCKED;
 static volatile bool log_force = false; // the drift log: a CSV line every FORCE_LOG_MS (force.h)
 #define FORCE_LOG_MS 100
 static force_avg_t force_avg;
@@ -108,12 +114,31 @@ static bool any_key_down(void) {
 	return false;
 }
 
+// a console command lets the control loop go on
+static void console_unlock(void) {
+	portENTER_CRITICAL(&loop_mux);
+	loop_n = loop_max = 0;
+	loop_since = 0;                           // the round that waited is not counted
+	portEXIT_CRITICAL(&loop_mux);
+	xSemaphoreGive(lock);
+}
+
 static void control_task(void *arg) {
 	(void)arg;
 	TickType_t last_check = 0;
 	static char line[96];
+	int64_t round_start = 0;
 	for(;;) {
 		int line_len = 0;
+		int64_t t = esp_timer_get_time();
+		portENTER_CRITICAL(&loop_mux);
+		if(round_start && loop_since) {
+			loop_n++;
+			if(t - round_start > loop_max) loop_max = t - round_start;
+		} else if(!loop_since)
+			loop_since = t;
+		portEXIT_CRITICAL(&loop_mux);
+		round_start = t;
 		xSemaphoreTake(lock, portMAX_DELAY);
 		// the discant comes and goes with the plug: its ADCs and the gauges then too
 		TickType_t now = xTaskGetTickCount();
@@ -160,6 +185,15 @@ static int cmd_status(int argc, char **argv) {
 	       power_discant_on() ? "in" : "out", keyio_board_up(1) ? "up" : "down", nau7802_up() ? "up" : "down");
 	printf("force %+.2f N (%s), cells %ld / %ld, sign %+d%s\n", newtons, instrument_is_push() ? "push" : "pull",
 	       (long)cells[0], (long)cells[1], force_get_sign(), force_tracking() ? "" : ", zero tracking off");
+	int64_t now = esp_timer_get_time();
+	portENTER_CRITICAL(&loop_mux);
+	int64_t n = loop_n, longest = loop_max, span = loop_since ? now - loop_since : 0;
+	loop_n = loop_max = 0;
+	if(loop_since)
+		loop_since = now;
+	portEXIT_CRITICAL(&loop_mux);
+	printf("control loop: %.0f rounds/s, longest %.1f ms\n", span > 0 ? n * 1e6 / span : 0.0,
+	       longest / 1000.0);
 	printf("synth: %d voices, load %.0f %% avg, %.0f %% peak; MIDI %s\n", synthesizer_voices(),
 	       avg * 100, peak * 100, midi_mounted() ? "mounted" : "not mounted");
 	printf("battery %d mV, USB %s (offers %d mA, charger input %d mA); transpose %d%s\n", power_battery_mv(),
@@ -186,12 +220,12 @@ static int cmd_cal(int argc, char **argv) {
 		xSemaphoreTake(lock, portMAX_DELAY);
 		out_all_notes_off();
 		keys_cal_begin();
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("press every key once to the bottom, then: cal end\n");
 	} else if(argc == 2 && !strcmp(argv[1], "end")) {
 		xSemaphoreTake(lock, portMAX_DELAY);
 		int good = keys_cal_end();
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("%d of %d keys calibrated%s\n", good, KEYMAP_NUM_KEYS, settings_save() == ESP_OK ? ", saved" : "");
 	} else {
 		printf("cal begin | cal end\n");
@@ -217,7 +251,7 @@ static int cmd_tare(int argc, char **argv) {
 	(void)argc; (void)argv;
 	xSemaphoreTake(lock, portMAX_DELAY);
 	tare();
-	xSemaphoreGive(lock);
+	console_unlock();
 	return 0;
 }
 
@@ -236,13 +270,13 @@ static int cmd_force(int argc, char **argv) {
 	} else if(argc == 3 && !strcmp(argv[1], "track") && (on || off)) {
 		force_set_tracking(on);
 	} else if(argc != 1) {
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("force | force log on|off | force track on|off\n");
 		return 1;
 	}
 	float z = force_zero();
 	bool tr = force_tracking();
-	xSemaphoreGive(lock);
+	console_unlock();
 	printf("force %+.2f N, zero %.1f counts; zero tracking %s; log %s\n", newtons, z, tr ? "on" : "off (not saved)",
 	       log_force ? "on" : "off");
 	return 0;
@@ -266,7 +300,7 @@ static int cmd_play(int argc, char **argv) {
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), CONF_VELOCITY, true, e.cents[n]);
 	vTaskDelay(pdMS_TO_TICKS(700));
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), 0, false, 0.0f);
-	xSemaphoreGive(lock);
+	console_unlock();
 	return 0;
 }
 
@@ -323,7 +357,7 @@ static int cmd_demo(int argc, char **argv) {
 	demo_tones(0, full, 14, 48, true);
 	demo_wait(2000, &t, 2000, 0);
 	demo_tones(0, full, 14, 48, false);
-	xSemaphoreGive(lock);
+	console_unlock();
 	return 0;
 }
 
@@ -356,7 +390,7 @@ static int cmd_i2c(int argc, char **argv) {
 			if(bus_probe(bus, a)) { printf("%s %02Xh %s", n ? "," : "", a, i2c_name(bus, a)); n++; }
 		printf(n ? "\n" : " nothing\n");
 	}
-	xSemaphoreGive(lock);
+	console_unlock();
 	printf("expected: bus 1 10h-15h, 2Ah (discant plugged, or DET to GND); bus 2 10h-12h, 18h\n");
 	return 0;
 }
