@@ -63,6 +63,13 @@ Am besten über einen USB-C-Messadapter oder ein strombegrenztes Netzteil.
 - [ ] 3,3 V an P7 gegen GND (P8): **3,25 … 3,35 V**.
 - [ ] 3,3 V Diskant an P2: **0 V** (ohne DET bleibt der Diskant stromlos).
 - [ ] Lade-LED: ohne Akku kann sie rot flackern oder aus sein; beides ist ohne Zelle normal.
+- [ ] **Erste Hauptplatine (Bestellung 2026-11):** EN1 des Laders hängt über R30 an 3,3 V, die beim
+      Einstecken noch fehlen; der Lader startet dann mit 100 mA, VSYS bleibt bei etwa 1,6 V,
+      U3 und D2 werden heiß (`TODO.md` 26b). Vorher nachrüsten: 47k von Pin 5 des Moduls
+      (IO5 = EN1, rechte Reihe, von der Antenne her gezählt) nach VBUS. Danach VSYS 4,4 V.
+      Auch damit lief sie an USB allein nicht zuverlässig (Neustarts, U3 heiß); mit
+      angeschlossener Zelle stabil, auch ohne den 47k (wieder ausgelötet). Auf dieser
+      Platine also Schritt 6 (Akku) vorziehen (`TODO.md` 26c).
 
 **Wenn nicht:** Stimmen die 3,3 V nicht, an VSYS (Ausgang des Laders) messen: etwa 4,4 … 5 V
 an USB. Ist VSYS da, aber 3,3 V nicht, liegt es am Wandler U5 oder an seinem EN (Q2, D2).

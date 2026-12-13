@@ -115,6 +115,11 @@ Sunlord SWPA252012S2R2MT (2.2 µH, Isat 2.07 A), F1 SMD1206P150TF, FB1 Murata BL
     [USB Type-C spec, vRd], then EN2 high, EN1 low: ILIM's 1.0 A. A PC's port or an A-to-C
     cable (0.25–0.61 V) stays at 500 mA; charging then takes longer than the 9.1 h timer
     allows for a flat 4 Ah cell (the charger stops; unplugging restarts it).
+  - **Defect, found 2026-12-12 on the first board** (`TODO.md` 26b): the 3.3 V that EN1's
+    pull-up needs only comes once VSYS is up, so on USB alone the charger starts in its
+    100 mA mode and, without a battery, never gets out of it (VSYS 1.6 V, EN1 1.3 V, below
+    its 1.4 V VIH). Bodged with 47k from VBUS to EN1 (module pin 5); to go into the
+    design before the next order.
   - **TS to the cell's 10k NTC** [chosen 2026-11-15] on the TS pad (P14), the NTC's other end on the cell's minus; the fixed 10k (R5) is gone. The
     charger then charges only within about 0–50 °C (the cell allows 0–45). Without the
     NTC wire TS floats high and the charger does not charge.
