@@ -272,11 +272,25 @@ static int cmd_play(int argc, char **argv) {
 
 // a short waltz in C as the instrument plays it (bass note, two chord beats, a melody in
 // thirds; thirds of the bar's chord tuned low), ending on 14 notes at once, the most the
-// instrument sounds: to hear the synth with many voices, `status` shows the load after
+// instrument sounds: to hear the synth with many voices, `status` shows the load after.
+// The volume swells like the bellows: full at each bass note, falling over the bar, back up
+// in its last 100 ms (a jump clicks: TinySoundFont sets a volume at once, per 64 frames).
 static void demo_tones(int ch, const int *k, int n, int root, bool on) {
 	for(int i = 0; i < n; i++)
 		out_note(ch, k[i], on ? CONF_VELOCITY : 0, on,
 		         on && (k[i] - root + 120) % 12 == 4 ? CONF_THIRD_CENTS : 0.0f);
+}
+
+// waits ms in 5 ms steps, *t ms into a swell of span_ms: the volume falls from 100 to 30,
+// and in the last rise_ms goes back to 100
+static void demo_wait(int ms, int *t, int span_ms, int rise_ms) {
+	for(int w = 0; w < ms; w += 5, *t += 5) {
+		int fall_ms = span_ms - rise_ms, v;
+		if(*t < fall_ms) v = 100 - 70 * *t / fall_ms;
+		else v = 30 + 70 * (*t - fall_ms) / (rise_ms ? rise_ms : 1);
+		out_volume((uint8_t)(v > 100 ? 100 : v));
+		vTaskDelay(pdMS_TO_TICKS(5));
+	}
 }
 
 static int cmd_demo(int argc, char **argv) {
@@ -293,20 +307,21 @@ static int cmd_demo(int argc, char **argv) {
 	out_volume(100);
 	for(int rep = 0; rep < 2; rep++)
 		for(unsigned b = 0; b < sizeof(bars) / sizeof(bars[0]); b++) {
-			int r = bars[b].root, chord[3] = {r + 12, r + 16, r + 19};
+			int r = bars[b].root, chord[3] = {r + 12, r + 16, r + 19}, t = 0;
 			for(int beat = 0; beat < 3; beat++) {
 				demo_tones(0, bars[b].mel[beat], 2, r, true);
 				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, true);
 				else demo_tones(2, chord, 3, r, true);
-				vTaskDelay(pdMS_TO_TICKS(beat_ms - 60));
+				demo_wait(beat_ms - 60, &t, 3 * beat_ms, 100);
 				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, false);
 				else demo_tones(2, chord, 3, r, false);
-				vTaskDelay(pdMS_TO_TICKS(60));
+				demo_wait(60, &t, 3 * beat_ms, 100);
 				demo_tones(0, bars[b].mel[beat], 2, r, false);
 			}
 		}
+	int t = 0;
 	demo_tones(0, full, 14, 48, true);
-	vTaskDelay(pdMS_TO_TICKS(2000));
+	demo_wait(2000, &t, 2000, 0);
 	demo_tones(0, full, 14, 48, false);
 	xSemaphoreGive(lock);
 	return 0;
