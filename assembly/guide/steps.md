@@ -33,6 +33,8 @@ Alle Teile in PETG. Die Lage auf dem Druckbett ist für die Passungen gewählt:
 - **Bass-Deckel**, **Rückdeckel** (auf seiner Innenseite) und **Spannhebel** (kopfüber auf seiner flachen Oberseite).
 - 64 **Kappen** und 64 **Kragen** für die Tasten, davon 9 lange Kragen (13 mm) für die hintere Bassreihe.
 
+**Glatte Rohre für die Federn** (beide Deckel): Im Slicer die Rohre und Hülsen mit einem Höhenbereich ab der Deckelplatte auf 0,12 mm Schichthöhe stellen (der Rest bleibt bei 0,2), die Scarf-Naht für die Außenwände einschalten und die Außenwand auf höchstens 80 mm/s bremsen. Das PETG vorher trocknen (65 °C, 4–6 h). Sonst schleift die Feder hörbar über die Schichtrillen.
+
 Teile: alles Gekaufte steht in `BOM.md`; Platinen: Hauptplatine, Hall-Platine Diskant, Hall-Platine Bass, Kontakt-Nutzen
 
 ### Platinen vorbereiten
@@ -127,6 +129,8 @@ caption: Von unten: Anschlagscheibe, dann der Kragen mit dem Magneten
 
 Alle Verbindungen sind lose, einzelne Litzen, leicht verdrillt und gebündelt; gelötet wird an Pads, nur am Stecker J1 der Bass-Tastenplatine steckt ein JST-SH-Stecker. Die beiden Hälften verbindet nichts als die sechs Federkontakte. Längen und Belegungen auf dieser Seite werden beim Bauen aus den Modellen und Platinenquellen gelesen.
 
+**Links und rechts beim Bass** gelten so, wie du von hinten in den offenen Kasten schaust, wie in den Bildern: Hauptplatine, Klinke und USB-Buchse liegen dann links.
+
 ```view
 frame: bass
 ghost: case
@@ -173,7 +177,7 @@ new: bass/elec.scad:contact_strands() bass/elec.scad:key_strands() bass/elec.sca
 cam: 180 20 1.0
 focus: elec
 wire: 1.6
-caption: Die Drähte an den Pads der Hauptplatine: hinten P1–P15 in zwei Reihen, rechts oben die Klinke auf P19–P21
+caption: Die Drähte an den Pads der Hauptplatine: unten P1–P15 in zwei Reihen, darüber an der Klinke P19–P21
 ```
 
 > P4, P8, P12 und P13 hängen an der Massefläche und brauchen eine heißere Lötspitze.
@@ -226,12 +230,12 @@ show: contact_pins elec
 new: bass/elec.scad:contact_strands()
 cam: 190 10 1.0
 wire: 2
-caption: Lauf #4 von der Stiftplatine (Mitte unten) nach rechts zur Hauptplatine
+caption: Lauf #4 von der Stiftplatine (Mitte unten) nach links zur Hauptplatine
 ```
 
 ### #5 Bass: Tastenbus
 
-Vom Stecker J1 der Bass-Tastenplatine durch ihren Schacht in den Tunnel im Deck, über den Block des linken Riemenstegs, links neben dem Akku hinunter und unten vor #4 entlang zu P7–P11. Die Spleißstelle zum Stecker liegt im Tunnel des Decks.
+Vom Stecker J1 der Bass-Tastenplatine durch ihren Schacht in den Tunnel im Deck, über den Block des rechten Riemenstegs, rechts neben dem Akku hinunter und unten vor #4 entlang zu P7–P11. Die Spleißstelle zum Stecker liegt im Tunnel des Decks.
 
 ```view
 frame: bass
@@ -240,12 +244,12 @@ show: boards connectors elec
 new: bass/elec.scad:key_strands()
 cam: 185 15 1.0
 wire: 2
-caption: Lauf #5 vom Stecker oben links hinunter und unten entlang
+caption: Lauf #5 vom Stecker oben rechts hinunter und unten entlang
 ```
 
 ### #6 Bass: Akku
 
-Die Akkuleitungen und die des NTC gehen durch die Kerbe der Rippe rechts neben dem Akku ins Feld über der Hauptplatine, die Akkuleitungen dort in den JST-PH-Stecker. Die beiden NTC-Drähte laufen ohne Stecker daran vorbei durch bis zur Hauptplatine: Der NTC ist nur aufgeklebt und zieht bei einem Akkuwechsel auf die neue Zelle um. Vom Feld läuft der Schwanz durch die Kerbe der Rippe über dem Netzteilbereich, die Spalte links neben der Hauptplatine hinunter und unten vorn entlang zu P12–P15. + und − sind die Adern des vorgecrimpten JST-PH-Gegensteckers (AWG 26 oder 28).
+Die Akkuleitungen und die des NTC gehen durch die Kerbe der Rippe links neben dem Akku ins Feld über der Hauptplatine, die Akkuleitungen dort in den JST-PH-Stecker. Die beiden NTC-Drähte laufen ohne Stecker daran vorbei durch bis zur Hauptplatine: Der NTC ist nur aufgeklebt und zieht bei einem Akkuwechsel auf die neue Zelle um. Vom Feld läuft der Schwanz durch die Kerbe der Rippe über dem Netzteilbereich, die Spalte rechts neben der Hauptplatine hinunter und unten vorn entlang zu P12–P15. + und − sind die Adern des vorgecrimpten JST-PH-Gegensteckers (AWG 26 oder 28).
 
 ```view
 frame: bass
@@ -389,12 +393,12 @@ show: battery
 new: elec wires_*
 cam: 180 10 0.6
 focus: elec
-caption: Die Hauptplatine unten rechts und die Drähte, wie sie im Kasten liegen werden
+caption: Die Hauptplatine unten links und die Drähte, wie sie im Kasten liegen werden
 ```
 
 ### Hauptplatine einbauen
 
-Rückdeckel und Akku sind noch draußen. Die Platine 2 mm links von ihrem Platz einsetzen und nach rechts in die USB-Öffnung schieben. Mit **3 Linsenschrauben M2 × 3** an die Vorderwand schrauben; die unterste erreicht man durch das ⌀4-Loch in der Leiste. Den Akku-Schwanz unten vorn entlang, links an der Platine hoch und durch die Kerbe der Rippe über dem Netzteilbereich ins Feld darüber legen.
+Rückdeckel und Akku sind noch draußen. Die Platine 2 mm rechts von ihrem Platz einsetzen und nach links in die USB-Öffnung schieben. Mit **3 Linsenschrauben M2 × 3** an die Vorderwand schrauben; die unterste erreicht man durch das ⌀4-Loch in der Leiste. Den Akku-Schwanz unten vorn entlang, links an der Platine hoch und durch die Kerbe der Rippe über dem Netzteilbereich ins Feld darüber legen.
 
 ```view
 frame: bass
@@ -407,7 +411,7 @@ caption: Die Hauptplatine an ihrem Platz, der Akku-Schwanz nach oben ins Feld ü
 
 ### Klinke einsetzen
 
-Von hinten, knapp 4 mm vor der Wand und 2,4–3 mm höher als ihr Platz, die Klinke in die Mulde senken; die drei Drähte dabei zur Seite biegen. Nach rechts schieben und knapp 5 Umdrehungen in das Gewinde der Seitenwand schrauben, bis der Flansch anliegt; ein Tropfen Schraubensicherung.
+Von hinten, knapp 4 mm vor der Wand und 2,4–3 mm höher als ihr Platz, die Klinke in die Mulde senken; die drei Drähte dabei zur Seite biegen. Nach links schieben und knapp 5 Umdrehungen in das Gewinde der Seitenwand schrauben, bis der Flansch anliegt; ein Tropfen Schraubensicherung.
 
 Dann die Drähte an die Fahnen löten, wie diese gerade stehen: Spitze (weiß) und Ring (rot) an die beiden flachen Fahnen dicht an der Achse, Hülse (schwarz) an die längere äußere Fahne. Von den Fahnen her gesehen, mit der Hülsenfahne oben, liegt die Spitze rechts und der Ring links; im Zweifel zeigt es ein Durchgangsprüfer mit eingestecktem Stecker. Jeden Draht in einem lockeren Bogen bis an sein Loch führen, dort kürzen, durchstecken, umbiegen und löten. Der Kolben kommt von hinten an alle Fahnen heran, auch wenn die Hülsenfahne zur Platine zeigt: Sie ragt 2,8 mm über die flachen Fahnen hinaus, ihr Loch liegt dort frei. Die Drähte dürfen nicht mehr als 4 mm von der Achse abstehen, sonst stößt die Rippe des Rückdeckels an.
 
@@ -423,7 +427,7 @@ caption: Die Klinke in ihrer Wiege, von hinten bei abgenommenem Rückdeckel; die
 
 ### Kontaktdrähte und Stiftplatine
 
-1. Das Bündel #4 unten hinten nach links legen, durch den Schlitz unter dem Fuß bis zu seinem Fenster, dort um die Ecke in die Bohrung und hinaus in den Hohlraum des Halteblocks.
+1. Das Bündel #4 unten hinten nach rechts legen, durch den Schlitz unter dem Fuß bis zu seinem Fenster, dort um die Ecke in die Bohrung und hinaus in den Hohlraum des Halteblocks.
 2. Etwa 30 mm vor dem Block herausziehen und an die Rückseite der Stiftplatine löten (Belegung wie auf der Platine aufgedruckt).
 3. Die Platine von vorn in ihre Tasche drücken, die 30 mm zurück in den Kasten ziehen. Ein Tropfen neutral vernetzendes Silikon an zwei Ecken hält sie, solange die Hälften getrennt sind.
 
@@ -438,7 +442,7 @@ caption: Bündel #4 von der Hauptplatine durch Fuß und Bohrung zur Stiftplatine
 
 ### Tastenbus
 
-Das Bündel #5 vor #4 unten entlang, durch den Schlitz, links neben dem Akkufach hoch und weiter bis zum Stecker J1 der Hall-Platine; einstecken.
+Das Bündel #5 vor #4 unten entlang, durch den Schlitz, rechts neben dem Akkufach hoch und weiter bis zum Stecker J1 der Hall-Platine; einstecken.
 
 ```view
 frame: bass
@@ -466,7 +470,7 @@ caption: Der Riemen über dem Handrücken, jedes Ende durch zwei Schlitze
 
 ### Akku
 
-Den Akku mit der Schutzplatine nach rechts einlegen. Den NTC 3–5 mm vom Ende ohne Schutzplatine flach auf die obere Kante legen und mit Kaptonband festkleben, seine Drähte mit Band an der Zelle entlang zur Schutzplatine führen. Akku- und NTC-Leitungen in die Kerbe oben in der Rippe daneben legen und den Akku im Feld über der Hauptplatine einstecken; was von den Akkuleitungen übrig ist, dort in eine Schlaufe legen.
+Den Akku so einlegen, wie er geliefert ist: Seine Hülle und jede Umhüllung (Schrumpffolie, Band um die Schutzplatine) bleiben dran; das Fach ist auf die 6,0 mm mit Umhüllung ausgelegt. Die Schutzplatine kommt nach links. Den NTC flach auf die obere Kante legen, etwa 7 mm vom Ende mit der Schutzplatine, also im freien Stück zwischen Ende und Lippe, direkt neben der Kerbe, und mit Kaptonband festkleben; seine Drähte zeigen zur Kerbe. Über der restlichen Kante liegt die Lippe mit nur 0,3 mm Luft, dort passt kein Draht durch. Akku- und NTC-Leitungen in die Kerbe oben in der Rippe daneben legen und den Akku im Feld über der Hauptplatine einstecken; was von den Akkuleitungen übrig ist, dort in eine Schlaufe legen.
 
 ```view
 frame: bass
@@ -474,14 +478,14 @@ show: case elec wires_*
 new: battery
 cam: 180 15
 focus: case
-caption: Der Akku zwischen Vorderwand und Rückdeckel, Stecker rechts oben
+caption: Der Akku zwischen Vorderwand und Rückdeckel, Stecker links oben, der NTC auf der Kante daneben
 ```
 
 > Der Akku kommt später ohne Löten wieder heraus: Deckel ab, den JST-PH-Stecker ziehen, das Kaptonband lösen und den NTC von der Zelle nehmen (er bleibt an seinen Drähten im Gehäuse), Leitungen aus der Kerbe heben. Die neue Zelle bekommt denselben NTC (`bass/spec.md`, Battery).
 
 ### Rückdeckel
 
-Den Rückdeckel von links (−x) in seiner Ebene einschieben, bis er rechts an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M2 × 6** in die Pfeiler schrauben.
+Den Rückdeckel von rechts (−x) in seiner Ebene einschieben, bis er links an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M2 × 6** in die Pfeiler schrauben.
 
 ```view
 frame: bass
@@ -489,7 +493,7 @@ show: case battery elec wires_* strap
 new: back_cover@-120,0,0 cover_screws
 cam: 165 20
 focus: case
-caption: Der Rückdeckel wird von links eingeschoben
+caption: Der Rückdeckel wird von rechts eingeschoben
 ```
 
 ### Spannhebel

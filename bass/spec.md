@@ -180,13 +180,16 @@ keys: `../BOM.md`.
   Bass, order). Modelled: leads, plugs and tail (`elec.scad`, `bat_wires()`), clear of
   case, boards, battery, the other bundles and both covers.
   - **Variant: a 2-wire cell with a taped-on NTC** [chosen 2026-11-15]: a 10k NTC
-    (B 3435) on the cell's top edge, 3–5 mm from the end away from the PCM. That is the
-    only place with room: the broad faces have 0.3 to front wall and back cover, the
-    middle of the top edge has the lip 0.3 over it, but the last 10 mm at either end
-    are clear of the lip, about 2.9 mm up to the rib over the battery, 6.6 wide.
-    Wires (AWG 30, joints in heat-shrink, twisted) extended first, then the NTC laid
-    flat and held by Kapton tape, the wires taped to the cell as strain relief; no glue
-    or solder on the pouch. Its two wires run with the cell's through the notch, past the
+    (B 3435) on the cell's top edge, about 7 mm from its PCM end, beside the notch
+    [2026-12-13: was 3–5 mm from the far end, its wires taped along the cell; but they
+    have no way there: the broad faces have 0.3 to front wall and back cover, the middle
+    of the top edge has the lip 0.3 over it, and only the 0.9 between lip and rib was
+    left]. The last 10 mm at either end are clear of the lip, about 3.2 mm up to the rib
+    over the battery, 6.6 wide; the bead (⌀2.3 × 3, `elec.scad` ntc_bead) lies there flat,
+    its leads straight into the notch. The PCM beside it warms the cell's end little:
+    at the 0.89 A charge its MOSFETs lose some 20 mW [estimate]. Wires (AWG 30, joints in
+    heat-shrink, twisted) extended first, then the NTC laid flat and held by Kapton tape,
+    the tape also the wires' strain relief; no glue or solder on the pouch. Its two wires run with the cell's through the notch, past the
     cell's plug in the field over the main board, unbroken, and in the tail to TS and the
     spare GND [chosen 2026-11-26: no plug of its own; a JST SH pair came only in large
     packs, and a second PH would take the cell's plug, putting the cell on TS]. A new

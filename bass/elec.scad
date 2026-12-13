@@ -264,17 +264,26 @@ function key_pts() = [end5, [end5[0], -3.85, wire_fl + 3.3], [63.0, -3.85, wire_
 // of the main board, along the bottom in front, and up to its pads
 ph_box = [[58.6, 63.1], [-9.2, -3.2], [-93.5, -81.0]];   // PH, mated, upright [estimate: 4.5 x 6.0 x 12.5]
 ntc_z   = ph_box[2][0];        // where the NTC's two join the tail, level with the PH plug's lower end
-ntc_cell = 88;                  // the NTC's wires along the cell, from 3 .. 5 mm off its far end [estimate]
+// [2026-12-13] the NTC's bead on the cell's top edge 7 mm from its PCM end, in the 10 mm left
+// clear by the lip over the top (case.scad cradle(); 3.2 up to the rib), beside the notch: the
+// lip leaves only 0.3 over the rest of the edge, so the wires could not run along the cell
+// [it sat 3 .. 5 mm off the far end before, its wires an 88 mm estimate along the cell].
+// MF52: an epoxy bead about d2.3 x 3, lying flat along x, its leads out of its +x end.
+ntc_bead = [44.5, -6.2, -72.98 + 1.15];   // centre: the cell's top -72.98 (case.scad bat_z + bat[2])
+ntc_bead_l = 3;
+ntc_bead_d = 2.3;
 // the cell's leads start 1.2 off its end (they leave it there); in the notches the wires keep
 // to its back part (y > -6), where the rib is cut
 function cell_pts() = [[52.7, -4.5, -76], [59.6, -4.5, -76], [60.85, -6.2, -78.5], [60.85, -6.2, ph_box[2][1]]];
-function ntc_pts()  = [[59.6, -4.5, -76], [65.1, -6.2, -79.5], [65.1, -6.2, ntc_z]];
+// from the bead over the cell's end and into the notch above the cell's leads, on into the field
+function ntc_pts()  = [ntc_bead + [ntc_bead_l / 2, 0, 0], [49, -5.0, -71.6], [51.7, -4.6, -71.9], [52.4, -4.5, -73.2], [59.6, -4.5, -73.2],
+                       [65.1, -6.2, -79.5], [65.1, -6.2, ntc_z]];
 function tail_pts() = [[60.85, -6.2, ph_box[2][0]], [60.0, -4.5, -94.6], [60.0, -4.5, -102.5], [60.0, -8.35, -108],
                        [60.0, -8.35, wire_fl + 1.15], [82, -8.35, wire_fl + 1.15], [83, -6.85, wire_fl + 1.15],
                        [83.5, -6.85, wire_fl + 3.2], [89, -6.85, wire_fl + 3.2], endb];
 function ntc_tail_pts() = [[65.1, -6.2, ntc_z], [62.5, -4.5, -94.6], [60.0, -4.5, -94.6]];
-// an NTC wire from the bead to its pad: along the cell, out through the notch, past the plug, in the tail
-function ntc_len() = ntc_cell + path_len(ntc_pts()) + path_len(ntc_tail_pts()) + path_len([for (i = [1 : len(tail_pts()) - 1]) tail_pts()[i]]);
+// an NTC wire from the bead to its pad: out through the notch, past the plug, in the tail
+function ntc_len() = path_len(ntc_pts()) + path_len(ntc_tail_pts()) + path_len([for (i = [1 : len(tail_pts()) - 1]) tail_pts()[i]]);
 module bat_wires() {
     bundle(cell_pts(), 2.4); bundle(ntc_pts(), 1.0);
     bx(ph_box[0], ph_box[1], ph_box[2]);
@@ -329,6 +338,8 @@ module key_strands() strands(mid(key_pts()), 5, awg30, [for (k = [0 : 4]) from_w
 module bat_strands() {
     strands(cell_pts(), 2, awg26, spread = 1.1, colours = ["red", "black"]);
     strands(ntc_pts(), 2, awg30, spread = 1.1, colours = ["purple", "black"]);
+    if (show_colour("black")) translate(ntc_bead) scale([ntc_bead_l, ntc_bead_d, ntc_bead_d] / ntc_bead_d)
+        sphere(d = ntc_bead_d, $fn = 24);   // the NTC's bead, drawn with the black wires
     if (show_colour("white")) bx(ph_box[0], ph_box[1], ph_box[2]);
     core = mid(tail_pts());
     starts = [[[59.85, -6.2, ph_box[2][0]]], [ntc_tail_pts()[0] - [0.4, 0, 0], ntc_tail_pts()[1] - [0, 0, 0.4]],

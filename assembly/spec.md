@@ -211,7 +211,7 @@ models on every build [2026-11-26: #4 was 180, #5 350, from older ways].
 | 3 | discant | gauge plates → into the pad's groove at x = ∓25, straight through the slanting channels → Hall board's J2 / J3 at x = ∓12 (NAU7802) | 2 half bridges, 3 each | pads / pads | 15 mm each | 60 mm each |
 | 4 | bass | spring-pin board's back pads → main board's pads, out of the mount's cavity and bore, round the corner at the foot's window, along the bottom at the back | 6: 3V3, GND, SDA, SCL, INT, DET | pads / pads | 114 mm | 190 mm |
 | 5 | bass | bass Hall board J1 → down its shaft, over the strap bar's block, beside the battery, along the bottom beside #4 (in front of it, over its shoulder through the right outer rib's notch) → main board's pads | 5: 3V3, GND, SDA, SCL, INT | SH plug / pads | 297 mm | 340 mm |
-| 6 | bass | battery: its own leads (+, −) and the taped-on NTC's two, out of the cell's compartment through the notch in the rib right of it, the cell's to its plug in the field over the main board, the NTC's on past it unbroken [2026-11-26: no plug]; from there a tail down through the rib over the power board and the column left of the main board, along the bottom in front of #5 and #4, up to the pads (+ BATP through the PTC, − GND, the NTC to TS and the spare GND) | 2 + 2 | JST PH 2-pin (the cell's) / pads; the NTC's: bead / pads | cell to plug 13 mm (its leads looped in the field), tail 81 mm; NTC 193 mm (88 along the cell [estimate]) | tail 130 mm; NTC 240 mm |
+| 6 | bass | battery: its own leads (+, −) and the taped-on NTC's two, out of the cell's compartment through the notch in the rib right of it, the cell's to its plug in the field over the main board, the NTC's on past it unbroken [2026-11-26: no plug]; from there a tail down through the rib over the power board and the column left of the main board, along the bottom in front of #5 and #4, up to the pads (+ BATP through the PTC, − GND, the NTC to TS and the spare GND) | 2 + 2 | JST PH 2-pin (the cell's) / pads; the NTC's: bead / pads | cell to plug 13 mm (its leads looped in the field), tail 81 mm; NTC 121 mm (from the bead beside the notch [2026-12-13; 193 with 88 along the cell before]) | tail 130 mm; NTC 170 mm |
 | 7 | bass | earphone jack's lugs → P19–P21 (the pads under the lugs); the lugs' angle is set by screwing the jack in, so 10 mm more, trimmed at the lugs | 3: tip, ring, sleeve | lugs / pads | 10 mm | 70 mm |
 
 - **Wire** [chosen]: AWG 30 stranded (7 × 0.1), PTFE thin wall, outside ⌀ ≤ 0.55 mm
@@ -261,8 +261,9 @@ models on every build [2026-11-26: #4 was 180, #5 350, from older ways].
      About 50 mm of #4 and 20 of #5 [estimate]: a hairpin of the ⌀2 bundle takes 4 of
      the 6.6, so the two lie one behind the other in x (3.8 of 3.9) or #5's loop goes up
      beside the battery.
-  6. Battery in, its PCM to the right; its leads and the NTC's laid into the notch at
-     the top of the rib beside it (open to the back) and plugged in the field over the
+  6. Battery in, its PCM to the right (+x; seen from the back, as the guide says, on
+     the left); the NTC taped on the top edge beside the notch; its leads and the
+     NTC's laid into the notch at the top of the rib beside it (open to the back) and plugged in the field over the
      main board; what is left of the cell's leads looped there. Back cover on.
   The main board then comes out again only by unsoldering its wires. **The battery**
   comes out without: cover off, both plugs pulled, the leads lifted out of the notch
@@ -278,9 +279,9 @@ models on every build [2026-11-26: #4 was 180, #5 350, from older ways].
   shielding, no twisted pairs needed.
 
 **Order list** [2026-11-26: from the cut lengths by colour, with spare; the gauges' run #3
-on their own leads]: AWG 30 PTFE stranded, by the metre: red 1 m (0.67 cut), black 2 m (0.91,
-with the NTC's return, 0.24, bead to pad), blue, yellow, green 1 m each (0.60), white 1 m
-(0.26), purple 1 m (0.24, the NTC's TS); 1 pre-crimped JST SH 5-pin cable (or SHR-05V-S +
+on their own leads]: AWG 30 PTFE stranded, by the metre: red 1 m (0.67 cut), black 2 m (0.84,
+with the NTC's return, 0.17, bead to pad [2026-12-13: 0.24 with the bead at the far end]), blue, yellow, green 1 m each (0.60), white 1 m
+(0.26), purple 1 m (0.17, the NTC's TS); 1 pre-crimped JST SH 5-pin cable (or SHR-05V-S +
 SSH-003T-P0.2-H and the crimp tool); heat shrink ⌀1.5 and ⌀3 (2:1); the counterpart of the
 cell's plug, a **pre-crimped JST PH 2-pin pair whose leads (AWG 26 or 28) are at least 130 mm
 long**: its leads are the battery's + and − tail, soldered straight to P15 / P12, so no AWG 26
