@@ -94,7 +94,7 @@ caption: Die Buchse von unten bis an den 0,8-mm-Rand
 
 ### Feder, O-Ring und Stift
 
-Den Deckel richtig herum hinlegen. Die Feder über das Rohr auf ihren Sitz, den O-Ring in die Senkung unter der Kappe, dann den Stift mit der Kappe von oben durch die Buchse stecken.
+Den Deckel richtig herum hinlegen. Die Feder über das Rohr auf ihren Sitz: Ihre unterste Windung rutscht über den Bund am Fuß des Rohrs, so steht die Feder mittig und streift nicht an der Wand ringsum. Dann den O-Ring in die Senkung unter der Kappe und den Stift mit der Kappe von oben durch die Buchse stecken.
 
 ```view
 frame: key

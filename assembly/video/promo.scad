@@ -31,7 +31,7 @@ GAUGE = GLOW == 0 ? [0.7, 0.72, 0.75] : GLOW > 0 ? [0.1, 0.45 + 0.3 * (1 - GLOW)
 module key(top, sl) {
     $fn = 32;
     translate([0, 0, top - 2]) cylinder(d = 15, h = 2);
-    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 12.4, h = sl); translate([0, 0, -1]) cylinder(d = 10.8, h = sl + 2); }
+    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 13.0, h = sl); translate([0, 0, -1]) cylinder(d = 11.4, h = sl + 2); }
 }
 module discant_keys() for (k = [0 : 3], i = [0 : 12 - k])
     let(n = [0, 13, 25, 36][k] + i)

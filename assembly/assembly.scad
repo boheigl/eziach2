@@ -25,7 +25,7 @@ D = "../build/discant/";
 module key(top, sl) {
     $fn = 24;
     translate([0, 0, top - 2]) cylinder(d = 15, h = 2);
-    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 12.4, h = sl); translate([0, 0, -1]) cylinder(d = 10.8, h = sl + 2); }
+    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 13.0, h = sl); translate([0, 0, -1]) cylinder(d = 11.4, h = sl + 2); }
     translate([0, 0, top - 12]) cylinder(d = 3.6, h = 10);
 }
 // the discant's 46 keys: row k at k * (10, 16, 3), 13 - k keys from x = -120 + 10 k

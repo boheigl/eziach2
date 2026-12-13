@@ -65,7 +65,7 @@ tb_gap_s = 0.1;      // over the shelf: the cover sits on the rim and the bosses
                      //   the bar comes down onto the shelf
 // THE RIBS [given 2026-11-21: a little stiffer, the keys must not strike, not bulky, nothing
 // past the housing in x/y]: thin triangular ribs behind the bar, one in the middle of each gap
-// between the first row's keys (9 from either axis: clear of caps r 7.5 and skirts r 6.2),
+// between the first row's keys (9 from either axis: clear of caps r 7.5 and skirts r 6.5),
 // from the bar's back at its full height down onto the cover plate at the keys' axes' line;
 // only in the gaps without a cover screw under it (every other one: 6 ribs, 40 apart), so the
 // screws stay free to reach. The bar's top stays under the pressed caps' rims by

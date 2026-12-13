@@ -95,7 +95,8 @@ mu_dry   = 0.25;     // dry or dirty [estimated]
 tube_od  = 6.6;
 
 /* [Hiding the spring: a skirt under the cap over a shroud on the cover] */
-shroud_gap  = 0.3;   // radial, spring to the shroud's inside
+shroud_gap  = 0.6;   // radial, spring to the shroud's inside [2026-12-13: 0.3 before; the spring
+                     // scraped audibly along the printed wall]
 shroud_wall = 0.8;
 skirt_gap   = 0.3;   // radial, shroud to the skirt: they never touch
 skirt_wall  = 0.8;
@@ -123,6 +124,12 @@ spring_rate = 0.098; // N/mm, catalogue (±10 %); stainless, weakly magnetic
 spring_lmin = 6.25;  // the catalogue's shortest working length (L1)
 spring_rest = 13.1;  // length at rest: 119 g, 149 g at the bottom [given 2026-11-15]
 seat_floor = 0.8;    // the cover plate left under the spring's seat, at its thinnest [given 2026-11-15]
+// [2026-12-13] a centring boss round the tube's foot, on the seat: the spring's bottom coil sits
+// on it, so the spring stands on the axis at both ends (the O-ring centres the top) and does
+// not wander the tube's 0.25 play out to the shroud's wall
+ctr_d    = 6.9;      // 0.1 radial inside the spring's d7.1
+ctr_h    = 1.5;      // the two closed end coils and a bit
+ctr_c    = 0.4;      // 45 deg chamfer at its top, so the spring finds it
 
 /* [Hall sensor — SOT-23 on the underside, on the axis] */
 sens_l   = 2.9;
@@ -247,6 +254,8 @@ assert(bore_lo > collar_d + 0.4, "collar touches the lower bore");
 assert(riser == 0 || (shroud_od - bore_wide) / 2 >= 1.5, "wall round the wide bore too thin");
 assert(riser == 0 || z_wide_lo <= z_step - 2, "the wide bore runs up into the bushing's way in");
 assert(z_tt > z_seat + 1, "tube does not rise above the cover");
+assert(ctr_d > tube_od && ctr_d <= spring_od - 2 * spring_wd - 0.2 + 1e-6, "centring boss: wider than the tube, 0.1 radial inside the spring");
+assert(z_seat + ctr_h < z_cu - stroke - oring_out - 2, "centring boss reaches the O-ring at the lower stop");
 assert(cbore_d <= spring_od - 2 * spring_wd, "O-ring counterbore wider than the spring's inside: the top coil loses its seat");
 assert(oring_id > bore_hi && oring_id < tube_od, "O-ring does not land on the tube's top");
 assert(oring_id >= pin_d, "O-ring too tight on the pin");
@@ -322,7 +331,7 @@ entry_lean = (bore_lo / 2 + entry_c) * tan(board_tilt);
 // [2026-12-05] The bass's back row: its long collar reaches 13 below the stop washer, where a
 // collar glued 1 deg askew and the rod's play in the bushing move its lower end some 0.35
 // sideways, about the 0.4 gap in the bore. Below the spring seat the tube is solid out to
-// the shroud (d10.2), so the bore opens to bore_wide there, up to 1 under the seat, with a
+// the shroud (d10.8), so the bore opens to bore_wide there, up to 1 under the seat, with a
 // 45 deg lead-in back to bore_lo for the bushing on its way up. Only the top 4 mm or so of
 // the collar run in bore_lo, close under the bushing, where it hardly moves sideways.
 bore_wide  = riser > 0 ? 6.0 : bore_lo;
@@ -342,6 +351,9 @@ module tube_cut() {
     translate([0, 0, z_seat]) difference() {   // the spring's room above the seat
         cylinder(d = shroud_id, h = z_sht);
         translate([0, 0, -1]) cylinder(d = tube_od, h = z_sht + 2);
+        // the centring boss; 48 sides (0.007 off round) keep the covers' meshes small for the 3D views
+        translate([0, 0, -1]) cylinder(d = ctr_d, h = ctr_h - ctr_c + 1, $fn = 48);
+        translate([0, 0, ctr_h - ctr_c - 0.01]) cylinder(d1 = ctr_d, d2 = ctr_d - 2 * ctr_c, h = ctr_c + 0.01, $fn = 48);
     }
 }
 // cover plate (one pitch of it, drawn flat) with the tube

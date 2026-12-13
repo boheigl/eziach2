@@ -14,8 +14,8 @@ The earlier case, `../../shape/OrderOnShape20260107/BassCase - Part BassCase.ste
   a real instrument: the example's caps sat 1.5 mm off their axes towards the other
   row, 13 apart, which the new keys cannot do: a round pin turns, and the cap must
   cover its skirt]; caps 11 mm high in front, 21 mm at the back. Front row x = −80 … 80
-  at y = 0, back row x = −70 … 90 at y = 14. The back row's spring shrouds (⌀10.2,
-  solid from the board up) stand 0.9 mm out of the step's face (y 9.8), 4.6 mm from
+  at y = 0, back row x = −70 … 90 at y = 14. The back row's spring shrouds (⌀10.8,
+  solid from the board up) stand 1.2 mm out of the step's face (y 9.8), 4.3 mm from
   the front caps' edges. The example has 8 per row; **2 × 9**
   [given]: the front row's 9th sits where the example has a half-closed well (x = −80),
   the back row's at x = 90 [chosen].

@@ -95,7 +95,7 @@ is above the board, and **the board has no key holes**.
 **Taking a key apart** [2026-11-23] (to change a spring, a bushing or a damaged key): the
 collar cannot be reached; it runs inside the tube's ⌀5.2 bore, its lower face 3.75 above
 the tube's bottom at rest and still 0.75 pressed, and from below a drill meets the rod's
-steel end first. Cutting the cap is awkward too: its skirt (⌀12.4, 0.8 wall, about 6.5
+steel end first. Cutting the cap is awkward too: its skirt (⌀13.0, 0.8 wall, about 6.5
 long) runs 0.3 over the shroud, so no jaw gets inside, and any cut through its 3.2 mm disc
 ends at the steel rod. So the key is pulled apart [estimated, to try on the prototype]:
 
@@ -172,7 +172,7 @@ up is the front row's key, 10 mm higher; spring, stops, field and guide are the 
 the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14 mm under
 the bushing, so a collar glued 1° askew (0.23 mm) and the rod's play in the bushing
 (about 0.1 mm there [estimated]) take up most of the 0.4 mm gap of the ⌀5.2 bore. Below
-the spring seat the tube is solid out to the shroud (⌀10.2), so the bore opens to **⌀6.0**
+the spring seat the tube is solid out to the shroud (⌀10.8), so the bore opens to **⌀6.0**
 there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 12.8), with a 45° lead-in back to
 ⌀5.2 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
 in ⌀5.2, where they hardly move sideways. The discant's and the bass's front row's 3 mm
@@ -205,9 +205,11 @@ both rows as `bass0_*` / `bass1_*`.
 
 ## 3a. Hidden spring [given: user, 2026-11-13]
 
-- **Skirt:** one piece with the cap, ⌀12.4 / ⌀10.8, reaching 7.3 mm below the
+- **Skirt:** one piece with the cap, ⌀13.0 / ⌀11.4, reaching 7.3 mm below the
   cap's underside.
-- **Shroud:** on the cover plate, ⌀10.2 / ⌀8.6, up to z = 6.3.
+- **Shroud:** on the cover plate, ⌀10.8 / ⌀9.2, 0.6 mm radially round the spring
+  [2026-12-13: was ⌀10.2 / ⌀8.6, 0.3 round the spring; the spring scraped audibly along
+  the printed wall].
 - They never touch (0.3 mm radial gap). At rest the skirt overlaps the shroud
   by 1 mm, so the spring is never visible.
 - At the lower stop the skirt stays 0.3 mm above the cover.
@@ -232,12 +234,17 @@ Cold drawn 304 is weakly magnetic (Misumi says so), far less than spring steel; 
 per-key calibration takes the rest out (§6).
 
 - **Seat** [given 2026-11-15]: a level floor between the tube (⌀6.6) and the shroud
-  (⌀8.6), 13.1 mm under the cap's underside (`spring_rest`), so the force stays as
+  (⌀9.2), 13.1 mm under the cap's underside (`spring_rest`), so the force stays as
   chosen whatever the heights below. Since the rim, the longer collar and the thicker
   cap raised the cap by 2.8 mm, the seat stands 1 mm above the plate's top (z 4.25),
   about 2.6 mm of material under it at its thinnest. It may not come lower than
   0.8 mm above the board at its outer edge up the discant's slope (`seat_floor`,
   asserted); that limit was reached when the seat was a groove in the plate.
+- **Centring boss** [2026-12-13]: round the tube's foot on the seat, ⌀6.9 × 1.5 with a
+  0.4 × 45° chamfer at its top, 0.1 radially inside the spring. The bottom coil sits on
+  it, so the spring stands on the axis at both ends (the O-ring centres the top) and
+  cannot wander the tube's 0.25 play out to the shroud. Before, it stood loose on the
+  flat seat, leant (closed, unground ends) and scraped along the shroud's wall.
 - **O-ring counterbore** ⌀7.1 (0.05 round the O-ring instead of 0.1), so it stays
   inside the spring and the top coil keeps its seat.
 

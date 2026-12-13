@@ -23,14 +23,20 @@ BASS1 := $(addprefix $(B)/bass1_,$(addsuffix .stl,$(BASS_PARTS))) $(addprefix $(
 
 all: $(STL) $(DOWN) $(BASS0) $(BASS1)
 
+# the bass's cover imports the tube's body and bores: as fine as the discant's cover makes
+# them ($fa 4, $fs 0.4; [2026-12-13] at key.scad's own 2 / 0.1 the bass's cover alone was
+# 7.6 MB in the 3D views)
+COVER_RES := -D '$$fa=4' -D '$$fs=0.4'
+TUBE_RES = $(if $(filter tube_body tube_cut,$*),$(COVER_RES))
+
 $(B)/bass0_%_down.stl: key.scad
 	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D travel=3 -D board_tilt=0 $<
 $(B)/bass1_%_down.stl: key.scad
 	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D travel=3 -D board_tilt=0 -D riser=10 $<
 $(B)/bass0_%.stl: key.scad
-	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D board_tilt=0 $<
+	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D board_tilt=0 $(TUBE_RES) $<
 $(B)/bass1_%.stl: key.scad
-	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D board_tilt=0 -D riser=10 $<
+	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ -D 'part="$*"' -D board_tilt=0 -D riser=10 $(TUBE_RES) $<
 
 $(B)/key.stl: key.scad
 	@mkdir -p $(B) && echo "  OPENSCAD $@" && $(OPENSCAD) -q -o $@ $<
