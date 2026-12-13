@@ -258,11 +258,15 @@ static int cmd_play(int argc, char **argv) {
 	if(argc != 4) { printf("play <board 0|1> <row> <key>\n"); return 0; }
 	int i = mapping_find(atoi(argv[1]), atoi(argv[2]), atoi(argv[3]));
 	if(i < 0) { printf("no such key\n"); return 0; }
+	// the control loop sets the volume from the bellows every round (0 without force), so it
+	// waits while the key sounds [2026-12-13: on the bench, without gauges, play was silent]
+	xSemaphoreTake(lock, portMAX_DELAY);
 	mapping_entry_t e = mapping_map(instrument_is_push(), i);
 	out_volume(100);
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), CONF_VELOCITY, true, e.cents[n]);
 	vTaskDelay(pdMS_TO_TICKS(700));
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), 0, false, 0.0f);
+	xSemaphoreGive(lock);
 	return 0;
 }
 
