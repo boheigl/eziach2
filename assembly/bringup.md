@@ -23,6 +23,9 @@ Löten auf Zeit: Für die Tests reichen Drähte, die später ersetzt werden. Die
 die Litzen gleich in der Länge und Farbe nach `assembly/spec.md` (Wiring) nehmen, dann
 bleiben sie drin.
 
+Die Tests der Hauptplatine (0–8) gibt es auch grafisch, jeder Messpunkt auf der Platine markiert:
+`main_pcb/bringup_view.py` schreibt `build/main_pcb/bringup.html`.
+
 ## 0. Sichtprüfung (alle Platinen)
 
 - [ ] Hauptplatine: USB-C-Buchse sauber gelötet (Schirmbeine, keine Brücken zwischen den
@@ -42,7 +45,7 @@ Mit dem Multimeter (Widerstand) gegen GND messen, bevor irgendwo Strom drankommt
 
 | Platine | Messen | Erwartet |
 |---|---|---|
-| Hauptplatine | VBUS (USB-Buchse, Pin A4/B4) | nicht unter 1 kΩ |
+| Hauptplatine | VBUS an Pad 1 von C4 (4,7 µF neben dem Lader; die Pins der USB-Buchse J1 sind zu fein) | nicht unter 1 kΩ |
 | Hauptplatine | BATP (P15) | nicht unter 1 kΩ |
 | Hauptplatine | 3,3 V (P7) | nicht unter 100 Ω (Modul und Wandler laden langsam auf) |
 | Hauptplatine | 3,3 V Diskant (P2) | hochohmig: der Schalter Q3 ist aus |
@@ -62,7 +65,11 @@ Am besten über einen USB-C-Messadapter oder ein strombegrenztes Netzteil.
 - [ ] USB anstecken. **Erwartet:** unter 150 mA ohne Firmware.
 - [ ] 3,3 V an P7 gegen GND (P8): **3,25 … 3,35 V**.
 - [ ] 3,3 V Diskant an P2: **0 V** (ohne DET bleibt der Diskant stromlos).
-- [ ] Lade-LED: ohne Akku kann sie rot flackern oder aus sein; beides ist ohne Zelle normal.
+- [ ] Lade-LED: ohne Akku **schwach grün**, kein Rot. Grün heißt USB erkannt (~PGOOD); ohne NTC liegt
+      TS hoch, der Lader lädt nicht, ~CHG bleibt frei und schaltet Grün durch. Schwach ist richtig:
+      1,5 mA je Farbe (`main_pcb/spec.md` §2, Charge light) [geprüft 2026-12-12 an der ersten Platine].
+- [ ] Am PC meldet sich ein Espressif-Gerät „USB JTAG/serial debug unit“ (`lsusb`: 303a:1001), auch
+      ohne Firmware: 3,3 V, ESP32 und USB laufen.
 
 **Wenn nicht:** Stimmen die 3,3 V nicht, an VSYS (Ausgang des Laders) messen: etwa 4,4 … 5 V
 an USB. Ist VSYS da, aber 3,3 V nicht, liegt es am Wandler U5 oder an seinem EN (Q2, D2).
