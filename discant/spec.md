@@ -217,8 +217,13 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
 - **Cover: flat, underside down, diagonal** (271 × 73 × 29 mm, about 214 mm along the
   diagonal): the plate on the bed, the tubes up, leaning 10.6°; supports only under the
   thumb bar's lobes if needed (point 2). [2026-12-06: "top down" before, which meant this]
+  **Smooth tubes and shrouds** [2026-12-13: the spring scraped audibly along the shroud's
+  layer ridges]: in the slicer a height-range modifier at 0.12 mm layers from the plate's
+  top up over the tubes (the rest at 0.2), scarf seam on the outer walls, outer walls at
+  80 mm/s at most, the PETG dried; as `../key_proto/bambu.py` does for the test prints.
+  The bass's cover the same.
 - **Test print** [given 2026-12-06: one print for both]: `make test_print_bambu` (about
-  2 h 7 min, 44 g; `make test_view` shows it in 3D) puts the two tests below on one plate,
+  3 h 2 min, 44.5 g, the tubes at 0.12 mm [2026-12-13; 2 h 7 min before]; `make test_view` shows it in 3D) puts the two tests below on one plate,
   the fit test on the left, the screw test on the right.
 - **Fit test** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
   holes to choose] (`fit_test.scad`), as the parts lie:

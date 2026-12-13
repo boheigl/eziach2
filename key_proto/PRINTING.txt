@@ -23,8 +23,10 @@ HOW TO PRINT
 4. Plate: textured PEI. PETG sticks too well to smooth PEI and can tear it.
 
 Settings already in the files (in case you need to redo them):
-  0.16 mm layers, 3 walls, 5 top and 5 bottom layers, 25 % gyroid infill,
-  no support, no brim (add a brim only if the small collars come loose).
+  0.20 mm layers, the cover (and the fit test's tube) at 0.12 mm, 3 walls,
+  5 top and 5 bottom layers, 25 % gyroid infill, scarf seam on the outer walls,
+  outer walls at 80 mm/s, no support, no brim (add a brim only if the small
+  collars come loose). Dry the PETG first (65 C, 4-6 h).
 
 Do not rotate or turn the parts: each one lies on the face it must be printed on.
 The tubes on the cover lean slightly on purpose.

@@ -88,17 +88,24 @@ Settings [chosen; values the printer's profile does not fix]:
   comes out 1.6 either way (8 layers; the collar's gap then 0.37 instead of 0.3, the
   screw 0.07 deeper, both harmless). Heights land within 0.1 instead of 0.08; the fits
   lie in the plate's plane, and the firmware takes each key's rest as it finds it.
+  **The parts with the tubes at 0.12** [2026-12-13: the spring scraped audibly along the
+  shroud's layer ridges]: the cover, the fit test's tube and the test print's tubes, as
+  a per-object layer height (`bambu.py`, TUBE_OBJECTS); the rest stays at 0.2.
+- **Smooth walls** [2026-12-13]: scarf seam on the outer walls (every hole's surface too),
+  outer walls at 80 mm/s at most (the profile's 200). The same for the cases' covers when
+  they are sliced by hand. Dry the PETG (65 °C, 4–6 h): wet, it leaves pimples on the walls.
 - **Walls 3**, top and bottom 5 layers; infill 25 % gyroid (tray and cover; the bosses,
   tubes and caps are solid from the walls alone).
-- **No supports.** Seam aligned or at the back. Brim only if the collars come loose
+- **No supports.** Seam aligned (as a scarf, above). Brim only if the collars come loose
   (4.4 mm footprint).
 
 **Bambu Studio projects:** `make bambu` (needs the Bambu Studio AppImage, `BAMBU=`) turns both
 into projects for the X2D, `plate_x2d.3mf` and `fit_test_x2d.3mf`: printer "Bambu Lab X2D
 0.4 nozzle", filament "Bambu PETG HF @BBL X2D 0.4 nozzle", process "0.20mm Standard @BBL
 X2D" with the settings above laid over it (`bambu.py`), textured PEI plate, the layout kept,
-sliced. Bambu Studio 2.09 estimates 11 min and 2.1 g for the fit test, 1 h 12 min and 33.9 g
-for the plate. Press "Slice plate" once more before sending: the command line leaves the
+sliced, then sliced again with the tubes' objects at 0.12. Bambu Studio estimates 20 min and
+2.2 g for the fit test, 1 h 47 min and 34.0 g for the plate [2026-12-13; 11 min and 1 h 12 min
+at 0.2 throughout and full-speed outer walls]. Press "Slice plate" once more before sending: the command line leaves the
 plate's printer model id empty, which the GUI fills.
 
 **For someone else printing on an X2D:** `make zip` packs the plate's project

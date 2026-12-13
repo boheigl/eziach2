@@ -15,10 +15,18 @@ another; the command line wants them whole), lays the spec's settings over the p
 slice it and save it as a project: BUILD_DIR/<NAME>_x2d.3mf for each BUILD_DIR/<NAME>.3mf
 (default plate and fit_test; ../discant/Makefile passes holder_test).
 
+Smooth walls for the springs [2026-12-13: the spring scraped audibly along the shroud's
+printed wall]: a scarf seam on the outer walls (the surface of every hole too) instead of
+a seam's ridge, outer walls at no more than OUTER_WALL_SPEED, and the objects with the keys'
+tubes and shrouds (TUBE_OBJECTS) at TUBE_LAYER, half the steps of the 0.20 layers. A
+per-object layer height is read only from Bambu Studio's own projects, so those plates are
+sliced twice: once as they come, then again from that project with the objects' layer
+height set in its model_settings.config.
+
 The command line leaves the plate's printer_model_id empty (the G-code itself names the
 X2D); pressing "Slice plate" in Bambu Studio before sending fills it, as for any project.
 """
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, zipfile
 
 MACHINE  = "Bambu Lab X2D 0.4 nozzle"
 PROCESS  = "0.20mm Standard @BBL X2D"
@@ -34,7 +42,14 @@ PROCESS_SET = {
     "seam_position": "aligned",
     "enable_prime_tower": "0",       # one filament
     "curr_bed_type": "Textured PEI Plate",
+    # [2026-12-13] scarf seam on the outer walls; the process's setting counts only with the override
+    "seam_slope_type": "external",
+    "override_filament_scarf_seam_setting": "1",
 }
+OUTER_WALL_SPEED = 80    # mm/s, every extruder variant (the profile's 200 / 500; 50 stays 50)
+# objects (plate.py's part names) that carry the keys' tubes and shrouds, and their layer height
+TUBE_OBJECTS = {"cover", "tube", "tubes"}
+TUBE_LAYER = "0.12"
 
 
 def profiles(root):
@@ -91,6 +106,9 @@ def main(bambu, build, names=("plate", "fit_test")):
     process = flat(idx, PROCESS)
     filament = flat(idx, FILAMENT)
     process.update(PROCESS_SET)
+    process["outer_wall_speed"] = ["%g" % min(float(v), OUTER_WALL_SPEED)
+                                   for v in process["outer_wall_speed"]]
+    filament["filament_scarf_seam_type"] = ["external"]   # the same, should the filament's count
     # whole presets, marked as the user's own based on the system ones
     for p, name, base in ((machine, MACHINE, MACHINE), (process, PROCESS + " - " + os.path.basename(build).replace("_", " "), PROCESS),
                           (filament, FILAMENT, FILAMENT)):
@@ -104,19 +122,55 @@ def main(bambu, build, names=("plate", "fit_test")):
         paths[key] = os.path.join(work, key + ".json")
         json.dump(p, open(paths[key], "w"), indent=1)
 
-    for src, dst in ((n + ".3mf", n + "_x2d.3mf") for n in names):
-        cmd = run + ["--debug", "2",
-               "--load-settings", paths["machine"] + ";" + paths["process"],
-               "--load-filaments", paths["filament"],
-               "--arrange", "0", "--orient", "0",
-               "--slice", "0",
-               "--outputdir", build, "--export-3mf", dst,
-               os.path.join(build, src)]
-        print("  BAMBU   ", os.path.join(build, dst), flush=True)
+    def slice_(src, dst, settings=True):
+        cmd = run + ["--debug", "2"]
+        if settings:
+            cmd += ["--load-settings", paths["machine"] + ";" + paths["process"],
+                    "--load-filaments", paths["filament"]]
+        cmd += ["--arrange", "0", "--orient", "0",
+                "--slice", "0",
+                "--outputdir", build, "--export-3mf", dst,
+                os.path.join(build, src)]
+        if os.path.exists(os.path.join(build, dst)) and src != dst:
+            os.remove(os.path.join(build, dst))
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(os.path.join(build, dst)):
             sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
             sys.exit("Bambu Studio failed on %s (exit %d)" % (src, r.returncode))
+
+    for src, dst in ((n + ".3mf", n + "_x2d.3mf") for n in names):
+        print("  BAMBU   ", os.path.join(build, dst), flush=True)
+        slice_(src, dst)
+        tmp = dst.replace(".3mf", "_layers.3mf")
+        if set_tube_layer(os.path.join(build, dst), os.path.join(build, tmp)):
+            slice_(tmp, dst, settings=False)
+            os.remove(os.path.join(build, tmp))
+
+
+def set_tube_layer(project, out):
+    """Copies the project with TUBE_LAYER on its TUBE_OBJECTS; False if it has none."""
+    z = zipfile.ZipFile(project)
+    cfg = z.read("Metadata/model_settings.config").decode()
+    hit = []
+    def obj(m):
+        name = re.search(r'<metadata key="name" value="([^"]*)"/>', m.group(0)).group(1)
+        if name not in TUBE_OBJECTS:
+            return m.group(0)
+        hit.append(name)
+        o = re.sub(r'\n\s*<metadata key="layer_height" value="[^"]*"/>', "", m.group(0))
+        return re.sub(r'(<metadata key="name" value="[^"]*"/>)',
+                      r'\1\n    <metadata key="layer_height" value="%s"/>' % TUBE_LAYER, o, count=1)
+    cfg = re.sub(r"<object id=.*?</object>", obj, cfg, flags=re.S)
+    if not hit:
+        return False
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as w:
+        for i in z.infolist():
+            if i.filename == "Metadata/model_settings.config":
+                w.writestr(i, cfg)
+            elif not i.filename.startswith("Metadata/plate_1.gcode"):   # sliced again
+                w.writestr(i, z.read(i.filename))
+    print("            %s at %s mm layers" % (", ".join(sorted(set(hit))), TUBE_LAYER), flush=True)
+    return True
 
 
 if __name__ == "__main__":
