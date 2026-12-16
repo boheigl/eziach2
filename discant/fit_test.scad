@@ -19,13 +19,26 @@
 //   B 2.5 … 2.8     M2 inserts ⌀3.0 (Hanglife M2 x 3; no figure found), 4.3 deep
 // Each hole has 1.4 mm or more round it, as the ⌀6 bosses (../insert.scad).
 //
+// [2026-12-16: the key prototype's springs were too tight and scratched, where unknown]
+// "springs": a row of 4 tubes like "tubes", the shroud wider each time: the spring's room
+// shroud_id = 8.0 + 2 x shroud_gap, 8.60 / 8.90 / 9.20 / 9.50 (8.60 today), engraved in front.
+// The bushing's way in 5.40 and seat 5.15 (the middle of "tubes"; glue the bushing if it is
+// loose). The tube itself (⌀6.6 in the spring's ⌀7.1) stays: its wall round the bushing
+// leaves no room.
+// "caps": for each of those tubes three caps, the skirt's gap round the shroud 0.30 / 0.45 /
+// 0.60 (0.30 today), each with its shroud's and its skirt's inner ⌀ engraved in the top.
+//
 // make fit_test (Makefile): ../build/discant/print_<part>.stl and fit_test.3mf.
 
 include <hall.scad>
 
-part  = "tubes";                  // "tubes", "screws_h", "screws_v"
+part  = "tubes";                  // "tubes", "screws_h", "screws_v", "springs", "caps"
 slips = [0.15, 0.25, 0.35, 0.45]; // the Makefile passes the same lists it built the tubes for
 fits  = [0, -0.05, -0.1, -0.15, -0.2];
+sgaps = [0.3, 0.45, 0.6, 0.75];   // shroud_gap, the Makefile passes these too
+kgaps = [0.3, 0.45, 0.6];         // skirt_gap
+spr_slip = 0.35; spr_fit = -0.1;  // the springs' tubes' bushing sizes (as the Makefile)
+spring_od = 8; shroud_wall = 0.8; // as key.scad
 bush_od = 5.05;                   // as key.scad (measured)
 F = "../build/discant/fit/";
 
@@ -65,6 +78,30 @@ module tubes() difference() {
     for (j = [0 : ny - 1]) top_text(num(bush_od - fits[j]), plate_x[0] + margin / 2 + 0.6, j * pitch, 2.2);
 }
 
+// --- springs: one row of tubes, the shroud wider each time
+module spr_stl(kind, g) import(str(F, "sprtube_", kind, "_", g, ".stl"));
+module springs() let(n = len(sgaps), px = [-margin - pitch / 2, (n - 0.5) * pitch], py = [-margin - pitch / 2, pitch / 2 + 3])
+difference() {
+    union() {
+        on_slab() translate([px[0], py[0], 0]) cube([px[1] - px[0], py[1] - py[0], cover_t]);
+        difference() {
+            for (i = [0 : n - 1]) at_slab(i * pitch, 0) spr_stl("body", sgaps[i]);
+            below_top();
+        }
+    }
+    for (i = [0 : n - 1]) at_slab(i * pitch, 0) {
+        spr_stl("cut", sgaps[i]);
+        translate([0, 0, -3]) cylinder(d = bush_od + spr_slip, h = 4);
+    }
+    for (i = [0 : n - 1]) top_text(num(spring_od + 2 * sgaps[i]), i * pitch, py[0] + margin / 2 + 0.3, 2.6);
+}
+
+// --- caps: top down, a column per shroud, a row per skirt gap
+cap_pitch = 17;
+module caps() for (i = [0 : len(sgaps) - 1], j = [0 : len(kgaps) - 1])
+    translate([i * cap_pitch, j * cap_pitch, 0]) rotate([180, 0, 0])
+        import(str(F, "cap_", sgaps[i], "_", kgaps[j], ".stl"));
+
 // --- screws
 holes = [["P", 1.6, 6], ["P", 1.7, 6], ["P", 1.8, 6],
          ["A", 3.0, 4.3], ["A", 3.1, 4.3], ["A", 3.2, 4.3], ["A", 3.3, 4.3],
@@ -97,3 +134,5 @@ assert(blk_h / 2 - 3.3 / 2 >= 1.4 - 1e-6 && blk_d - 6 >= 1.4 - 1e-6, "too little
 if (part == "tubes") off_slab() tubes();
 if (part == "screws_h") screw_block(true);
 if (part == "screws_v") screw_block(false);
+if (part == "springs") off_slab() springs();
+if (part == "caps") caps();

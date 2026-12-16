@@ -218,8 +218,9 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   diagonal): the plate on the bed, the tubes up, leaning 10.6°; supports only under the
   thumb bar's lobes if needed (point 2). [2026-12-06: "top down" before, which meant this]
 - **Test print** [given 2026-12-06: one print for both]: `make test_print_bambu` (about
-  2 h 7 min, 44 g; `make test_view` shows it in 3D) puts the two tests below on one plate,
-  the fit test on the left, the screw test on the right.
+  2 h 53 min, 59 g with the spring test [2026-12-16]; `make test_view` shows it in 3D) puts
+  the tests below on one plate, the fit test on the left, the screw test on the right, the
+  spring test's tubes under the fit test and its caps under the screw test.
 - **Fit test** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
   holes to choose] (`fit_test.scad`), as the parts lie:
   - a piece of cover with 12 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
@@ -242,6 +243,24 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
     ⌀3.6 inserts (A: Ruthex, CNC Kitchen) and ⌀2.5 … 2.8 for ⌀3.0 inserts (B: Hanglife).
   The chosen sizes go into `../switch_hall/key.scad` (`bush_slip`, `bush_fit`), the
   housing's and the bass's `pilot_d`, or `../insert.scad`.
+- **Spring test** [given 2026-12-16: on the key prototype the springs were too tight and
+  scratched, where unknown] (`fit_test.scad` "springs", "caps"): printed holes come out
+  about 0.27 small, so the spring's 0.3 a side in the shroud and the skirt's 0.3 round the
+  shroud print about 0.15, less where the leaning tube's layers step.
+  - 4 tubes in a piece of cover, as the cover prints, the shroud's inside
+    ⌀8.60 / 8.90 / 9.20 / 9.50 (`shroud_gap` 0.30 … 0.75; 8.60 today), engraved in front;
+    the bushing's way in 5.40 and seat 5.15 (glue the bushing if it is loose);
+  - for each of them 3 caps, top down, the skirt's gap round the shroud 0.30 / 0.45 / 0.60
+    (`skirt_gap`; 0.30 today; ⌀14 the most the cap allows), the shroud's and the skirt's
+    inside engraved in the top.
+  - The tube (⌀6.6 in the spring's ⌀7.1) is not varied: its wall round the bushing leaves no
+    room. If the spring rubs on it, that shows on every tube.
+  To try: bushing into the tube, a UY8-25 round it, the rod through the bushing and pressed
+  into a cap (no glue), then press the cap fully down a few times, straight and at its edge,
+  and let go: the spring must come back freely and not scratch; then the same with the
+  next skirt. Note where it touches (spring in the shroud, skirt over the shroud, spring on
+  the tube). The smallest sizes that run freely go into `../switch_hall/key.scad`
+  (`shroud_gap`, `skirt_gap`).
 - **Screw test** [given 2026-12-06: the self-tapping screws, with variants]
   (`screw_test.scad`): the three joints as built and
   as printed, each with pilots ⌀1.5 … 1.9, the size engraved beside each, with a spacer as

@@ -115,6 +115,10 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
      with 15c): which way
      in and seat take the bushing, which pilot or insert hole holds; then the sizes into
      `key.scad`, `pilot_d` or `insert.scad` (`discant/spec.md`, Printing).
+15d. **Spring test** [2026-12-16] (in the same test print; the key prototype's springs were
+     too tight and scratched, where unknown): 4 tubes with the shroud ⌀8.60 … 9.50, 3 caps
+     each with the skirt's gap 0.30 … 0.60; which touches, and the smallest that runs
+     freely, into `key.scad` (`shroud_gap`, `skirt_gap`) (`discant/spec.md`, Printing).
 15c. **Screw test** [2026-12-06] (in the same test print): the self-tapping brass
      screws in the three joints, pilots 1.5 … 1.9; decides `pilot_d` and whether the M2
      inserts (branch `gewindeeinsaetze`) are needed.

@@ -237,6 +237,7 @@ echo(str("height: cap top ", z_ct, " .. board underside ", z_bot, " = ", z_ct - 
 assert(e_dry >= cap_d / 2, "guide too short: a press at the cap's edge can jam it once the bushing runs dry");
 // the two walls round the bushing are not checked for ../discant/fit_test.scad's wider sizes
 fit_test = false;
+cap_label = "";      // engraved in the cap's top, lines split at "|": test caps only
 assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.8 - 1e-6, "tube wall too thin round the bushing");
 assert(l_bot >= spring_lmin, "spring too short at the lower stop");
 assert(l_rest < spring_l0, "spring has no preload");
@@ -280,7 +281,14 @@ module cap() translate([0, 0, z_cu + dz]) difference() {
     }
     translate([0, 0, -0.01]) cylinder(d = pin_d - 0.05, h = cap_sock);   // press fit
     translate([0, 0, -0.01]) cylinder(d = cbore_d, h = oring_seat + 0.01);    // O-ring seat
+    // a test cap's sizes, engraved in its top, lines split at "|" (../discant/fit_test.scad)
+    if (cap_label != "") let(lines = split_bar(cap_label), n = len(lines))
+        for (i = [0 : n - 1]) translate([0, (n - 1) / 2 * 3.4 - i * 3.4, cap_h - 0.4])
+            linear_extrude(0.41) text(lines[i], size = 2.6, halign = "center", valign = "center",
+                                      font = "Liberation Sans:style=Bold");
 }
+function split_bar(s, i = 0, cur = "") = i >= len(s) ? [cur]
+    : s[i] == "|" ? concat([cur], split_bar(s, i + 1, "")) : split_bar(s, i + 1, str(cur, s[i]));
 // skirt, one piece with the cap: hides the spring
 module skirt() translate([0, 0, z_cu - skirt_l + dz]) difference() {
     cylinder(d = skirt_od, h = skirt_l + 0.01);

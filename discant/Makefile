@@ -108,13 +108,32 @@ $(FIT)/tube_%.stl: ../switch_hall/key.scad
 FIT_LISTS := -D 'slips=[$(subst $(eval) ,$(comma),$(SLIPS))]' -D 'fits=[$(subst $(eval) ,$(comma),$(FITS))]'
 $(B)/print_tubes.stl: fit_test.scad hall.scad $(TUBES)
 	$(call scad,$<,-D 'part="tubes"' $(FIT_LISTS))
+# [2026-12-16] the spring's room: the shroud's gap (shroud_gap) on 4 tubes, 3 caps each with the
+# skirt's gap (skirt_gap); the bushing's sizes fixed in the middle of the tubes' (fit_test.scad)
+SGAPS := 0.3 0.45 0.6 0.75
+KGAPS := 0.3 0.45 0.6
+SPR_TUBES := $(foreach g,$(SGAPS),$(FIT)/sprtube_body_$(g).stl $(FIT)/sprtube_cut_$(g).stl)
+$(FIT)/sprtube_%.stl: ../switch_hall/key.scad
+	@mkdir -p $(FIT) && echo "  OPENSCAD $@" && set -- $(subst _, ,$*) && \
+	$(OPENSCAD) -q -o $@ -D "part=\"tube_$$1\"" -D bush_slip=0.35 -D bush_fit=-0.1 -D shroud_gap=$$2 -D fit_test=true $<
+SPR_CAPS := $(foreach g,$(SGAPS),$(foreach k,$(KGAPS),$(FIT)/cap_$(g)_$(k).stl))
+$(FIT)/cap_%.stl: ../switch_hall/key.scad
+	@mkdir -p $(FIT) && echo "  OPENSCAD $@" && set -- $(subst _, ,$*) && \
+	$(OPENSCAD) -q -o $@ -D 'part="cap"' -D shroud_gap=$$1 -D skirt_gap=$$2 \
+	  -D "cap_label=\"$$(python3 -c "import sys; g,k=map(float,sys.argv[1:]); s=8+2*g; print('%.2f|%.2f' % (s, s+1.6+2*k))" $$1 $$2)\"" $<
+SPR_LISTS := -D 'sgaps=[$(subst $(eval) ,$(comma),$(SGAPS))]' -D 'kgaps=[$(subst $(eval) ,$(comma),$(KGAPS))]'
+$(B)/print_springs.stl: fit_test.scad hall.scad $(SPR_TUBES)
+	$(call scad,$<,-D 'part="springs"' $(SPR_LISTS))
+$(B)/print_caps.stl: fit_test.scad $(SPR_CAPS)
+	$(call scad,$<,-D 'part="caps"' $(SPR_LISTS))
 $(B)/print_screws_h.stl $(B)/print_screws_v.stl: $(B)/print_%.stl: fit_test.scad
 	$(call scad,$<,-D 'part="$*"')
 SCREW_PARTS := keyboard keyboard_spacer pillars cover_spacer pads board_spacer
 SCREW_STL   := $(addprefix $(B)/print_,$(addsuffix .stl,$(SCREW_PARTS)))
 $(SCREW_STL): $(B)/print_%.stl: screw_test.scad
 	$(call scad,$<,-D 'part="$*"')
-TEST_STL := $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl $(SCREW_STL)
+TEST_STL := $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl $(SCREW_STL) \
+            $(B)/print_springs.stl $(B)/print_caps.stl
 test_print: $(B)/test_print.3mf
 $(B)/test_print.3mf: plate.py ../key_proto/plate.py $(TEST_STL)
 	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)

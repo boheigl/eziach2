@@ -10,7 +10,9 @@ opens, with ../key_proto/plate.py's writer: each part lying as printed (print.sc
                                     BUILD_DIR/test_print.3mf   the bushing's tubes, the screws'
                                                                holes (fit_test.scad) and the
                                                                self-tapping screws' joints
-                                                               (screw_test.scad), one plate
+                                                               (screw_test.scad), the
+                                                               spring's room (wider shrouds
+                                                               and skirts), one plate
 Each is written when its parts are built.
 """
 import os, sys
@@ -34,7 +36,10 @@ TEST_PRINT = [("tubes", 1, [(80, 200)]),         # 5 rows of tubes: y 160 .. 240
               ("pillars", 1, [(190, 162)]),
               ("cover_spacer", 1, [(190, 145)]),
               ("pads", 1, [(190, 128)]),
-              ("board_spacer", 1, [(190, 112)])]
+              ("board_spacer", 1, [(190, 112)]),
+              # [2026-12-16] the spring's room: 4 tubes with wider shrouds, 12 caps for them
+              ("springs", 1, [(80, 110)]),
+              ("caps", 1, [(190, 70)])]
 
 if __name__ == "__main__":
     build = sys.argv[1] if len(sys.argv) > 1 else "../build/discant"
