@@ -57,6 +57,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | LiPo cell 1S, pouch 606090, 4000 mAh, with PCM and 10k NTC, 3 wires (e.g. DNK606090; 92 × 60 × 6.0 with the PCM) | 1 | [checked 2026-11-15: datasheet] |
 | or: the same cell with 2 wires (e.g. EREMIT 606090), and Kapton tape | 1 | **ordered 2026-11-26** (the Kapton tape bought); variant, `bass/spec.md`; no 3-wire cell found [2026-11-26], so this one |
 | NTC **MF52-103, B 3950** (10 kΩ at 25 °C, epoxy bead ⌀2–2.5), for the 2-wire cell | 1 | **ordered 2026-11-26**; chosen 2026-11-26; taped to the cell's top edge (`bass/spec.md`, variant). B 3950 instead of the design's 3435: the charger's TS window moves from 0 … 50 °C to about 4 … 46 °C (computed), inside the cell's 0 … 45 °C |
+| Foam tape, self-adhesive, closed cell (EPDM, neoprene or PE), **1 mm** thick, about 5 mm wide | about 80 mm | [open: to buy] [2026-12-13]; against the battery rattling: a strip under the cradle's lip and a pad on its end stop (`bass/spec.md`, Battery) |
 | Panel jack **Switchcraft 35PRM3** | 1 | **ordered 2026-11-26**; screwed into the case's tapped hole, its nut unused; tap **M6 × 0.75** (fine) for the ⌀5.3 hole, threadlocker |
 | Hand strap, hook-and-loop (Velcro) 51 × 2 mm | 1 | in stock [given 2026-11-26]; one layer through each slot, the ends folded back onto themselves; the slots follow it (`bass/case.scad` strap_w) |
 | Main board, Hall board bass (assembled) | 1 + 1 | `main_pcb`, `hall_pcb/bass` |

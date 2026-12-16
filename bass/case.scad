@@ -132,7 +132,19 @@ module cavity3d() intersection() {
 
 bat_xy = [(plate_x[0] + plate_x[1]) / 2 - bat[0] / 2, box_back - back_t - bat_gap - bat[1]];
 bat_z  = z_bot + floor_b + 6;
-module battery() translate([bat_xy[0], bat_xy[1], bat_z]) cube(bat);
+module battery() { translate([bat_xy[0], bat_xy[1], bat_z]) cube(bat); bat_foam(); }
+// [2026-12-13] against rattling: self-adhesive closed-cell foam, 1 mm, drawn pressed into the
+// gaps it fills: a strip under the lip over the cell's top (the 0.3 there and the 0.3 under the
+// shelf, so 1 mm goes to about 0.6; it presses the cell onto the shelf), and a pad on the end
+// stop away from the PCM (the cradle is 93.6 inside, the cell 92 .. 92.5: one or two layers).
+// Clear of the NTC and the wires at the PCM's end; no pressure on the PCM.
+foam_top = [[-25, 25], 4];            // x span, width (y) round the cell's middle
+foam_end = [[2, 15], 4];               // z span above the cell's bottom (the stop is 17.7 high), width
+module bat_foam() {
+    yc = bat_xy[1] + bat[1] / 2;
+    translate([foam_top[0][0], yc - foam_top[1] / 2, bat_z + bat[2]]) cube([foam_top[0][1] - foam_top[0][0], foam_top[1], bat_gap]);
+    translate([bat_xy[0] - bat_gap, yc - foam_end[1] / 2, bat_z + foam_end[0][0]]) cube([bat_gap, foam_end[1], foam_end[0][1] - foam_end[0][0]]);
+}
 module cradle() {
     x0 = bat_xy[0] - bat_gap; x1 = bat_xy[0] + bat[0] + bat_gap;
     y0 = plate_y[1] - 0.01; y1 = box_back - back_t - rib_gap;   // short of the back cover

@@ -167,7 +167,14 @@ keys: `../BOM.md`.
   wires (e.g. DNK606090 [datasheet]; 3-wire variants with JST-PH are sold). With the PCM it
   is 92 × 60 × 6.0 (some list 92.5); the cradle takes 93 [chosen 2026-11-15; was 90].
   Between front wall and back cover, 0.3 clear each side: a shelf under it, stops at its
-  ends, a lip over its top. Clear of case, board, wires, back cover and screws (the
+  ends, a lip over its top. **Against rattling** [2026-12-13: the 70 g cell had 0.3 … 1.6
+  play and nothing holding it]: self-adhesive closed-cell foam 1 mm (EPDM, neoprene or PE),
+  a strip 50 × 4 under the lip (x −25 … 25; 1 mm into the 0.6 left over shelf and lip, so
+  it presses the cell onto the shelf) and a pad 13 × 4 on the end stop away from the PCM
+  (one or two layers, as the cell's length leaves room: the cradle 93.6 inside, cells
+  92 … 92.5). Both stay in the case when the cell is changed; none on the PCM, clear of the
+  NTC and the wires. Soft on purpose: a pouch cell grows a little with age and must not be
+  clamped hard. Drawn pressed, with the battery (`case.scad` bat_foam()). Clear of case, board, wires, back cover and screws (the
   control, a 93 mm cell in the old 90 mm cradle, overlapped by 255 mm³). **Its leads**
   [2026-11-25: the compartment was closed all round, the leads had no way out]: the cell
   lies with its PCM to the right; its leads leave at the top of that end [unverified:

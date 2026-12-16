@@ -470,7 +470,9 @@ caption: Der Riemen über dem Handrücken, jedes Ende durch zwei Schlitze
 
 ### Akku
 
-Den Akku so einlegen, wie er geliefert ist: Seine Hülle und jede Umhüllung (Schrumpffolie, Band um die Schutzplatine) bleiben dran; das Fach ist auf die 6,0 mm mit Umhüllung ausgelegt. Die Schutzplatine kommt nach links. Den NTC flach auf die obere Kante legen, etwa 7 mm vom Ende mit der Schutzplatine, also im freien Stück zwischen Ende und Lippe, direkt neben der Kerbe, und mit Kaptonband festkleben; seine Drähte zeigen zur Kerbe. Über der restlichen Kante liegt die Lippe mit nur 0,3 mm Luft, dort passt kein Draht durch. Akku- und NTC-Leitungen in die Kerbe oben in der Rippe daneben legen und den Akku im Feld über der Hauptplatine einstecken; was von den Akkuleitungen übrig ist, dort in eine Schlaufe legen.
+Zuerst gegen Klappern zwei Stücke selbstklebenden Schaumstoff (1 mm) ins Fach kleben: einen Streifen 50 × 4 mm mittig unter die Lippe über dem Fach und ein Stück 13 × 4 mm auf den rechten Endanschlag (gegenüber der Schutzplatine), unten, ein oder zwei Lagen, so dass der Akku knapp hineingeht. Beide bleiben bei einem Akkuwechsel drin.
+
+Den Akku so einlegen, wie er geliefert ist: Seine Hülle und jede Umhüllung (Schrumpffolie, Band um die Schutzplatine) bleiben dran; das Fach ist auf die 6,0 mm mit Umhüllung ausgelegt. Die Schutzplatine kommt nach links; den Akku auf die Ablage drücken und unter dem Schaumstoff hineinschieben. Den NTC flach auf die obere Kante legen, etwa 7 mm vom Ende mit der Schutzplatine, also im freien Stück zwischen Ende und Lippe, direkt neben der Kerbe, und mit Kaptonband festkleben; seine Drähte zeigen zur Kerbe. Über der restlichen Kante liegt die Lippe mit nur 0,3 mm Luft, dort passt kein Draht durch. Akku- und NTC-Leitungen in die Kerbe oben in der Rippe daneben legen und den Akku im Feld über der Hauptplatine einstecken; was von den Akkuleitungen übrig ist, dort in eine Schlaufe legen.
 
 ```view
 frame: bass
