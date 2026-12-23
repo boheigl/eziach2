@@ -68,7 +68,7 @@ g = dict(json.loads(re.search(r"GEOM = (\[.*\])", scad_echo(os.path.join(ROOT, "
 f = re.search(r"field on the axis: ([\d.]+) mT at rest, ([\d.]+) mT", scad_echo(os.path.join(ROOT, "switch_hall/key.scad"), "-D", 'part="none"'))
 B_REST, B_BOT = float(f.group(1)), float(f.group(2))
 D0 = g["z_cb"] - (g["z_bot"] - 0.55)               # magnet face to the Hall element at rest
-def b_axis(z, R=1.5, L=1.5): return (z + L) / math.hypot(R, z + L) - z / math.hypot(R, z)
+def b_axis(z, R=1.55, L=g["mag_l"]): return (z + L) / math.hypot(R, z + L) - z / math.hypot(R, z)
 BR = B_REST / b_axis(D0)
 K_TILT = B_BOT / (BR * b_axis(D0 - g["stroke"])) - 1   # key.scad's board tilt, spread over the travel
 def field(t): return BR * b_axis(D0 - t) * (1 + K_TILT * t / g["stroke"])   # t: travel 0 .. 3
@@ -83,7 +83,7 @@ class State:
         s.RD = np.eye(4); s.DK = [0.0] * 46; s.BK = [0.0] * 18
         s.show = ["bass", "discant", "case", "keys"]; s.xray = 0.0; s.arrow = 0.0; s.glow = 0.0
         s.cam = [0, 40, -50, 62, 0, 215, 900]         # centre x y z, tilt, 0, turn, distance
-        s.T = 0.0; s.kcam = [0, 7, 74, 10, 70]
+        s.T = 0.0; s.kcam = [0, 8, 74, 10, 76]
         s.title = ""; s.text = ""; s.meter = None; s.graph = False; s.card = None; s.fade = None
         s.labels = []                                 # (text, 3D anchor, label's place on the frame)
     def copy(s):
@@ -136,7 +136,7 @@ k.graph = True; k.xray = 0; cut_to(k); st = k
 for _ in range(2):
     anim(1.3, lambda u: setattr(st, "T", g["stroke"] * u)); hold(0.4)
     anim(1.1, lambda u: setattr(st, "T", g["stroke"] * (1 - u))); hold(0.3)
-st.text = "Soft stops at both ends - an O-ring below, a silicone washer above:\nno click, no wear on any contact. Nothing that moves touches the board."
+st.text = "Soft stops at both ends - one O-ring below, one above:\nno click, no wear on any contact. Nothing that moves touches the board."
 hold(3)
 
 # 4 playing: from behind the bass, where both keyboards face the camera

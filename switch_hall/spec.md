@@ -62,8 +62,8 @@ is above the board, and **the board has no key holes**.
    does a whole cover and the spring holds the collar while it cures (step 6), and
    slow epoxies are the stronger. Not cyanoacrylate: thin, it creeps along the rod into
    the bushing and the stop washer and fixes the key. A small drop with a toothpick
-   into the hole (not on the rod), squeeze-out wiped off. Glued length 2.5 mm in the
-   cap, 1.5 mm in the collar (over the magnet's web): about 24 and 14 mm²,
+   into the hole (not on the rod), squeeze-out wiped off. Glued length 2.7 mm in the
+   cap, 1.5 mm in the collar (over the magnet's web): about 25 and 14 mm²,
    some 50 N at a few N/mm² on PETG, against 1.2 N and a knock. [estimated]
 
    **Or, with nothing to mix** [2026-11-23, to try on the prototype first]: a one-part MS
@@ -86,7 +86,7 @@ is above the board, and **the board has no key holes**.
    lower end with isopropanol [2026-11-23: it has just passed the oil-impregnated
    bushing, and epoxy holds poorly on oily steel; this joint carries the spring at rest],
    let it dry, then the stop washer over the rod's end (it holds itself), then the collar
-   glued on until the rod sits on the magnet. The spring pulls the collar against the
+   glued on until the rod sits on the web over the magnet. The spring pulls the collar against the
    bushing while the glue sets; no jig. No glue may reach washer or bushing: little glue, in the collar's hole
    only. Leave the cover on its caps until the glue is firm (12 h).
 7. When all keys are in: the cover onto the board, the brass screws (27 on the discant); then each key
@@ -102,8 +102,8 @@ ends at the steel rod. So the key is pulled apart [estimated, to try on the prot
 1. The cover off the board (the brass screws); the tubes are then open below.
 2. Hold the cover and pull the cap straight up (flat pliers on its rim, a cloth between).
    The collar holds the rod through stop washer and bushing, so both glued joints are
-   pulled: the collar's (1.5 deep, about 14 mm²) gives first, rather than the cap's (2.5
-   deep, about 24 mm²), at some 50 N. The bushing is only pressed up against its rim
+   pulled: the collar's (1.5 deep, about 14 mm²) gives first, rather than the cap's (2.7
+   deep, about 25 mm²), at some 50 N. The bushing is only pressed up against its rim
    (about 4 MPa in the rim's PETG). Do not twist: rod and collar turn freely.
 3. Rod and cap come out at the top, with spring and O-ring; collar, magnet and stop
    washer drop out below. Nothing is cut; clean the glue off the rod's end and the collar.
@@ -126,8 +126,8 @@ A retaining ring instead of the glued collar (DIN 6799) does not fit [checked 20
 size 2.3 for a 3 mm shaft is ⌀6.3 outside, more than the tube (⌀6.6) leaves inside it; it
 goes on sideways, but the rod's end never leaves the tube; and it would have to sit under
 the collar, where the magnet is, with a groove turned into every dowel pin.
-- **Sensor:** a linear ratiometric Hall sensor in SOT-23 (e.g. DRV5055A2,
-  ±85 mT) sits on the board's **underside, exactly on the key's axis**, and
+- **Sensor:** a linear ratiometric Hall sensor in SOT-23 (DRV5055A2,
+  ±42 mT) sits on the board's **underside, exactly on the key's axis**, and
   senses through the board. A magnet magnetised along its axis is glued into
   the collar's lower face.
 - **Stops**, both soft, so nothing clicks [given: user chose O-ring below,

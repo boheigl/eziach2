@@ -45,16 +45,18 @@ Die vier Platinen kommen bestückt (JLCPCB). Den Kontakt-Nutzen an den Stegen au
 
 64 gleich aufgebaute Tasten: 46 für den Diskant, 18 für den Bass (die hintere Bassreihe 10 mm höher, mit langem Kragen). Jede Taste läuft mit einem Stahlstift in einer Bronzebuchse im Deckel; unten am Stift sitzt der Magnet, den der Hall-Sensor auf der Platinenunterseite durch die Platine hindurch misst.
 
+Zwei O-Ringe je Taste dämpfen die Anschläge, damit nichts klickt: der größere (**4 × 1,5**) in der Kappe, wenn die Taste ganz gedrückt ist, der kleinere (**2,5 × 1**, die Anschlagscheibe) unten am Stift, wenn sie zurückfedert.
+
 ### Die Teile einer Taste
 
 ```view
 frame: key
-show: cap@0,0,26 oring@0,0,20 spring@0,0,10 rod@0,0,9 tube bushing@0,0,-10 stop@0,0,-16 collar@0,0,-22 magnet@0,0,-28
+show: cap@0,0,26 oring@0,0,15 spring@0,0,10 rod@0,0,9 tube bushing@0,0,-10 stop@0,0,-16 collar@0,0,-22 magnet@0,0,-28
 cam: 25 12 1.05
-caption: Von oben: Kappe, O-Ring, Feder, Stift, Rohr im Deckel, Bronzebuchse, Anschlagscheibe, Kragen, Magnet
+caption: Von oben: Kappe, O-Ring 4 × 1,5, Feder, Stift, Rohr im Deckel, Bronzebuchse, Anschlagscheibe (O-Ring 2,5 × 1), Kragen, Magnet
 ```
 
-Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5; Anschlagscheibe ⌀4,5 / ⌀2,5 oder O-Ring 2,5 × 1; Magnet ⌀3 × 1 N52; Kappe und Kragen (Druck; die hintere Bassreihe mit 13 mm langem Kragen); Zweikomponenten-Epoxid, langsam
+Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5 (in die Kappe, unterer Anschlag); O-Ring 2,5 × 1 als Anschlagscheibe (auf den Stift, oberer Anschlag, oder eine Scheibe ⌀4,5 / ⌀2,5 aus 1 mm Silikon); Magnet ⌀3 × 1 N52; Kappe und Kragen (Druck, die hintere Bassreihe mit 13 mm langem Kragen); Zweikomponenten-Epoxid, langsam
 
 ### Stift vorbereiten, Kappe kleben
 
@@ -96,21 +98,21 @@ caption: Die Buchse von unten bis an den 0,8-mm-Rand
 
 ### Feder, O-Ring und Stift
 
-Den Deckel richtig herum hinlegen. Die Feder über das Rohr auf ihren Sitz: Ihre unterste Windung rutscht über den Bund am Fuß des Rohrs, so steht die Feder mittig und streift nicht an der Wand ringsum. Dann den O-Ring in die Senkung unter der Kappe und den Stift mit der Kappe von oben durch die Buchse stecken.
+Den Deckel richtig herum hinlegen. Die Feder über das Rohr auf ihren Sitz: Ihre unterste Windung rutscht über den Bund am Fuß des Rohrs, so steht die Feder mittig und streift nicht an der Wand ringsum. Dann den O-Ring 4 × 1,5 von unten über den Stift in die Senkung unter der Kappe schieben und den Stift mit der Kappe von oben durch die Buchse stecken.
 
 ```view
 frame: key
 show: tube bushing
-new: spring@0,0,8 oring@0,0,22 cap@0,0,22 rod@0,0,22
+new: spring@0,0,8 oring@0,0,13 cap@0,0,22 rod@0,0,22
 cam: 25 12
-caption: Feder auf den Sitz, Stift mit Kappe und O-Ring von oben
+caption: Feder auf den Sitz, O-Ring über den Stift in die Kappe, beides von oben
 ```
 
 ### Anschlagscheibe und Kragen
 
 1. Den Deckel auf die Kappen umdrehen: Die Federn halten alle Tasten in Ruhelage.
 2. Das untere Stiftende mit Isopropanol abwischen (es kommt gerade aus der geölten Buchse) und trocknen lassen.
-3. Die Anschlagscheibe über das Stiftende schieben (sie hält von selbst).
+3. Die Anschlagscheibe, also den kleinen O-Ring 2,5 × 1, über das Stiftende bis an die Buchse schieben (er hält von selbst).
 4. Etwas Epoxid nur in die Bohrung des Kragens, Kragen aufsetzen, bis der Stift auf dem Magnetsteg sitzt. Die Feder zieht den Kragen gegen die Buchse, eine Vorrichtung braucht es nicht.
 5. Den Deckel 12 h auf den Kappen liegen lassen.
 
@@ -120,7 +122,7 @@ show: cap oring spring rod tube bushing
 new: stop@0,0,-8 collar@0,0,-16 magnet@0,0,-16
 cam: 25 -8
 focus: cap rod tube stop@0,0,-8 collar@0,0,-16
-caption: Von unten: Anschlagscheibe, dann der Kragen mit dem Magneten
+caption: Von unten: Anschlagscheibe (O-Ring 2,5 × 1), dann der Kragen mit dem Magneten
 ```
 
 > Kein Kleber an Scheibe oder Buchse. Zum Auseinandernehmen einer fertigen Taste (Feder oder Buchse tauschen): `switch_hall/spec.md`, „Taking a key apart“.
@@ -155,7 +157,7 @@ Zuschnitt = Länge im Modell + 20 mm je Ende zum Abisolieren und als Zugentlastu
 | 6 | Bass | NTC am Akku → P13, P14, ohne Stecker | 2: Rückleitung, TS | {{scad:bass/elec.scad:ntc_len()}} mm | {{cut:bass/elec.scad:ntc_len()}} mm |
 | 7 | Bass | Klinke → P19–P21 | 3: Spitze, Ring, Hülse | {{scad:bass/elec.scad:max([for (k = [0 : 2]) path_len(jack_pts(k))])}} mm | {{cut:bass/elec.scad:max([for (k = [0 : 2]) path_len(jack_pts(k))]) + jack_slack}} mm |
 
-Teile: Litze AWG 30, 7 × 0,1, PTFE dünnwandig (⌀ ≤ 0,55), rot 1 m, schwarz 2 m, blau, gelb, grün, weiß und lila je 1 m; JST-SH-Kabel 5-polig, vorgecrimpt; JST-PH-2-Paar vorgecrimpt mit mindestens 130 mm langen Adern (AWG 26 oder 28; sie sind die Akkuleitungen + und − bis zur Hauptplatine); Schrumpfschlauch ⌀1,5 und ⌀3
+Teile: Litze AWG 30, 7 × 0,1, PTFE dünnwandig (⌀ ≤ 0,55), rot 1 m, schwarz 2 m, blau, gelb, grün, weiß und lila je 1 m; JST-SH-Kabel 5-polig, vorgecrimpt; JST-PH-2-Paar vorgecrimpt mit mindestens 130 mm langen Adern (AWG 26 oder 28, sie sind die Akkuleitungen + und − bis zur Hauptplatine); Schrumpfschlauch ⌀1,5 und ⌀3
 
 ### Farben und Löten
 
@@ -522,7 +524,7 @@ frame: bass
 show: case back_cover cover keys_static elec
 cam: 100 10 0.8
 focus: elec
-caption: USB-C, Ladeanzeige und Klinke in der rechten Seitenwand
+caption: USB-C, Ladeanzeige und Klinke in der linken Seitenwand
 ```
 
 1. `idf.py build`, dann `idf.py -p /dev/ttyUSB0 flash monitor` (das erste Mal).

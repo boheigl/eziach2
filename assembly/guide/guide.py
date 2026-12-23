@@ -137,7 +137,8 @@ def stl_files(name, frame, ws=1.0):
         out = []
         for c in (WIRE_COLS if wires else [None]):
             w = ws if wires else 1.0
-            key = hashlib.sha1(f"{src}|{call}|{c}|{w}|{src_stamp(src)}".encode()).hexdigest()[:16]
+            fine = "$fa = 4;\n$fs = 0.2;\n" if src.startswith("switch_hall/") else ""    # `use` drops key.scad's own: round parts came out square
+            key = hashlib.sha1(f"{src}|{call}|{c}|{w}|{src_stamp(src)}{fine}".encode()).hexdigest()[:16]
             f = os.path.join(CACHE, "parts", key + ".stl")
             if not os.path.exists(f) and not os.path.exists(f + ".empty"):
                 os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -145,7 +146,7 @@ def stl_files(name, frame, ws=1.0):
                 with open(sc, "w") as fh:
                     head = (f"use <{os.path.join(ROOT, src)}>\n" if w == 1.0 else       # thicker: the wire sizes set over
                             f'include <{os.path.join(ROOT, src)}>\npart = "none";\nawg30 = {0.55 * w:.3f};\nawg26 = {0.9 * w:.3f};\n')
-                    fh.write(head + (f'let($wire_color = "{c}") ' if c else "") + call.strip().rstrip(";") + ";\n")
+                    fh.write(head + fine + (f'let($wire_color = "{c}") ' if c else "") + call.strip().rstrip(";") + ";\n")
                 r = openscad(["--backend=manifold", "-o", f, sc])
                 if not os.path.exists(f):
                     if "empty" in r.stderr.lower(): open(f + ".empty", "w").close()

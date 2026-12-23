@@ -28,18 +28,26 @@ with tempfile.TemporaryDirectory() as t:
 if not m: sys.exit("no GEOM echo from geom.scad:\n" + r.stderr[-500:])
 G = dict(json.loads(m.group(1)))
 
+# the field and the force, as the model computes them
+with tempfile.TemporaryDirectory() as t:
+    subprocess.run(["openscad", "-o", os.path.join(t, "k.echo"), "-D", 'part="none"', os.path.join(HERE, "../key.scad")],
+                   capture_output=True, text=True)
+    e = open(os.path.join(t, "k.echo")).read()
+B_REST, B_BOT = map(float, re.search(r"field on the axis: ([\d.]+) mT at rest, ([\d.]+) mT", e).groups())
+F_REST, F_BOT = map(float, re.search(r"([\d.]+) g -> ([\d.]+) g", e).groups())
+
 # parts in the order they are put together: name, label, what it is, its lowest z at rest
 PARTS = [
-    ("magnet",  "Magnet",            "NdFeB d3 x 1.5, axial",           G["z_cb"]),
-    ("collar",  "Collar",            "printed, carries magnet + washer", G["z_cb"]),
-    ("rod",     "Rod",               "stainless d3 h6",                  G["z_cb"] + G["mag_seat"]),
-    ("stop",    "Stop washer",       "1 mm silicone, upper stop",        G["z_cb"] + G["collar_h"]),
-    ("bushing", "Sleeve bearing",    "sintered bronze d3 x D5 x 4",      G["z_bush0"]),
-    ("tube",    "Cover with tube",   "printed, 2.4 mm plate",            G["pcb_t"] / 2),
-    ("board",   "Board + Hall sensor", "DRV5055 on the underside",       G["z_bot"] - G["sens_h"]),
-    ("spring",  "Spring",            "d8 x 0.45, 12 coils",               G["z_seat"]),
-    ("oring",   "O-ring",            "4 x 1.5 silicone, lower stop",     G["z_cu"] + G["oring_seat"] - G["oring_cs"]),
     ("cap",     "Cap with skirt",    "printed, hides the spring",        G["z_cu"] - G["skirt_l"]),
+    ("rod",     "Rod",               "stainless dowel pin 3 h8 x 14",    G["z_cb"] + G["mag_seat"]),
+    ("collar",  "Collar",            "printed, carries the magnet",      G["z_cb"]),
+    ("magnet",  "Magnet",            f"NdFeB d3 x {G['mag_l']:g}, axial", G["z_cb"]),
+    ("tube",    "Cover with tube",   "printed, 2.4 mm plate",            G["pcb_t"] / 2),
+    ("bushing", "Sleeve bearing",    "sintered bronze d3 x D5 x 4",      G["z_bush0"]),
+    ("spring",  "Spring",            "d8 x 0.45, 12 coils",               G["z_seat"]),
+    ("oring",   "O-ring",            "4 x 1.5, lower stop",     G["z_cu"] + G["oring_seat"] - G["oring_cs"]),
+    ("stop",    "Small O-ring",      "2.5 x 1, upper stop",              G["z_cb"] + G["collar_h"]),
+    ("board",   "Board + Hall sensor", "DRV5055A2 on the underside",     G["z_bot"] - G["sens_h"]),
 ]
 NAMES = [p[0] for p in PARTS] + ["sensor"]
 WIDTH = {"magnet": 3, "collar": 4.4, "rod": 3, "stop": 4.5, "bushing": 5, "tube": 20, "board": 20,
@@ -68,7 +76,7 @@ class State:
         s.pos = {n: [0.0, 0.0] for n in NAMES}       # dx, dz
         s.shown = {n: True for n in NAMES}
         s.cut = False; s.T = 0.0; s.labels = False
-        s.cam = [0, 8, 62, 25, 72]                    # centre x, centre z, tilt, turn, distance
+        s.cam = [0, 8, 62, 25, 72, 0]                 # centre x, centre z, tilt, turn, distance, turned over (180: upside down)
         s.title = ""; s.text = ""; s.hl = set(); s.fade = None   # fade: (other state, weight)
     def copy(s):
         c = State(); c.pos = {k: list(v) for k, v in s.pos.items()}; c.shown = dict(s.shown)
@@ -111,10 +119,10 @@ for k in range(int(FPS * 1.0)):
 st.cut = True; hold(1.5)
 # 3 the parts in a row
 st.title = "The parts"; st.text = "Ten parts; the board carries the sensor"
-row_cam = [0, 3, 76, 0, 240]
+row_cam = [0, 3, 76, 0, 240, 0]
 def explode(u):
     for n in NAMES: st.pos[n] = lerpv([0, 0], LINE[n], u)
-    st.cam = lerpv([0, 8, 62, 25, 72], row_cam, u)
+    st.cam = lerpv([0, 8, 62, 25, 72, 0], row_cam, u)
 anim(3, explode); st.labels = True; hold(4); st.labels = False
 
 # 4 assembly, step by step, in section: each part shows up in its step, near its place
@@ -127,43 +135,48 @@ def appear(parts, at, sec=0.4):
         f = b.copy(); f.fade = (a, 1 - (k + 1) / k_); frames.append(f)
 def step(i, title, text):
     st.title = f"Step {i}"; st.text = title + ("\n" + text if text else "")
-# from the row to an empty stage with the collar alone
-a_ = st.copy()
-for n in NAMES: st.shown[n] = False; st.pos[n] = [0, 0]
-st.shown["collar"] = True; st.cam = [0, 9, 62, 20, 68]
-step(1, "Press the magnet into the collar", "from below, into its pocket"); st.hl = {"collar", "magnet"}
-b_ = st.copy()
-for k in range(int(FPS * 0.8)):
-    f = b_.copy(); f.fade = (a_, 1 - (k + 1) / (FPS * 0.8)); frames.append(f)
-hold(0.5)
-appear(["magnet"], [0, -8]); anim(1.5, move(["magnet"], [0, 0])); hold(1)
-step(2, "Glue the rod into the collar", "from above"); st.hl = {"rod"}
-appear(["rod"], [0, 12]); anim(1.5, move(["rod"], [0, 0])); hold(1)
-step(3, "Push the stop washer over the rod", "it sits on the collar: the upper stop"); st.hl = {"stop"}
-appear(["stop"], [0, 12]); anim(1.5, move(["stop"], [0, 0])); hold(1)
-step(4, "Press the sleeve bearing into the tube", "from below, against the shoulder"); st.hl = {"tube", "bushing"}
-anim(1.2, cam_to([0, 16, 62, 20, 105]))
-appear(["tube"], [0, 22]); appear(["bushing"], [0, 12]); anim(1.5, move(["bushing"], [0, 22])); hold(1)
-step(5, "Put the cover over the plunger", "the rod runs in the bearing, the collar keeps\nthe plunger captive"); st.hl = {"tube", "bushing", "collar", "rod"}
-anim(2.5, move(["tube", "bushing"], [0, 0], cam=[0, 6, 64, 20, 85])); hold(1)
-step(6, "Screw the cover onto the board", "the Hall sensor sits on the underside, on the key's axis"); st.hl = {"board", "sensor"}
-appear(["board", "sensor"], [0, -12]); anim(2, move(["board", "sensor"], [0, 0])); hold(1)
-step(7, "Drop the spring over the tube", "it stands on the cover's seat"); st.hl = {"spring"}
-appear(["spring"], [0, 16]); anim(2, move(["spring"], [0, 0])); hold(1)
-step(8, "Lay the O-ring into the cap", "into the counterbore: the lower stop"); st.hl = {"cap", "oring"}
-anim(1.2, cam_to([0, 17, 62, 20, 120]))
-appear(["cap"], [0, 20]); appear(["oring"], [0, 10]); anim(1.5, move(["oring"], [0, 20])); hold(1)
-step(9, "Press the cap onto the rod", "the skirt hides the spring"); st.hl = {"cap", "oring"}
-anim(2.5, move(["cap", "oring"], [0, 0], cam=[0, 8, 64, 20, 76])); hold(1.5)
+def scene(parts, at, cam, sec=0.8):
+    """fade to a stage with only these parts, at `at` (dx, dz)"""
+    a = st.copy()
+    for n in NAMES: st.shown[n] = n in parts; st.pos[n] = list(at)
+    st.cam = list(cam); b = st.copy(); k_ = int(FPS * sec)
+    for k in range(k_):
+        f = b.copy(); f.fade = (a, 1 - (k + 1) / k_); frames.append(f)
+# the order of ../spec.md, "Assembly of one key"
+step(1, "Press and glue the rod into the cap", "square, down to the bottom; slow epoxy"); st.hl = {"cap", "rod"}
+scene(["cap"], [0, 0], [0, 8, 62, 20, 90, 180])
+appear(["rod"], [0, -16]); anim(1.5, move(["rod"], [0, 0])); hold(1)
+step(2, "Glue the magnet into the collar", "against the web; every key with the same pole down"); st.hl = {"collar", "magnet"}
+scene(["collar"], [0, 0], [0, 3, 62, 20, 50, 180])
+appear(["magnet"], [0, -7]); anim(1.5, move(["magnet"], [0, 0])); hold(1)
+step(3, "Cover upside down: the bearing into the tube", "from below, up against the rim"); st.hl = {"tube", "bushing"}
+scene(["tube"], [0, 0], [0, 3, 62, 20, 85, 180])
+appear(["bushing"], [0, -17]); anim(1.5, move(["bushing"], [0, 0])); hold(1)
+step(4, "Cover the right way up: the spring round the tube", "onto its seat"); st.hl = {"spring"}
+anim(1.5, cam_to([0, 14, 62, 20, 115, 0]))
+appear(["spring"], [0, 16]); anim(1.5, move(["spring"], [0, 0])); hold(1)
+step(5, "Lay the O-ring (4 x 1.5) into the cap", "over the rod, into the counterbore: the lower stop"); st.hl = {"cap", "oring"}
+anim(1.0, cam_to([0, 20, 66, 20, 140, 0]))
+appear(["cap", "rod"], [0, 24]); appear(["oring"], [0, 11]); anim(1.5, move(["oring"], [0, 24])); hold(1)
+step(6, "The rod with the cap through the bearing", "from above; the skirt hides the spring"); st.hl = {"cap", "rod", "oring"}
+anim(2.5, move(["cap", "rod", "oring"], [0, 0], cam=[0, 8, 64, 20, 85, 0])); hold(1)
+step(7, "Turn it over: the small O-ring (2.5 x 1) over the rod's end", "wipe the rod's end clean first; this is the upper stop"); st.hl = {"stop"}
+anim(1.5, cam_to([0, 5, 62, 20, 90, 180]))
+appear(["stop"], [0, -15]); anim(1.5, move(["stop"], [0, 0])); hold(1)
+step(8, "Glue the collar onto the rod", "no glue on O-ring or bearing; leave it on its caps until firm (12 h)"); st.hl = {"collar", "magnet"}
+appear(["collar", "magnet"], [0, -13]); anim(1.5, move(["collar", "magnet"], [0, 0])); hold(1.5)
+step(9, "Screw the cover onto the board", "the Hall sensor sits on the underside, on the key's axis"); st.hl = {"board", "sensor"}
+anim(1.5, cam_to([0, 5, 64, 20, 90, 0]))
+appear(["board", "sensor"], [0, -12]); anim(2, move(["board", "sensor"], [0, 0], cam=[0, 8, 64, 20, 76, 0])); hold(1.5)
 st.hl = set()
 
 # 5 working
-st.title = "Pressed"; st.text = "3 mm travel: the magnet comes 3 mm closer to the sensor\n7.6 mT at rest, 39.9 mT at the bottom; 119 g -> 149 g"
-anim(1.0, cam_to([0, 7, 74, 10, 86]))
+st.title = "Pressed"; st.text = f"3 mm travel: the magnet comes 3 mm closer to the sensor\n{B_REST:.1f} mT at rest, {B_BOT:.1f} mT at the bottom; {F_REST:.0f} g -> {F_BOT:.0f} g"
+anim(1.0, cam_to([0, 7, 74, 10, 86, 0]))
 for _ in range(2):
     anim(1.2, lambda u: setattr(st, "T", G["stroke"] * u)); hold(0.6)
     anim(1.0, lambda u: setattr(st, "T", G["stroke"] * (1 - u))); hold(0.5)
-st.title = "Stops"; st.text = "Up: the washer on the bearing's lower face\nDown: the O-ring on the tube's top - both soft, no click"
+st.title = "Stops"; st.text = "Up: the small O-ring on the bearing's lower face\nDown: the large O-ring on the tube's top - both soft, no click"
 hold(3)
 # 6 closed again, turning
 st.title = "Hall-effect key"; st.text = "Nothing moving touches the board"
@@ -172,16 +185,16 @@ for k in range(int(FPS * 1.0)):
     f = b.copy(); f.fade = (a, 1 - (k + 1) / (FPS * 1.0)); frames.append(f)
 st.cut = False
 c0 = list(st.cam)
-anim(4, lambda u: st.cam.__setitem__(slice(None), [0, lerp(c0[1], 8, u), lerp(c0[2], 62, u), lerp(10, 370, u), lerp(c0[4], 80, u)]))
+anim(4, lambda u: st.cam.__setitem__(slice(None), [0, lerp(c0[1], 8, u), lerp(c0[2], 62, u), lerp(10, 370, u), lerp(c0[4], 80, u), 0]))
 hold(1)
 
 # ---------------------------------------------------------------- render
 def scad_args(s):
     P = [[n, int(s.shown[n]), round(s.pos[n][0], 3), round(s.pos[n][1], 3)] for n in NAMES]
     L = [[round(LINE[n][0], 3), -3.5, str(i + 1)] for i, (n, *_r) in enumerate(PARTS)] if s.labels else []
-    cx, cz, tilt, turn, dist = s.cam
+    cx, cz, tilt, turn, dist, over = s.cam
     return ["-D", "P=" + json.dumps(P), "-D", f"cut={'true' if s.cut else 'false'}", "-D", f"T={s.T:.4f}",
-            "-D", "L=" + json.dumps(L), f"--camera={cx:.3f},0,{cz:.3f},{tilt:.2f},0,{turn:.2f},{dist:.2f}"]
+            "-D", "L=" + json.dumps(L), f"--camera={cx:.3f},0,{cz:.3f},{tilt:.2f},{over:.2f},{turn:.2f},{dist:.2f}"]
 
 def key_of(s): return hashlib.sha1(json.dumps(scad_args(s)).encode()).hexdigest()[:16]
 

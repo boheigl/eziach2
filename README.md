@@ -26,7 +26,7 @@ halves together and packing away (1 min). Click the preview for the full video.
 
 | Folder | What |
 |---|---|
-| [`switch_hall/`](switch_hall/spec.md) | the key: a ground rod in a bronze bushing, magnet underneath, stock spring, O-ring stop; one source for discant and bass |
+| [`switch_hall/`](switch_hall/spec.md) | the key: a stock dowel pin in a bronze bushing, magnet underneath, stock spring, O-ring stop; one source for discant and bass |
 | [`discant/`](discant/spec.md) | right hand: one Hall board under 46 keys in four climbing rows, the tray housing, the cover with the thumb bar, the gauges' mount |
 | [`bass/`](bass/spec.md) | left hand: 2 × 9 keys, hand plate and strap, battery, main board, the socket for the stored discant |
 | [`assembly/`](assembly/spec.md) | both halves together, played and stored; the promo video |
@@ -53,6 +53,6 @@ make -C switch_hall video   # the key video (about half an hour)
 make -C assembly promo      # the promo video (about an hour)
 ```
 
-Needs OpenSCAD and Python 3; the boards need KiCad, the videos GStreamer. Everything
+Needs OpenSCAD and Python 3; the boards need KiCad, the videos GStreamer and ffmpeg. Everything
 generated goes to `build/`, which is not under version control. Each `view3d.html` is a
 single file with every part embedded, a 3D view that also works on a phone.
