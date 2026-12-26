@@ -23,7 +23,7 @@ HOLDER_TEST = [("holder_test", 1, [(128, 140)]),
                ("inner_detent", 1, [(148, 110)]),     # the stored position's
                ("lever_one", 1, [(108, 85)])]         # one cam with its arm, for inner_cam
 
-# [2026-12-06] one test print: on the left the bushing's tubes (12 sizes) and the screws' holes,
+# [2026-12-06] one test print: on the left the bushing's tubes (20 sizes) and the screws' holes,
 # level and upright (fit_test.scad); on the right the self-tapping screws' three joints, five
 # pilot sizes each, with their spacers (screw_test.scad)
 TEST_PRINT = [("tubes", 1, [(80, 200)]),         # 5 rows of tubes: y 160 .. 240

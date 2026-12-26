@@ -104,7 +104,7 @@ ends at the steel rod. So the key is pulled apart [estimated, to try on the prot
    The collar holds the rod through stop washer and bushing, so both glued joints are
    pulled: the collar's (1.5 deep, about 14 mm²) gives first, rather than the cap's (2.7
    deep, about 25 mm²), at some 50 N. The bushing is only pressed up against its rim
-   (about 4 MPa in the rim's PETG). Do not twist: rod and collar turn freely.
+   (about 5 MPa in the rim's PETG; 4 before its hole went to ⌀3.8). Do not twist: rod and collar turn freely.
 3. Rod and cap come out at the top, with spring and O-ring; collar, magnet and stop
    washer drop out below. Nothing is cut; clean the glue off the rod's end and the collar.
    Should the cap's joint give instead, the rod stays: pull it down and out with collar,
@@ -185,7 +185,7 @@ both rows as `bass0_*` / `bass1_*`.
 | Hall sensor, underside | −1.935 … −0.835 | element assumed 0.55 below its mounting face [unverified; the datasheet's Figure 6-5 gives 0.65 ± 0.08 in the SOT-23, about 0.1 mm off, not acted on] |
 | Cover plate | 0.8 … 3.2 | |
 | Spring seat, between tube and shroud | 4.25 (§5) | |
-| Tube ⌀6.6: lower bore ⌀5.2, bushing seat ⌀5.0, rim with ⌀3.4 | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
+| Tube ⌀6.6: lower bore ⌀5.2, bushing seat ⌀5.0, rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
 | Collar ⌀4.4 × 3 with magnet ⌀3 × 1 and a 0.5 web over it | 4.55 … 7.55 | 0.3 above the tilted board at its edge, lower stop |
 | Rod ⌀3 × 14 (dowel pin) | 6.05 … 20.05 | 1.5 into the collar, 2.7 into the cap |
 | Silicone washer ⌀4.5 / ⌀2.5 × 1 on the collar | 7.55 … 8.55 | upper stop |

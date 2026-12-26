@@ -227,7 +227,7 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   the fit test on the left, the screw test on the right.
 - **Fit test** [given 2026-12-06: the bushing did not go into a printed tube; the screws'
   holes to choose] (`fit_test.scad`), as the parts lie:
-  - a piece of cover with 12 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
+  - a piece of cover with 20 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
     the cover): the bushing's way in ⌀5.20 / 5.30 / 5.40 / 5.50 across, its seat
     ⌀5.05 / 5.10 / 5.15 / 5.20 / 5.25 along, engraved on the top. Today's are 5.20 and 5.00.
     [2026-12-06: Bambu's forum measured PETG HF holes about 0.27 mm small (their wiki

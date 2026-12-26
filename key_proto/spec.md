@@ -114,7 +114,8 @@ plate's printer model id empty, which the GUI fills.
 **Fit test first** (`fit_test.3mf`, a few minutes): the press fits are the bushing's seat
 ⌀5.0 (bushing D5, measured 5.05), the rod's socket in the cap ⌀2.95 (rod ⌀3); the magnet's pocket ⌀3.25
 (magnet ⌀3.1 measured) is a slip fit, glued; the bushing slides in from below through ⌀5.2, and the rim over the
-seat (0.8, inward 0.8) prints as a short overhang ring that may sag into the seat. Printed
+seat (0.8, inward 0.6 to its ⌀3.8 hole; ⌀3.4 before 2026-12-26 printed under ⌀3) prints as a short
+overhang ring that may sag into the seat; the rod must pass the hole without touching. Printed
 holes come out small in PETG: if the bushing or rod does not go in, raise the slicer's
 X-Y hole compensation (0.05 … 0.1 mm) rather than the model, and print the test again; if
 a fit is loose, glue it (slow epoxy, `../switch_hall/spec.md` §2).

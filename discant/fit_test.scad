@@ -1,7 +1,7 @@
 // Fit tests [given 2026-12-06: the bushing does not go in, too tight; and the screws'
 // holes, self-tapping or for inserts; both as they lie in the final print]:
 //
-// "tubes": a piece of the discant's cover with 12 keys' tubes, as the cover prints: the
+// "tubes": a piece of the discant's cover with 20 keys' tubes, as the cover prints: the
 // plate flat on the bed, the tubes up, leaning 10.6 deg (the keys stand vertical on the
 // slope, cover.scad). Each tube is ../switch_hall/key.scad's tube_body() / tube_cut(),
 // built by the Makefile with other sizes (../build/discant/fit/tube_body_<slip>_<fit>.stl):

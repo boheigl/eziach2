@@ -82,7 +82,9 @@ bush_fit = 0.05;     // pressed into the printed tube: its seat 0.05 under D (5.
 bush_slip = 0.15;    // the bore below the seat: the bushing slides through it [2026-11-26: 0.1 over
                      // a nominal 5 did not let the 5.05 ones in; printed holes come out small]
 rim_t    = 0.8;      // the tube's top rim over the bushing: its stop against the collar's pull
-rod_clear = 0.2;     // radial, the rod above the bushing, where it does not guide
+rod_clear = 0.4;     // radial, the rod above the bushing, where it does not guide [given 2026-12-26: 0.2
+                     // (d3.4) before; the rim prints as an overhang over the bushing's seat and came
+                     // out under 3: every hole had to be drilled, and the rod rubbed on it]
 pin_d    = rod_d;    // (the rod, as the cap and the O-ring see it)
 collar_d = 4.4;      // printed: carries magnet and stop washer, no longer guides
 collar_h = 3;        // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat);
