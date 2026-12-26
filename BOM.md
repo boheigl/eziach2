@@ -10,7 +10,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Part | Per key | Total | Source / type |
 |---|---|---|---|
 | Compression spring **Misumi UY8-25** (stainless, ⌀8 × 0.45 × 25) | 1 | 64 | stock: 20 ordered 2026-11-26 from Misumi; **44 still to order** [open] |
-| Sleeve bearing, sintered bronze, oil-impregnated, d3 × D5 × 4 | 1 | 64 | stock: ordered 2026-11-21 from the Bambu Lab store, "Oil Impregnated Bronze Bushings" ED002 3 × 5 × 4 (packs of 20); else 123kugellager.de BMG03-05-04 (about 5 € each); the bought ones measure D5.05: the tube's way in is ⌀5.2, its seat ⌀5.0 [2026-11-26] |
+| Sleeve bearing, sintered bronze, oil-impregnated, d3 × D5 × 4 | 1 | 64 | stock: ordered 2026-11-21 from the Bambu Lab store, "Oil Impregnated Bronze Bushings" ED002 3 × 5 × 4 (packs of 20); else 123kugellager.de BMG03-05-04 (about 5 € each); the bought ones measure D5.05: the tube's way in is ⌀5.3, its seat ⌀5.15 [2026-12-26] |
 | Rod: dowel pin ISO 2338 ⌀3 h8 × 14, stainless A1 (every key, the bass's back row too [2026-12-05]) | 1 | 64 | stock: 55 ordered 2026-11-21 from MBO Oßwald (mbo-osswald.de, 3 h8 × 14, 1.4305); **9 more still to order** [open] (the same; 3 × 24 for the bass's back row before, no longer needed); not m6, not ISO 8734 (hardened, magnetic) |
 | Magnet ⌀3 × **1**, N52, magnetised axially | 1 | 64 | stock: 200 ordered 2026-11-23 from yourmagnets.net; the collar takes ⌀3 × 1 under a 0.5 web [2026-11-23; ⌀3 × 1.5 before, ordered 2026-11-21 from magnethandel.de]; they measure ⌀3.1; its pocket is ⌀3.25, the magnet glued (slow epoxy) [2026-11-26] |
 | O-ring 4 × 1.5 (silicone about 50 Shore A, or NBR 70) | 1 | 64 | stock: ordered 2026-11-26 |
@@ -79,7 +79,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 |---|---|---|
 | Tap **M6 × 0.75** (fine) | the jack's hole in the bass's side wall (⌀5.3 printed) | **bought 2026-11-26** |
 | Tap **M2** | the cams' shoes (⌀1.6), for the M2 × 3 grub screws | **bought 2026-11-26** |
-| Drill ⌀5.2 | to ream the keys' bushing bore, only if the bushings do not go in | if needed |
+| Drill ⌀5.3 | to ream the keys' bushing bore, only if the bushings do not go in | if needed |
 | Hex keys 0.9 and 1.5 mm | the M2 and M3 grub screws | |
 | Printed key tools: bushing pusher and anvil, magnet tray, rod jig | the keys (`tools/spec.md`); take 1 dowel pin 3 × 14, up to 73 magnets ⌀3 × 1 (of the 200) and up to 16 bushings (borrowed from the keys') | to print |
 | Multimeter with continuity tester | the battery's polarity, the jack's lugs | |

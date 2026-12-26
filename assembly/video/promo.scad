@@ -31,11 +31,11 @@ GAUGE = GLOW == 0 ? [0.7, 0.72, 0.75] : GLOW > 0 ? [0.1, 0.45 + 0.3 * (1 - GLOW)
 module key(top, sl) {
     $fn = 32;
     translate([0, 0, top - 2]) cylinder(d = 15, h = 2);
-    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 13.0, h = sl); translate([0, 0, -1]) cylinder(d = 11.4, h = sl + 2); }
+    translate([0, 0, top - 2 - sl]) difference() { cylinder(d = 14, h = sl); translate([0, 0, -1]) cylinder(d = 12.4, h = sl + 2); }
 }
 module discant_keys() for (k = [0 : 3], i = [0 : 12 - k])
     let(n = [0, 13, 25, 36][k] + i)
-    translate([-120 + 20 * i + 10 * k, 16 * k, 3 * k - DK[n]]) key(d_cap_top, 6.51);
+    translate([-120 + 20 * i + 10 * k, 16 * k, 3 * k - DK[n]]) key(d_cap_top, 6.36);
 module bass_keys() for (k = [0, 1], i = [0 : n_row - 1])
     translate(at_key(k, i) - [0, 0, BK[k * n_row + i]]) key(b_cap_top + k * key_riser, 7.3);
 

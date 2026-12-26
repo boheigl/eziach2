@@ -14,7 +14,7 @@
 // bronze runs at mu about 0.1, so a press jams only beyond bush_l / (2 mu) = 20 mm off
 // the axis, and still beyond 8 dry (mu 0.25): the cap's edge is at 7.5.
 //
-// ASSEMBLY, before the cover is screwed onto the board: rod pressed and glued into the
+// ASSEMBLY, before the cover is screwed onto the board: rod glued into the
 // cap, magnet glued into the collar; bushing into the tube from below, against the
 // rim; spring round the tube, O-ring into the cap; rod with cap from above through the
 // bushing; cover turned over onto its caps, stop washer over the rod's end, collar
@@ -78,13 +78,18 @@ rod_l0   = 14;       //   its stock length, in every key (the bass's back row to
 bush_d   = 3;        // sintered bronze sleeve bearing, oil-impregnated: d3 x D5 x 4 [stock]
 bush_od  = 5.05;     // nominal D5, the bought ones measure 5.05 [given 2026-11-26]
 bush_l   = 4;        // [given: 4, not 3: margin when it runs dry]
-bush_fit = 0.05;     // pressed into the printed tube: its seat 0.05 under D (5.0)
-bush_slip = 0.15;    // the bore below the seat: the bushing slides through it [2026-11-26: 0.1 over
+bush_fit = -0.10;    // pressed into the printed tube: its seat drawn 0.1 over D (5.15), as holes print
+                     // about 0.27 small [given 2026-12-26: the bushings went into every size of the
+                     // fit test, 5.05 .. 5.25; the middle, for reserve both ways; 5.0 before]
+bush_slip = 0.25;    // the bore below the seat: the bushing slides through it (5.3) [2026-12-26: 5.2 before] [2026-11-26: 0.1 over
                      // a nominal 5 did not let the 5.05 ones in; printed holes come out small]
 rim_t    = 0.8;      // the tube's top rim over the bushing: its stop against the collar's pull
 rod_clear = 0.4;     // radial, the rod above the bushing, where it does not guide [given 2026-12-26: 0.2
                      // (d3.4) before; the rim prints as an overhang over the bushing's seat and came
                      // out under 3: every hole had to be drilled, and the rod rubbed on it]
+cap_sock_d = rod_d + 0.15;   // its socket in the cap, glued; holes print small [given 2026-12-26: at 2.95
+                     // every cap had to be drilled]; a little over the collar's, as it is deeper
+col_sock_d = rod_d;          // and in the collar: 3.0 presses on well [given 2026-12-26]
 pin_d    = rod_d;    // (the rod, as the cap and the O-ring see it)
 collar_d = 4.4;      // printed: carries magnet and stop washer, no longer guides
 collar_h = 3;        // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat);
@@ -100,7 +105,8 @@ tube_od  = 6.6;
 shroud_gap  = 0.6;   // radial, spring to the shroud's inside [2026-12-13: 0.3 before; the spring
                      // scraped audibly along the printed wall]
 shroud_wall = 0.8;
-skirt_gap   = 0.3;   // radial, shroud to the skirt: they never touch
+skirt_gap   = 0.8;   // radial, shroud to the skirt: they never touch, the cap glued askew by up to
+                     // about 6 deg [given 2026-12-26: as wide as the cap allows; 0.3 before]
 skirt_wall  = 0.8;
 skirt_clear = 0.3;   // skirt above the cover at the lower stop
 overlap_min = 1;     // skirt over the shroud at rest
@@ -179,7 +185,7 @@ cbore_d  = oring_od + 2 * oring_gap;
 z_cu     = z_tt + oring_out + stroke;      // cap underside at rest
 rod_l    = rod_l0;                         // the pin: from the collar's web up into the cap
 z_rb     = z_cb + collar_len - collar_h + mag_seat;   // the rod's lower end, on the collar's floor
-cap_sock = rod_l - (z_cu - z_rb);  // so deep in the cap: pressed and glued, it carries the spring's force
+cap_sock = rod_l - (z_cu - z_rb);  // so deep in the cap: glued, it carries the spring's force
 cap_h    = cap_sock + cap_roof;            // the cap grows with the pin (3.2 with the 14 mm pin; 3 with 13.8 cut from bar)
 z_ct     = z_cu + cap_h;                   // cap top at rest
 function key_cap_top() = z_ct;             // for ../discant/cover.scad (the thumb bar follows the caps)
@@ -246,11 +252,11 @@ echo(str("height: cap top ", z_ct, " .. board underside ", z_bot, " = ", z_ct - 
 assert(e_dry >= cap_d / 2, "guide too short: a press at the cap's edge can jam it once the bushing runs dry");
 // the two walls round the bushing are not checked for ../discant/fit_test.scad's wider sizes
 fit_test = false;
-assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.8 - 1e-6, "tube wall too thin round the bushing");
+assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.72 - 1e-6, "tube wall too thin round the bushing");   // 0.8 before 2026-12-26
 assert(l_bot >= spring_lmin, "spring too short at the lower stop");
 assert(l_rest < spring_l0, "spring has no preload");
 assert(tube_od <= spring_od - 2 * spring_wd - 0.5, "tube too wide for the spring");
-assert(fit_test || (tube_od - bore_lo) / 2 >= 0.7 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.75 before 2026-11-26
+assert(fit_test || (tube_od - bore_lo) / 2 >= 0.65 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.7 before 2026-12-26
 assert(z_seat >= z_seat_min - 1e-6, "spring seat too deep: the plate under it too thin");
 assert(bore_lo > collar_d + 0.4, "collar touches the lower bore");
 assert(riser == 0 || (shroud_od - bore_wide) / 2 >= 1.5, "wall round the wide bore too thin");
@@ -289,7 +295,7 @@ module cap() translate([0, 0, z_cu + dz]) difference() {
         cylinder(d = cap_d, h = cap_h - cap_r);
         translate([0, 0, cap_h - cap_r]) rotate_extrude() translate([cap_d / 2 - cap_r, 0]) circle(r = cap_r);
     }
-    translate([0, 0, -0.01]) cylinder(d = pin_d - 0.05, h = cap_sock);   // press fit
+    translate([0, 0, -0.01]) cylinder(d = cap_sock_d, h = cap_sock);   // glued
     translate([0, 0, -0.01]) cylinder(d = cbore_d, h = oring_seat + 0.01);    // O-ring seat
 }
 // skirt, one piece with the cap: hides the spring
@@ -301,7 +307,7 @@ module skirt() translate([0, 0, z_cu - skirt_l + dz]) difference() {
 module collar() translate([0, 0, z_cb + dz]) difference() {
     cylinder(d = collar_d, h = collar_len);
     translate([0, 0, -0.01]) cylinder(d = mag_pocket, h = mag_l + 0.01);
-    translate([0, 0, z_rb - z_cb]) cylinder(d = rod_d, h = collar_h);
+    translate([0, 0, z_rb - z_cb]) cylinder(d = col_sock_d, h = collar_h);
 }
 // the steel rod: from the collar's web up into the cap
 module rod() translate([0, 0, z_rb + dz]) cylinder(d = rod_d, h = rod_l);

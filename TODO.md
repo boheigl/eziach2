@@ -109,13 +109,11 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
     new, the force sign, the synth's load at full polyphony and the latency.
     `firmware/spec.md`.
 
-15b. **Fit test, tubes and screws** [2026-12-06] (`discant/`: `make test_print_bambu`, one print
-     with 15c): which way
-     in and seat take the bushing, which pilot or insert hole holds; then the sizes into
-     `key.scad`, `pilot_d` or `insert.scad` (`discant/spec.md`, Printing).
-15c. **Screw test** [2026-12-06] (in the same test print): the self-tapping brass
-     screws in the three joints, pilots 1.5 … 1.9; decides `pilot_d` and whether the M2
-     inserts (branch `gewindeeinsaetze`) are needed.
+15b. **Fit test of one key** (`build/key_proto/fit_test_x2d.3mf`): the sizes changed 2026-12-26,
+     none printed yet: bushing's way in ⌀5.30 and seat ⌀5.15, the hole over it ⌀3.8, the rod's
+     socket ⌀3.15 in the cap (the collar's stays ⌀3.0), 0.8 round the shroud under the skirt. The
+     bushing must hold, the rod pass and go in without drilling. Before the big covers. Done: the
+     screws' pilots, ⌀1.7 fits well in every orientation [given 2026-12-26].
 
 26a. **Bare boards first** [given 2026-12-06]: when the boards arrive, the function tests of
      `assembly/bringup.md` (German), before any of them goes in; they cover 20, 23 and 24, and

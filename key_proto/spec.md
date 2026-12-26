@@ -112,8 +112,8 @@ plate's printer model id empty, which the GUI fills.
 (`plate_x2d.3mf`, not the fit test) with `PRINTING.txt`, the instructions, into `build/key_proto/key_proto_x2d.zip`.
 
 **Fit test first** (`fit_test.3mf`, a few minutes): the press fits are the bushing's seat
-⌀5.0 (bushing D5, measured 5.05), the rod's socket in the cap ⌀2.95 (rod ⌀3); the magnet's pocket ⌀3.25
-(magnet ⌀3.1 measured) is a slip fit, glued; the bushing slides in from below through ⌀5.2, and the rim over the
+⌀5.15 (bushing D5, measured 5.05; holes print small), the rod's socket in the cap ⌀3.15 (rod ⌀3, glued; ⌀2.95 before 2026-12-26 had to be drilled); the magnet's pocket ⌀3.25
+(magnet ⌀3.1 measured) is a slip fit, glued; the bushing slides in from below through ⌀5.3, and the rim over the
 seat (0.8, inward 0.6 to its ⌀3.8 hole; ⌀3.4 before 2026-12-26 printed under ⌀3) prints as a short
 overhang ring that may sag into the seat; the rod must pass the hole without touching. Printed
 holes come out small in PETG: if the bushing or rod does not go in, raise the slicer's

@@ -61,7 +61,7 @@ Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; 
 ### Stift vorbereiten, Kappe kleben
 
 1. Beide Enden des Stifts auf etwa 3 mm mit 240er Papier anrauen und mit Isopropanol entfetten. Die Mitte, die in der Buchse läuft, bleibt glatt und sauber.
-2. Einen kleinen Tropfen Epoxid mit einem Zahnstocher in die Bohrung der Kappe (nicht auf den Stift), den Stift gerade bis zum Grund einpressen, Austritt abwischen.
+2. Einen kleinen Tropfen Epoxid mit einem Zahnstocher in die Bohrung der Kappe (nicht auf den Stift), den Stift gerade bis zum Grund einschieben, Austritt abwischen. Gerade halten, bis der Kleber fest ist.
 
 ```view
 frame: key

@@ -5,9 +5,9 @@
 // plate flat on the bed, the tubes up, leaning 10.6 deg (the keys stand vertical on the
 // slope, cover.scad). Each tube is ../switch_hall/key.scad's tube_body() / tube_cut(),
 // built by the Makefile with other sizes (../build/discant/fit/tube_body_<slip>_<fit>.stl):
-// across (columns) the bushing's way in, bore_lo = bush_od + slip (5.2 is today's), along
-// (rows) its seat, bush_od - fit (5.0 is today's; the test 5.05 … 5.25, as holes print about
-// 0.27 small in PETG HF [Bambu's forum], so 5.0 holds the bushing far too tight). The sizes are engraved on the
+// across (columns) the bushing's way in, bore_lo = bush_od + slip (5.3 is today's [2026-12-26]), along
+// (rows) its seat, bush_od - fit (5.15 is today's [2026-12-26], 5.0 before; the test 5.05 … 5.25, as holes print about
+// 0.27 small in PETG HF [Bambu's forum], so 5.0 held the bushing far too tight). The sizes are engraved on the
 // plate's top: the way in in front of each column, the seat left of each row.
 //
 // "screws_h", "screws_v": a row of holes in a block, their axes level (as the discant's

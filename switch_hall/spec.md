@@ -37,14 +37,15 @@ is above the board, and **the board has no key holes**.
   discant's pins in the bass, 3 × 24 in the back row before], runs in the bushing; a printed collar on
   its lower end carries the magnet and the stop washer and touches nothing.
 - **Bushing from below, against a rim** [given 2026-11-15]: the tube's lower bore
-  (⌀5.2) lets the bushing slide in from below; it is pressed into its seat (⌀5.0) up
+  (⌀5.3) lets the bushing slide in from below; it is pressed into its seat (⌀5.15) up
   against a 0.8 mm rim at the tube's top. At rest the spring pulls the collar up
   against the bushing (1.2 N, and a knock when a key is let go): the rim takes that
   by its shape, with no glue and no screw. Screwing from above, as on an acoustic
   Steirische, does not fit: the spring stands round the tube right up to the cap, so a
   plate over the tubes would cut through it.
-- **Joints on the rod** [given 2026-11-15]: the rod is pressed and glued 2.7 mm deep
-  into the cap (3.2 mm thick, 0.5 over the socket; 3 and 2.5 with the 13.8 mm rod cut
+- **Joints on the rod** [given 2026-11-15]: the rod is glued 2.7 mm deep
+  into the cap (socket ⌀3.15 [2026-12-26: 2.95 before, every cap had to be drilled]; ⌀3.0 in the
+  collar, which presses on well [given 2026-12-26]; 3.2 mm thick, 0.5 over the socket; 3 and 2.5 with the 13.8 mm rod cut
   from bar before 2026-11-21) and glued 1.5 mm deep into the collar (3 mm high, over the magnet's 1 and a 0.5 web). Both carry the spring's force at rest.
 - **Spring:** a stock compression spring stands on a seat round the tube and pushes
   the cap up.
@@ -93,10 +94,10 @@ is above the board, and **the board has no key holes**.
    calibrated once at rest and once pressed.
 
 **Taking a key apart** [2026-11-23] (to change a spring, a bushing or a damaged key): the
-collar cannot be reached; it runs inside the tube's ⌀5.2 bore, its lower face 3.75 above
+collar cannot be reached; it runs inside the tube's ⌀5.3 bore, its lower face 3.75 above
 the tube's bottom at rest and still 0.75 pressed, and from below a drill meets the rod's
-steel end first. Cutting the cap is awkward too: its skirt (⌀13.0, 0.8 wall, about 6.5
-long) runs 0.3 over the shroud, so no jaw gets inside, and any cut through its 3.2 mm disc
+steel end first. Cutting the cap is awkward too: its skirt (⌀14.0, 0.8 wall, about 6.4
+long) runs 0.8 round the shroud, so no jaw gets inside, and any cut through its 3.2 mm disc
 ends at the steel rod. So the key is pulled apart [estimated, to try on the prototype]:
 
 1. The cover off the board (the brass screws); the tubes are then open below.
@@ -108,7 +109,7 @@ ends at the steel rod. So the key is pulled apart [estimated, to try on the prot
 3. Rod and cap come out at the top, with spring and O-ring; collar, magnet and stop
    washer drop out below. Nothing is cut; clean the glue off the rod's end and the collar.
    Should the cap's joint give instead, the rod stays: pull it down and out with collar,
-   magnet and washer (the collar passes the ⌀5.2 bore, the rod the bushing).
+   magnet and washer (the collar passes the ⌀5.3 bore, the rod the bushing).
 4. Only if pulling fails: heat. A soldering iron pressed through the cap's 0.5 mm roof
    onto the rod's end softens epoxy and PETG, and the spring helps lift the cap. A few
    seconds only: the rod carries the heat towards the magnet, and N52 loses strength for
@@ -143,7 +144,7 @@ the collar, where the magnet is, with a groove turned into every dowel pin.
     **Or a stock O-ring 2.5 × 1** [2026-11-23: no punching; NBR 70 or silicone]:
     1 mm high like the washer, so the rest position stays; stretched onto the ⌀3
     rod it sits tight and grows to about ⌀4.9 outside [estimated], 0.1 inside the
-    tube's ⌀5.2 bore, and bears on the bushing's face (⌀3 … 5) as before. Its round
+    tube's ⌀5.3 bore, and bears on the bushing's face (⌀3 … 5) as before. Its round
     section gives softer at first, if anything quieter on release. Not 3 × 1: ⌀5
     outside is too close to the bore's 5.2 and may rub. Whether it sets more than the
     sheet washer the prototype shows.
@@ -171,12 +172,12 @@ up is the front row's key, 10 mm higher; spring, stops, field and guide are the 
 (cap top 30.1 instead of 20.1 above the board's middle). Taking such a key apart works
 the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14 mm under
 the bushing, so a collar glued 1° askew (0.23 mm) and the rod's play in the bushing
-(about 0.1 mm there [estimated]) take up most of the 0.4 mm gap of the ⌀5.2 bore. Below
+(about 0.1 mm there [estimated]) take up most of the 0.45 mm gap of the ⌀5.3 bore. Below
 the spring seat the tube is solid out to the shroud (⌀10.8), so the bore opens to **⌀6.0**
 there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 12.8), with a 45° lead-in back to
-⌀5.2 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
-in ⌀5.2, where they hardly move sideways. The discant's and the bass's front row's 3 mm
-collars hang only 4 mm under the bushing (about 0.08 mm sideways) and keep ⌀5.2. Only part that differs: 9 long collars. The Makefile builds
+⌀5.3 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
+in ⌀5.3, where they hardly move sideways. The discant's and the bass's front row's 3 mm
+collars hang only 4 mm under the bushing (about 0.08 mm sideways) and keep ⌀5.3. Only part that differs: 9 long collars. The Makefile builds
 both rows as `bass0_*` / `bass1_*`.
 
 | | z | |
@@ -185,7 +186,7 @@ both rows as `bass0_*` / `bass1_*`.
 | Hall sensor, underside | −1.935 … −0.835 | element assumed 0.55 below its mounting face [unverified; the datasheet's Figure 6-5 gives 0.65 ± 0.08 in the SOT-23, about 0.1 mm off, not acted on] |
 | Cover plate | 0.8 … 3.2 | |
 | Spring seat, between tube and shroud | 4.25 (§5) | |
-| Tube ⌀6.6: lower bore ⌀5.2, bushing seat ⌀5.0, rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
+| Tube ⌀6.6: lower bore ⌀5.3, bushing seat ⌀5.15 [2026-12-26: ⌀5.2 and ⌀5.0 before], rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
 | Collar ⌀4.4 × 3 with magnet ⌀3 × 1 and a 0.5 web over it | 4.55 … 7.55 | 0.3 above the tilted board at its edge, lower stop |
 | Rod ⌀3 × 14 (dowel pin) | 6.05 … 20.05 | 1.5 into the collar, 2.7 into the cap |
 | Silicone washer ⌀4.5 / ⌀2.5 × 1 on the collar | 7.55 … 8.55 | upper stop |
@@ -205,12 +206,13 @@ both rows as `bass0_*` / `bass1_*`.
 
 ## 3a. Hidden spring [given: user, 2026-11-13]
 
-- **Skirt:** one piece with the cap, ⌀13.0 / ⌀11.4, reaching 7.3 mm below the
-  cap's underside.
+- **Skirt:** one piece with the cap, ⌀14.0 / ⌀12.4, reaching 7.3 mm below the
+  cap's underside (6.4 on the discant).
 - **Shroud:** on the cover plate, ⌀10.8 / ⌀9.2, 0.6 mm radially round the spring
   [2026-12-13: was ⌀10.2 / ⌀8.6, 0.3 round the spring; the spring scraped audibly along
   the printed wall].
-- They never touch (0.3 mm radial gap). At rest the skirt overlaps the shroud
+- They never touch: 0.8 mm radial gap [given 2026-12-26: as wide as the ⌀15 cap allows;
+  0.3, skirt ⌀13.0 / ⌀11.4, before], so a cap glued on askew by up to about 6° stays clear. At rest the skirt overlaps the shroud
   by 1 mm, so the spring is never visible.
 - At the lower stop the skirt stays 0.3 mm above the cover.
 - No extra height; the cap's ⌀15 footprint is unchanged.
@@ -220,9 +222,9 @@ both rows as `bass0_*` / `bass1_*`.
 - **One bushing is the whole guide** [given 2026-11-14]: steel in oiled sintered bronze,
   μ about 0.1 [estimated]. A press jams only beyond bush_l / (2 μ) = 20 mm off the
   axis, and still beyond 8 mm dry (μ 0.25); the cap's edge is at 7.5.
-- The collar runs in the ⌀5.2 bore with 0.4 mm round it and touches nothing.
-- The tube's wall is 0.8 mm round the bushing and 0.7 round the lower bore [2026-11-26:
-  0.75 before, the bore ⌀5.1 then; the bushings measure 5.05 and did not go in], where
+- The collar runs in the ⌀5.3 bore with 0.45 mm round it and touches nothing.
+- The tube's wall is 0.72 mm round the bushing and 0.65 round the lower bore [2026-12-26, from
+  the fit test; 0.8 and 0.7 before], where
   the spring stands round it; that part carries no load.
 
 ## 5. Spring

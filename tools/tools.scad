@@ -17,7 +17,7 @@ $fa = 4; $fs = 0.2;
 // ---------------------------------------------------------------- bass and discant
 // this file sees key.scad with the discant's tilt; the bass's flat board gives the cap a longer skirt
 lift       = collar_d / 2 * tan(board_tilt);                 // the collar's, on the discant only
-cap_total  = cap_h + skirt_l;                                // the discant's cap, 9.65
+cap_total  = cap_h + skirt_l;                                // the discant's cap, 9.56
 cap_total_bass = cap_total + tilt_rise - cu_t - lift;        // the bass's, 10.5
 bass_riser = 10;                                             // the bass's back row (../bass/layout.scad)
 tube_out   = z_tt - z_sht;                                   // the tube's end over the shroud: least on the discant
@@ -32,7 +32,7 @@ pu_knob  = [32, 18]; // flat below, so a vice or a drill press can push too
 an_h     = 30;       // the cover's other rows hang down to 10 below the tube's end
 an_d     = 13;       // clear of the thumb bar, 7.9 from the first row's axes, and of the next tubes
 an_base  = 60;
-an_deep  = 1.2;      // the tube's end stands this deep in it
+an_deep  = 1.1;      // the tube's end stands this deep in it
 an_fit   = 0.4;      // over the tube's diameter
 
 /* [Magnet tray] */
@@ -55,8 +55,8 @@ rj_cap   = 0.4;      // over the cap's diameter: the cap finds its place under t
 rj_floor = 3;
 rj_deep  = 2.2;      // the cap's 3.2 disc in its pocket
 rj_out   = 0.4;      // the rod's end stands this far out of the guide when it is home
-rj_boss  = 9;        // round each bushing, inside the skirt (d11.4)
-rj_ring  = 14.4;     // the skirt's room in the guide's underside
+rj_boss  = 9;        // round each bushing, inside the skirt (d12.4)
+rj_ring  = 15.4;     // the skirt's room in the guide's underside
 rj_post  = 6;
 rj_peg   = [4, 3];
 
@@ -88,7 +88,7 @@ module pusher() let(k = pu_knob) difference() {
         translate([0, 0, k[1]]) cylinder(d1 = 9, d2 = pu_d, h = 2.1);   // the stem's foot
         cylinder(d = pu_d, h = k[1] + pu_stem);
     }
-    translate([0, 0, k[1] + pu_stem - pu_pin]) cylinder(d = rod_d - 0.05, h = pu_pin + 1);   // as the cap's socket
+    translate([0, 0, k[1] + pu_stem - pu_pin]) cylinder(d = cap_sock_d, h = pu_pin + 1);   // as the cap's socket
 }
 module anvil() difference() {
     union() {

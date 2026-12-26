@@ -157,7 +157,7 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
 - **Ribs to the plate** [given 2026-11-21: a little stiffer, the keys must not strike, not
   bulky, nothing past the housing in x/y]: 6 thin triangular ribs (2 thick, `tb_rib_t`),
   each in the middle of a gap between the first row's keys (9 from either axis: clear of
-  the caps, r 7.5, and the skirts, r 6.2), from the bar's back at its full height (13.55)
+  the caps, r 7.5, and the skirts, r 7.0), from the bar's back at its full height (13.55)
   down onto the cover plate at the keys' axes' line (`tb_web()`); only in the gaps with no
   cover screw under them (x −90, −50, −10, 30, 70, 110; the screws at Y −3.5 sit in the
   others). The bar's top stays 0.8 under the pressed caps' rims (underside 14.35). Played and stored it touches none of the bass's parts
@@ -229,16 +229,17 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   holes to choose] (`fit_test.scad`), as the parts lie:
   - a piece of cover with 20 tubes (the real `tube_body()` / `tube_cut()`, leaning as in
     the cover): the bushing's way in ⌀5.20 / 5.30 / 5.40 / 5.50 across, its seat
-    ⌀5.05 / 5.10 / 5.15 / 5.20 / 5.25 along, engraved on the top. Today's are 5.20 and 5.00.
+    ⌀5.05 / 5.10 / 5.15 / 5.20 / 5.25 along, engraved on the top. Today's are 5.30 and 5.15 [2026-12-26]; 5.20 and 5.00 before.
     [2026-12-06: Bambu's forum measured PETG HF holes about 0.27 mm small (their wiki
     starts PETG's X-Y hole compensation at 0.1 a side); our prints run without it, so
     5.20 prints about 4.93 (the bushing sticks, as found) and 5.00 about 4.73 (0.32 too
     tight); the seat's row was 5.00 … 5.10 before. The compensation stays 0: it widens
     every hole, the gauge plates' slots too, which were fitted without it.] The way in
     must let the bushing (⌀5.05 measured) slide freely, the seat hold it with a firm press
-    up against the rim. Over 5.20 and 5.00 the tube's wall falls below the 0.7 / 0.8 that
-    `key.scad` asks (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50;
+    up against the rim. The tube's wall gets thinner with them (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50;
     round the seat 0.67 at 5.25.
+    **Result** [given 2026-12-26]: the bushings went into every size; chosen the middle, way in
+    5.30 and seat 5.15, for reserve both ways [the hold in that tube still to be checked].
     If only a wider size works, the slicer's X-Y hole compensation is the other way out,
     as `../key_proto/spec.md` says.
   - the screws' holes in two blocks, the axes level (as the housing and the bass's deck
@@ -255,7 +256,8 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   M2 × 6 brass, 1.9 into the pilot), the back cover's (⌀6 pillars; a 1.6 plate; M2 × 6,
   4.4 deep) and the main board's (the front wall with 0.47 pads; a 1.0 plate; M2 × 3 A2,
   2.0 deep). Each size: starts straight, cuts without force, holds by two fingers, and
-  still holds after five times out and in.
+  still holds after five times out and in. **Result** [given 2026-12-26]: ⌀1.7 fits well in
+  every orientation; `pilot_d` stays 1.7 in housing, bass and main board pads.
 
 ## 5. Files
 
