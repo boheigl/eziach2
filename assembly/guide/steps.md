@@ -72,9 +72,11 @@ caption: Der Stift wird 2,7 mm tief in die Kappe geklebt
 
 > Kein Sekundenkleber: Er kriecht am Stift entlang in Buchse und Anschlagscheibe und setzt die Taste fest. Eine Mischung langsames Epoxid reicht für einen ganzen Deckel.
 
+Gedruckte Hilfe: Der Klebehalter hält bis zu 16 Stifte gerade in ihren Kappen (`tools/spec.md`).
+
 ### Magnet in den Kragen
 
-Etwas langsames Epoxid in die Tasche des Kragens, den Magneten von unten einsetzen und bis an den Steg schieben, Austritt an seiner Unterseite abwischen. Die Tasche ist etwas weiter als der Magnet (⌀3,1 gemessen); er sitzt nur durch den Kleber. **Alle Tasten mit demselben Pol nach unten**: gegen einen markierten Magneten prüfen, bevor der Kleber anzieht.
+Etwas langsames Epoxid in die Tasche des Kragens, den Magneten von unten einsetzen und bis an den Steg schieben, Austritt an seiner Unterseite abwischen. Die Tasche ist etwas weiter als der Magnet (⌀3,1 gemessen); er sitzt nur durch den Kleber. **Alle Tasten mit demselben Pol nach unten**: gegen einen markierten Magneten prüfen, bevor der Kleber anzieht. Das Magnet-Tablett (`tools/spec.md`) hält die Kragen und zieht jeden Magneten richtig herum an den Steg.
 
 ```view
 frame: key
@@ -85,7 +87,7 @@ caption: Der Magnet sitzt unter einem 0,5-mm-Steg im Kragen
 
 ### Buchse ins Rohr
 
-Den Deckel umdrehen. Jede Bronzebuchse von unten in ihr Rohr schieben und bis an den Rand oben einpressen. Sie hält durch die Form, ohne Kleber.
+Den Deckel umdrehen. Jede Bronzebuchse von unten in ihr Rohr schieben und bis an den Rand oben einpressen. Sie hält durch die Form, ohne Kleber. Mit Einpressstempel und Gegenhalter (`tools/spec.md`) geht sie gerade hinein, und der dünne Rand ist dabei abgestützt.
 
 ```view
 frame: key

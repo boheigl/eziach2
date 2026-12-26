@@ -36,6 +36,7 @@ halves together and packing away (1 min). Click the preview for the full video.
 | [`firmware/`](firmware/spec.md) | the ESP32-S3's firmware (ESP-IDF): Hall keys, load cells, the tuning table from the first eziach, TinySoundFont on the recorded Steirische to the earphone jack, USB-MIDI |
 | [`contact_pcb/`](contact_pcb/spec.md) | spring-pin contacts that join power and I²C as the halves slide together |
 | [`key_proto/`](key_proto/spec.md) | a test print: 2 rows of 4 keys on a board stand-in in the discant's tray, with the plate for a Bambu Lab X2D |
+| [`tools/`](tools/spec.md) | printed tools for the keys' assembly: bushing pusher and anvil, magnet tray, rod jig |
 | [`thumb-bar/`](thumb-bar/profile.scad) | the discant's thumb bar profile |
 | [`BOM.md`](BOM.md) | everything to buy, print or make for one instrument |
 | [`TODO.md`](TODO.md) | open items |
@@ -43,7 +44,7 @@ halves together and packing away (1 min). Click the preview for the full video.
 ## Building
 
 ```sh
-make                    # switch_hall, discant, strain_gauge and key_proto into build/
+make                    # switch_hall, discant, strain_gauge, key_proto and tools into build/
 make -C bass            # the bass and its 3D view
 make -C assembly        # both halves together, build/assembly/view3d.html, and the
                         # illustrated assembly guide build/assembly/guide.html (assembly/guide/)
