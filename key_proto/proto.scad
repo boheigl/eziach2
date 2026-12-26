@@ -24,7 +24,7 @@
 // - COVER (../discant/cover.scad): a plate cover_t thick over board and rim, with each
 //   key's tube and shroud (key.scad tube_body() / tube_cut()); the bushings go in from
 //   below.
-// - Five M2 x 6 countersunk brass screws (DIN 965) through cover and board into 1.7
+// - Five M2 x 6 countersunk brass screws (DIN 965) through cover and board into 1.6
 //   pilots in the bosses, stopping floor_keep above the tray's bottom: about 1.9 mm of
 //   thread, as on the discant.
 //
@@ -64,7 +64,7 @@ boss_d   = 4.4;      // at the screws, under the board
 cover_t  = 2.4;      // (key.scad cover_t)
 screw_d  = 2.2;      // M2 clearance, in cover and board
 csk_d    = 4.0;      // 90 deg countersink for the flush heads (d3.8)
-pilot_d  = 1.7;      // M2 brass screws cut their own thread (over the tap drill 1.6: printed holes come out small)
+pilot_d  = 1.6;      // M2 brass screws cut their own thread; 1.7 before [given 2026-12-26: a screw stripped at 1.7 in the 8-key prototype]
 floor_keep = 0.4;    // under the pilots
 screw_l  = 6;
 

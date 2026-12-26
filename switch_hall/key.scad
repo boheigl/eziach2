@@ -99,14 +99,18 @@ mu       = 0.1;      // steel in oiled sintered bronze [estimated]
 mu_dry   = 0.25;     // dry or dirty [estimated]
 
 /* [Tube — part of the cover] */
-tube_od  = 6.6;
+tube_od  = 6.4;      // 0.35 radial inside the spring's d7.1 [given 2026-12-26: the spring rubs on its
+                     // inside most; 6.6, 0.25, before]
+tube_c   = 0.2;      // its top edge drawn in by so much over tube_ch, so no coil catches on it
+tube_ch  = 0.8;      //   (beside the rim, above the bushing's seat)
 
 /* [Hiding the spring: a skirt under the cap over a shroud on the cover] */
-shroud_gap  = 0.6;   // radial, spring to the shroud's inside [2026-12-13: 0.3 before; the spring
+shroud_gap  = 0.7;   // radial, spring to the shroud's inside (shroud d11.0) [given 2026-12-26: the
+                     // quietest of four printed, d10.1 .. 11; 0.6 before; 2026-12-13: 0.3 before that; the spring
                      // scraped audibly along the printed wall]
 shroud_wall = 0.8;
-skirt_gap   = 0.8;   // radial, shroud to the skirt: they never touch, the cap glued askew by up to
-                     // about 6 deg [given 2026-12-26: as wide as the cap allows; 0.3 before]
+skirt_gap   = 0.7;   // radial, shroud to the skirt: they never touch, the cap glued askew by up to
+                     // about 5 deg [given 2026-12-26: as wide as the cap allows; 0.3 before]
 skirt_wall  = 0.8;
 skirt_clear = 0.3;   // skirt above the cover at the lower stop
 overlap_min = 1;     // skirt over the shroud at rest
@@ -134,9 +138,9 @@ spring_rest = 13.1;  // length at rest: 119 g, 149 g at the bottom [given 2026-1
 seat_floor = 0.8;    // the cover plate left under the spring's seat, at its thinnest [given 2026-11-15]
 // [2026-12-13] a centring boss round the tube's foot, on the seat: the spring's bottom coil sits
 // on it, so the spring stands on the axis at both ends (the O-ring centres the top) and does
-// not wander the tube's 0.25 play out to the shroud's wall
-ctr_d    = 6.9;      // 0.1 radial inside the spring's d7.1
-ctr_h    = 1.5;      // the two closed end coils and a bit
+// not wander the tube's play out to the shroud's wall
+ctr_d    = 6.8;      // 0.15 radial inside the spring's d7.1 [2026-12-26: 6.9 x 1.5 before, it rubbed]
+ctr_h    = 1.0;      // the closed end coils only
 ctr_c    = 0.4;      // 45 deg chamfer at its top, so the spring finds it
 
 /* [Hall sensor — SOT-23 on the underside, on the axis] */
@@ -252,11 +256,11 @@ echo(str("height: cap top ", z_ct, " .. board underside ", z_bot, " = ", z_ct - 
 assert(e_dry >= cap_d / 2, "guide too short: a press at the cap's edge can jam it once the bushing runs dry");
 // the two walls round the bushing are not checked for ../discant/fit_test.scad's wider sizes
 fit_test = false;
-assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.72 - 1e-6, "tube wall too thin round the bushing");   // 0.8 before 2026-12-26
+assert(fit_test || (tube_od - (bush_od - bush_fit)) / 2 >= 0.62 - 1e-6, "tube wall too thin round the bushing");   // 0.8 before 2026-12-26
 assert(l_bot >= spring_lmin, "spring too short at the lower stop");
 assert(l_rest < spring_l0, "spring has no preload");
 assert(tube_od <= spring_od - 2 * spring_wd - 0.5, "tube too wide for the spring");
-assert(fit_test || (tube_od - bore_lo) / 2 >= 0.65 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.7 before 2026-12-26
+assert(fit_test || (tube_od - bore_lo) / 2 >= 0.55 - 1e-6, "tube wall too thin round the bushing's way in");   // no load there; 0.7 before 2026-12-26
 assert(z_seat >= z_seat_min - 1e-6, "spring seat too deep: the plate under it too thin");
 assert(bore_lo > collar_d + 0.4, "collar touches the lower bore");
 assert(riser == 0 || (shroud_od - bore_wide) / 2 >= 1.5, "wall round the wide bore too thin");
@@ -266,6 +270,8 @@ assert(ctr_d > tube_od && ctr_d <= spring_od - 2 * spring_wd - 0.2 + 1e-6, "cent
 assert(z_seat + ctr_h < z_cu - stroke - oring_out - 2, "centring boss reaches the O-ring at the lower stop");
 assert(cbore_d <= spring_od - 2 * spring_wd, "O-ring counterbore wider than the spring's inside: the top coil loses its seat");
 assert(oring_id > bore_hi && oring_id < tube_od, "O-ring does not land on the tube's top");
+assert(oring_id + oring_cs <= tube_od - 2 * tube_c - 0.4, "O-ring lands on the tube's drawn-in edge");
+assert(tube_ch <= rim_t, "the tube's drawn-in edge thins the wall round the bushing");
 assert(oring_id >= pin_d, "O-ring too tight on the pin");
 assert(oring_seat < oring_cs - 0.5, "O-ring hardly stands out of its counterbore");
 assert(stop_od <= bore_lo - 0.2, "stop washer rubs in the lower bore");
@@ -327,7 +333,8 @@ module stop() translate([0, 0, z_cb + collar_len + dz]) difference() {
 // tube, shroud and the level spring seat in between, from the board's top up: added
 // to the cover plate (here, and in ../discant/cover.scad); tube_cut() is taken out after
 module tube_body() {
-    translate([0, 0, z_top]) cylinder(d = tube_od, h = z_tt - z_top);
+    translate([0, 0, z_top]) cylinder(d = tube_od, h = z_tt - tube_ch - z_top);
+    translate([0, 0, z_tt - tube_ch - 0.01]) cylinder(d1 = tube_od, d2 = tube_od - 2 * tube_c, h = tube_ch + 0.01);
     translate([0, 0, z_top]) cylinder(d = shroud_od, h = z_sht - z_top);
 }
 // [given 2026-11-26: the bushing is hard to start, the bore leaning against the plate's
@@ -339,7 +346,7 @@ entry_lean = (bore_lo / 2 + entry_c) * tan(board_tilt);
 // [2026-12-05] The bass's back row: its long collar reaches 13 below the stop washer, where a
 // collar glued 1 deg askew and the rod's play in the bushing move its lower end some 0.35
 // sideways, about the 0.4 gap in the bore. Below the spring seat the tube is solid out to
-// the shroud (d10.8), so the bore opens to bore_wide there, up to 1 under the seat, with a
+// the shroud (d11.0), so the bore opens to bore_wide there, up to 1 under the seat, with a
 // 45 deg lead-in back to bore_lo for the bushing on its way up. Only the top 4 mm or so of
 // the collar run in bore_lo, close under the bushing, where it hardly moves sideways.
 bore_wide  = riser > 0 ? 6.0 : bore_lo;

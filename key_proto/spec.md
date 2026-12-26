@@ -29,7 +29,7 @@ will there:
 - **Cover** as the discant's: a 2.4 mm plate over board and rim with each key's tube and
   shroud (`key.scad` `tube_body()` / `tube_cut()`). No thumb bar.
 - Five **M2 × 6 countersunk brass screws** (DIN 965), the four corners and one between
-  the rows, flush in 90° countersinks, through cover (2.4) and board (1.67) into ⌀1.7
+  the rows, flush in 90° countersinks, through cover (2.4) and board (1.67) into ⌀1.6
   pilots in the bosses, stopping 0.4 above the tray's bottom: **1.93 mm of thread**, as
   on the discant. Screws per area about as the discant's (one per 680 mm² of board,
   there 640).

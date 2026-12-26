@@ -53,7 +53,8 @@ include <layout.scad>
 use <link.scad>
 use <elec.scad>
 
-pilot_d  = 1.7;                  // M2 machine screws cut their own thread; over the tap drill 1.6: printed holes come out small
+board_pilot = 1.6;               // the key board's screws, only 1.9 deep: 1.7 before [given 2026-12-26: a screw stripped at 1.7 in the 8-key prototype]
+pilot_d  = 1.7;                  // the back cover's, 4.4 deep: M2 machine screws cut their own thread; over the tap drill 1.6: printed holes come out small
 ledge    = 0.8;                  // under the board's edge, inside the rim
 boss_d   = 4.4;                  // under the board at its screw holes
 floor_keep = 0.4;                // under the pilots
@@ -401,7 +402,7 @@ module body() {
         difference() { translate([0, 0, w_ft]) linear_extrude(20) board2d(case_fit); tray_supports(); socket_pads(); }
         board_bodies(part_gap);
         plug_hole();
-        for (h = hall_holes) translate([h[0], h[1], z_floor + floor_keep]) cylinder(d = pilot_d, h = board_bot - z_floor);
+        for (h = hall_holes) translate([h[0], h[1], z_floor + floor_keep]) cylinder(d = board_pilot, h = board_bot - z_floor);
         // the stored discant's gauge ends: their pocket in the deck's underside (link.scad)
         store_pocket();
         // the contacts' wires into the box (link.scad), the charging port and its light,

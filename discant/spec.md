@@ -56,7 +56,7 @@ the cover's tube, cap on top, the magnet's collar below, spring round the tube.
   thumb bar's ends (`hall.scad` `case_shape2d()`) [given 2026-11-22].
 - **What carries the board:** a ledge along its edge and a ⌀4.4 boss at every screw hole,
   from the floor up to the board's underside, clear of the parts' bodies. The bosses
-  carry the ⌀1.7 pilots for the cover's screws (§3).
+  carry the ⌀1.6 pilots for the cover's screws (§3).
 - **Thumb bar shelf** [given 2026-11-14: stiff enough]: along the tray's front face, at its
   bottom, a ledge 2.5 mm deep and 1.6 high. The thumb bar's back sits on it, so pressed
   down the bar bears on the tray, not only on the cover plate; pressed back, on the
@@ -107,15 +107,16 @@ and rim, in the slab frame. Nothing of it goes below the board's top face.
 - Held by **27 M2 × 6 countersunk brass machine screws** (DIN 965 CuZn, near the
   magnets [given 2026-11-15]; heads flush in 90° countersinks ⌀4 in the cover) on the
   board's 40 mm grid (`../hall_pcb/spec.md`), through cover (2.4) and board (1.67),
-  ⌀2.2 clearance in both, into ⌀1.7 pilots in ⌀4.4 bosses of the housing. The screw
+  ⌀2.2 clearance in both, into ⌀1.6 pilots in ⌀4.4 bosses of the housing. The screw
   cuts its own thread there, about 1.9 mm deep (bosses 1.65 plus the floor; the pilot
   stops 0.4 above the outside, M2 × 8 would go through). [chosen]
   - **Loads:** the springs push between seat and bushing, both in the cover, so they
     load no screw; a press pushes cover and board onto the bosses. Only the thumb
     bar's side loads (shear, spread over 27 screws) and lifting the discant by its
     cover pull or shear them. Pull-out about 100 … 200 N per screw [estimated].
-  - **Pilot ⌀1.7, not the M2 tap drill 1.6** [given 2026-11-15]: printed holes come out
-    0.1 … 0.2 under size, and soft brass would tear in its slot cutting a full thread.
+  - **Pilot ⌀1.6** [given 2026-12-26: a screw stripped at 1.7 in the 8-key prototype;
+    at 1.6 in the test print they still went in fairly well]. ⌀1.7 before [given 2026-11-15], as
+    printed holes come out 0.1 … 0.2 under size and soft brass may tear in its slot.
   - **Tightening:** with two fingers on a small screwdriver, stop when the head is
     flush; the thread in the plastic strips long before the brass breaks. When
     reopened, turn each screw back until it drops into its thread before driving it,
@@ -236,7 +237,7 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
     tight); the seat's row was 5.00 … 5.10 before. The compensation stays 0: it widens
     every hole, the gauge plates' slots too, which were fitted without it.] The way in
     must let the bushing (⌀5.05 measured) slide freely, the seat hold it with a firm press
-    up against the rim. The tube's wall gets thinner with them (the tube is ⌀6.6, the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50;
+    up against the rim. The tube's wall gets thinner with them (the tube was ⌀6.6 then, ⌀6.4 since 2026-12-26; the spring's inside 7.1): 0.65 at 5.30, 0.55 at 5.50;
     round the seat 0.67 at 5.25.
     **Result** [given 2026-12-26]: the bushings went into every size; chosen the middle, way in
     5.30 and seat 5.15, for reserve both ways [the hold in that tube still to be checked].
@@ -257,7 +258,9 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   4.4 deep) and the main board's (the front wall with 0.47 pads; a 1.0 plate; M2 × 3 A2,
   2.0 deep). Each size: starts straight, cuts without force, holds by two fingers, and
   still holds after five times out and in. **Result** [given 2026-12-26]: ⌀1.7 fits well in
-  every orientation; `pilot_d` stays 1.7 in housing, bass and main board pads.
+  every orientation, 1.6 fairly well; but one screw stripped at 1.7 in the 8-key prototype's
+  board joint, only 1.9 deep: ⌀1.6 for the key boards (discant, bass, prototype), 1.7 stays for
+  the back cover and the main board.
 
 ## 5. Files
 

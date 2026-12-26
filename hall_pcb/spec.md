@@ -40,7 +40,7 @@ files to `<board>/fab/` and a browser view (`export_view.py`, `<board>/viewer.ht
   0 and behind row 3.
 - **Screw holes:** ⌀2.2 for M2 (cover through the board into the housing; **brass**
   countersunk machine screws, DIN 965 CuZn, which cut their own thread in the housing's
-  ⌀1.7 pilots (over the tap drill 1.6: printed holes come out small) [given 2026-11-15: brass, not steel, near the magnets]; the pilots hold
+  ⌀1.6 pilots (1.7 before 2026-12-26, a screw stripped) [given 2026-11-15: brass, not steel, near the magnets]; the pilots hold
   only about 2.2 mm under the board, too little for heat-set inserts; tighten gently,
   brass is soft), on a regular
   grid every 40 mm [given 2026-11-14]. In each gap between two rows a line of them, each

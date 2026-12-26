@@ -124,7 +124,7 @@ ends at the steel rod. So the key is pulled apart [estimated, to try on the prot
    down (a weight or a clamp) until the glue is firm (12 h).
 
 A retaining ring instead of the glued collar (DIN 6799) does not fit [checked 2026-11-23]:
-size 2.3 for a 3 mm shaft is ⌀6.3 outside, more than the tube (⌀6.6) leaves inside it; it
+size 2.3 for a 3 mm shaft is ⌀6.3 outside, more than the tube (⌀6.4) leaves inside it; it
 goes on sideways, but the rod's end never leaves the tube; and it would have to sit under
 the collar, where the magnet is, with a groove turned into every dowel pin.
 - **Sensor:** a linear ratiometric Hall sensor in SOT-23 (DRV5055A2,
@@ -173,7 +173,7 @@ up is the front row's key, 10 mm higher; spring, stops, field and guide are the 
 the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14 mm under
 the bushing, so a collar glued 1° askew (0.23 mm) and the rod's play in the bushing
 (about 0.1 mm there [estimated]) take up most of the 0.45 mm gap of the ⌀5.3 bore. Below
-the spring seat the tube is solid out to the shroud (⌀10.8), so the bore opens to **⌀6.0**
+the spring seat the tube is solid out to the shroud (⌀11.0), so the bore opens to **⌀6.0**
 there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 12.8), with a 45° lead-in back to
 ⌀5.3 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
 in ⌀5.3, where they hardly move sideways. The discant's and the bass's front row's 3 mm
@@ -186,7 +186,7 @@ both rows as `bass0_*` / `bass1_*`.
 | Hall sensor, underside | −1.935 … −0.835 | element assumed 0.55 below its mounting face [unverified; the datasheet's Figure 6-5 gives 0.65 ± 0.08 in the SOT-23, about 0.1 mm off, not acted on] |
 | Cover plate | 0.8 … 3.2 | |
 | Spring seat, between tube and shroud | 4.25 (§5) | |
-| Tube ⌀6.6: lower bore ⌀5.3, bushing seat ⌀5.15 [2026-12-26: ⌀5.2 and ⌀5.0 before], rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
+| Tube ⌀6.4 [2026-12-26: ⌀6.6 before], its top edge drawn in to ⌀6.0 over 0.8: lower bore ⌀5.3, bushing seat ⌀5.15 [2026-12-26: ⌀5.2 and ⌀5.0 before], rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
 | Collar ⌀4.4 × 3 with magnet ⌀3 × 1 and a 0.5 web over it | 4.55 … 7.55 | 0.3 above the tilted board at its edge, lower stop |
 | Rod ⌀3 × 14 (dowel pin) | 6.05 … 20.05 | 1.5 into the collar, 2.7 into the cap |
 | Silicone washer ⌀4.5 / ⌀2.5 × 1 on the collar | 7.55 … 8.55 | upper stop |
@@ -208,11 +208,11 @@ both rows as `bass0_*` / `bass1_*`.
 
 - **Skirt:** one piece with the cap, ⌀14.0 / ⌀12.4, reaching 7.3 mm below the
   cap's underside (6.4 on the discant).
-- **Shroud:** on the cover plate, ⌀10.8 / ⌀9.2, 0.6 mm radially round the spring
-  [2026-12-13: was ⌀10.2 / ⌀8.6, 0.3 round the spring; the spring scraped audibly along
+- **Shroud:** on the cover plate, ⌀11.0 / ⌀9.4, 0.7 mm radially round the spring
+  [given 2026-12-26: the quietest of four printed, ⌀10.1 … 11; ⌀10.8 / ⌀9.2 before; 2026-12-13: was ⌀10.2 / ⌀8.6, 0.3 round the spring; the spring scraped audibly along
   the printed wall].
-- They never touch: 0.8 mm radial gap [given 2026-12-26: as wide as the ⌀15 cap allows;
-  0.3, skirt ⌀13.0 / ⌀11.4, before], so a cap glued on askew by up to about 6° stays clear. At rest the skirt overlaps the shroud
+- They never touch: 0.7 mm radial gap [given 2026-12-26: as wide as the ⌀15 cap allows;
+  0.3, skirt ⌀13.0 / ⌀11.4, before], so a cap glued on askew by up to about 5° stays clear. At rest the skirt overlaps the shroud
   by 1 mm, so the spring is never visible.
 - At the lower stop the skirt stays 0.3 mm above the cover.
 - No extra height; the cap's ⌀15 footprint is unchanged.
@@ -223,7 +223,7 @@ both rows as `bass0_*` / `bass1_*`.
   μ about 0.1 [estimated]. A press jams only beyond bush_l / (2 μ) = 20 mm off the
   axis, and still beyond 8 mm dry (μ 0.25); the cap's edge is at 7.5.
 - The collar runs in the ⌀5.3 bore with 0.45 mm round it and touches nothing.
-- The tube's wall is 0.72 mm round the bushing and 0.65 round the lower bore [2026-12-26, from
+- The tube's wall is 0.62 mm round the bushing and 0.55 round the lower bore [2026-12-26, from
   the fit test; 0.8 and 0.7 before], where
   the spring stands round it; that part carries no load.
 
@@ -235,18 +235,20 @@ outside × 0.45 wire × 25 free length, closed ends, inside ⌀7.1, 12 coils (so
 Cold drawn 304 is weakly magnetic (Misumi says so), far less than spring steel; the
 per-key calibration takes the rest out (§6).
 
-- **Seat** [given 2026-11-15]: a level floor between the tube (⌀6.6) and the shroud
-  (⌀9.2), 13.1 mm under the cap's underside (`spring_rest`), so the force stays as
+- **Seat** [given 2026-11-15]: a level floor between the tube (⌀6.4) and the shroud
+  (⌀9.4), 13.1 mm under the cap's underside (`spring_rest`), so the force stays as
   chosen whatever the heights below. Since the rim, the longer collar and the thicker
   cap raised the cap by 2.8 mm, the seat stands 1 mm above the plate's top (z 4.25),
   about 2.6 mm of material under it at its thinnest. It may not come lower than
   0.8 mm above the board at its outer edge up the discant's slope (`seat_floor`,
   asserted); that limit was reached when the seat was a groove in the plate.
-- **Centring boss** [2026-12-13]: round the tube's foot on the seat, ⌀6.9 × 1.5 with a
-  0.4 × 45° chamfer at its top, 0.1 radially inside the spring. The bottom coil sits on
+- **Centring boss** [2026-12-13]: round the tube's foot on the seat, ⌀6.8 × 1.0 with a
+  0.4 × 45° chamfer at its top, 0.15 radially inside the spring [2026-12-26: ⌀6.9 × 1.5 before]. The bottom coil sits on
   it, so the spring stands on the axis at both ends (the O-ring centres the top) and
-  cannot wander the tube's 0.25 play out to the shroud. Before, it stood loose on the
+  cannot wander the tube's play out to the shroud. Before, it stood loose on the
   flat seat, leant (closed, unground ends) and scraped along the shroud's wall.
+- **Room inside the spring** [given 2026-12-26: it rubs on its inside most]: 0.35 radially to
+  the tube (0.25 before), and the tube's top edge drawn in, so no coil catches on it.
 - **O-ring counterbore** ⌀7.1 (0.05 round the O-ring instead of 0.1), so it stays
   inside the spring and the top coil keeps its seat.
 

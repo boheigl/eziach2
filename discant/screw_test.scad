@@ -1,7 +1,7 @@
 // Screw test [given 2026-12-06: a test object for the self-tapping screws, with variants]:
 // the instrument's three kinds of screw joint, each as it is built and as it prints, so a
 // screw goes as deep into its pilot as it will in the instrument; each in five pilot sizes,
-// ⌀1.5 … 1.9 (1.7 today; the M2 tap drill is 1.6, printed holes come out small).
+// ⌀1.5 … 1.9 (today 1.6 for the key boards, 1.7 for the others; the M2 tap drill is 1.6, printed holes come out small).
 //
 // "keyboard": the key boards' 39 screws (discant 27, bass 12): a piece of the housing's
 //     floor (1.2) with ⌀4.4 bosses 1.65 high (hall.scad: the tallest part 1.35 + 0.3), the

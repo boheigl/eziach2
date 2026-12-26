@@ -32,7 +32,7 @@ F = "../build/discant/fit/";
 $fa = 2; $fs = 0.1;
 
 // --- tubes
-pitch  = 14;                      // the tubes' shrouds are ⌀10.8
+pitch  = 14;                      // the tubes' shrouds are ⌀11.0
 margin = 7;                       // front and left: room for the engraved sizes
 lab_d  = 0.4;                     // engraving depth
 nx = len(slips); ny = len(fits);

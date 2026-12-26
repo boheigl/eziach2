@@ -111,9 +111,12 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
 
 15b. **Fit test of one key** (`build/key_proto/fit_test_x2d.3mf`): the sizes changed 2026-12-26,
      none printed yet: bushing's way in ⌀5.30 and seat ⌀5.15, the hole over it ⌀3.8, the rod's
-     socket ⌀3.15 in the cap (the collar's stays ⌀3.0), 0.8 round the shroud under the skirt. The
-     bushing must hold, the rod pass and go in without drilling. Before the big covers. Done: the
-     screws' pilots, ⌀1.7 fits well in every orientation [given 2026-12-26].
+     socket ⌀3.15 in the cap (the collar's stays ⌀3.0), 0.7 round the shroud under the skirt;
+     for the spring the tube ⌀6.4 with a drawn-in top edge, the boss ⌀6.8 × 1, the shroud ⌀11. The
+     spring must be quieter, the thinner tube (0.62 at the seat) stand the pressing. The
+     bushing must hold, the rod pass and go in without drilling. Before the big covers. On the
+     8-key prototype then the board screws in their new ⌀1.6 pilots (one stripped at 1.7): do they
+     hold after five times out and in?
 
 26a. **Bare boards first** [given 2026-12-06]: when the boards arrive, the function tests of
      `assembly/bringup.md` (German), before any of them goes in; they cover 20, 23 and 24, and
