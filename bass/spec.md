@@ -29,11 +29,11 @@ The earlier case, `../../shape/OrderOnShape20260107/BassCase - Part BassCase.ste
 
 The discant's Hall key (`../switch_hall/`, `key.scad` and spec): a ground stainless rod
 ⌀3 in a sintered bronze bushing in the cover's tube, the cap on top, a printed collar
-with the magnet (⌀3 × 1 N52) below, a stock stainless spring (Misumi UY8-25) round
+with the magnet (⌀3 × 1.5 N52) below, a stock stainless spring (Misumi UY8-25) round
 the tube, an O-ring as the bottom stop and a punched washer as the rest stop; the
 board's DRV5055 senses the magnet on the key's axis. The board lies flat under both
 rows, and the back row stands 10 mm higher: stop washer, bushing and all above rise with it,
-the printed collar is 10 mm longer (13 instead of 3), in a bore widened to ⌀6.0 below the
+the printed collar is 10 mm longer (13.5 instead of 3.5), in a bore widened to ⌀6.0 below the
 spring seat, and the rod is the same dowel pin
 3 × 14 [given 2026-12-05: the discant's pins; 3 × 24 before]; spring, stops and field are the same in both rows (`bass0_*`, `bass1_*`). Parts for all
 keys: `../BOM.md`.
@@ -133,10 +133,14 @@ keys: `../BOM.md`.
   screws at the top stop (and the deck, 0.3 over its top edge). Both slopes overhang 45°
   over 1.6 mm: no supports, for the case standing on its hand face and for the cover on its
   inner face.
-  **Top: three M2 × 6 countersunk screws** (DIN 965, modelled: `cover_screws.stl`) at z −21
-  (x −45, 0, 45), above the stored discant's caps, flush in 90° countersinks (⌀4.0, 0.9
-  deep, 0.7 of the plate left under them), 4.4 mm into ⌀1.7 pilots in pillars from the
-  front wall.
+  **Top: three M3 × 8 countersunk screws** (DIN 965, modelled: `cover_screws.stl`) at z −21
+  (x −45, 0, 45), above the stored discant's caps, flush in 90° countersinks (⌀5.6, 1.1
+  deep, 0.5 of the plate left under them: tighten gently), 6.4 mm into the pillars, through M3 heat-set inserts in
+  the ends of ⌀8 pillars from the front wall [given 2026-12-27: this cover is opened most;
+  M2 × 6 cutting their thread in ⌀1.7 pilots, ⌀6 pillars, before]. Holes ⌀4.0 × 4.4 for
+  inserts 4 long, as for the overload stops, then ⌀3.4 for the tip, 7 deep in all: 0.6 past
+  it, 0.4 into the front wall, 2.6 left to the hand's face (× 6 fits too). The pillars are clear of
+  boards, battery, wires and strap.
   **Under the cover nothing hangs below the split** (it would drag along the whole strip):
   through the jack's bulge, outside the plate, the split runs level at z −128.6, the
   bulge's part below it is the case's (a trough the jack lies in, see the jack below); the piece of strip in front of the main board's lowest

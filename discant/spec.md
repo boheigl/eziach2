@@ -158,10 +158,10 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
 - **Ribs to the plate** [given 2026-11-21: a little stiffer, the keys must not strike, not
   bulky, nothing past the housing in x/y]: 6 thin triangular ribs (2 thick, `tb_rib_t`),
   each in the middle of a gap between the first row's keys (9 from either axis: clear of
-  the caps, r 7.5, and the skirts, r 7.0), from the bar's back at its full height (13.55)
+  the caps, r 7.5, and the skirts, r 7.0), from the bar's back at its full height (14.05)
   down onto the cover plate at the keys' axes' line (`tb_web()`); only in the gaps with no
   cover screw under them (x −90, −50, −10, 30, 70, 110; the screws at Y −3.5 sit in the
-  others). The bar's top stays 0.8 under the pressed caps' rims (underside 14.35). Played and stored it touches none of the bass's parts
+  others). The bar's top stays 0.8 under the pressed caps' rims (underside 14.85). Played and stored it touches none of the bass's parts
   (solid intersection, 2026-11-21).
 - **Never cut** [given 2026-11-14]: it keeps its whole profile over its whole length;
   the bass makes room for it (its box is longer, `../bass/layout.scad`).
@@ -260,7 +260,7 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   still holds after five times out and in. **Result** [given 2026-12-26]: ⌀1.7 fits well in
   every orientation, 1.6 fairly well; but one screw stripped at 1.7 in the 8-key prototype's
   board joint, only 1.9 deep: ⌀1.6 for the key boards (discant, bass, prototype), 1.7 stays for
-  the back cover and the main board.
+  the main board; the back cover has inserts [2026-12-27].
 
 ## 5. Files
 

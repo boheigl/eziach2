@@ -54,7 +54,12 @@ use <link.scad>
 use <elec.scad>
 
 board_pilot = 1.6;               // the key board's screws, only 1.9 deep: 1.7 before [given 2026-12-26: a screw stripped at 1.7 in the 8-key prototype]
-pilot_d  = 1.7;                  // the back cover's, 4.4 deep: M2 machine screws cut their own thread; over the tap drill 1.6: printed holes come out small
+// the back cover's three screws, taken out most often, are M3 into heat-set inserts in the
+// pillars' ends [given 2026-12-27; M2 cutting their thread in ⌀1.7 pilots before]
+ins_d    = 4.0;                  // the hole [given 2026-12-27], as for the overload stops' M3 ones
+ins_hole = 4.4;                  // the insert's 4 [given] and room for the melt
+cscr_l   = 8;                    // the screws, M3 x 8 [given 2026-12-27; x 6 fits too]
+tip_hole = 7;                    // the ⌀3.4 bore's depth for the tip: 0.6 past it, 0.4 into the front wall
 ledge    = 0.8;                  // under the board's edge, inside the rim
 boss_d   = 4.4;                  // under the board at its screw holes
 floor_keep = 0.4;                // under the pilots
@@ -71,7 +76,7 @@ wire_h   = floor_b + 4;          // the wires' notches at the bottom, from z_bot
                                  //   floor, now 4: two bundles, the nine and the key board's five]
 z_split  = z_bot + 12.5;         // the back cover from here up (its ramp's inner edge); below, the mount's strip stays
 cov_screws = [[-45 + ex, -21], [ex, -21], [45 + ex, -21]];   // the back cover's screws: above the stored caps (z < -38)
-pillar_d = 6;
+pillar_d = 8;                    // 2 round the inserts' holes [2026-12-27; 6 before, M2 pilots]
 bat       = [93, 6, 60];         // the battery: x, y, z; a 606090 4 Ah LiPo with its PCM, 92 ... 92.5 long
 bat_gap   = 0.3;
 cradle_t  = 2;
@@ -275,11 +280,18 @@ module strap_room() for (s = [-1, 1]) let(x = slot_x(s)) {
     translate([min(x[0], x[3]) - 0.5, plate_y[1] + 3.5 - 0.01, strap_z - slot_h / 2 - 1]) cube([abs(x[3] - x[0]) + 1, box_back - back_t - plate_y[1] - 3.5, slot_h + 2]);
 }
 
-// pillars for the back cover's screws, from the front wall across the cavity
-module pillars() for (p = cov_screws) difference() {
+// pillars for the back cover's screws, from the front wall across the cavity; the insert flush
+// with each one's end, the screw's tip on past it into a narrower bore, a little into the front wall (so the bores
+// are cut from the whole body)
+module pillars() for (p = cov_screws)
     translate([p[0], plate_y[1] - 0.01, p[1]]) rotate([-90, 0, 0]) cylinder(d = pillar_d, h = box_back - back_t - plate_y[1] + 0.01);
-    translate([p[0], box_back - back_t - 6, p[1]]) rotate([-90, 0, 0]) cylinder(d = pilot_d, h = 7);
+module pillar_bores() for (p = cov_screws) {
+    translate([p[0], box_back - back_t - tip_hole, p[1]]) rotate([-90, 0, 0]) cylinder(d = 3.4, h = tip_hole + 1);
+    translate([p[0], box_back - back_t - ins_hole, p[1]]) rotate([-90, 0, 0]) cylinder(d = ins_d, h = ins_hole + 1);
 }
+assert(pillar_d - ins_d >= 2 * 1.6, "the pillars' wall round the insert too thin");
+assert(tip_hole >= cscr_l - back_t + 0.5, "the back cover's screws bottom out");
+assert(box_back - back_t - tip_hole - plate_y[0] >= 2, "the tips' bores too near the hand's face");
 // BACK COVER [given: inside, on the side away from the hand]: the back wall from the
 // strip up to the deck, with the side walls' last back_t, as one plate. It slides in from
 // the -x side along its own plane [given 2026-11-24: the deck overhangs its top edge by 27
@@ -410,6 +422,7 @@ module body() {
         mount_cuts();
         elec_cuts();
         screw_hole();
+        pillar_bores();
         strap_slots3d();
         strap_room();
         // the hand plate: a shallow recess with rounded corners (none now: recess 0)
@@ -456,15 +469,16 @@ if (part == "back_cover") difference() {
     // since the inner holders' cams and crush ribs [2026-11-25])
     for (i = [-1, 1], j = [-1, 1], k = [-1, 1]) translate(cov_gap * [i, j, k]) mount();
     for (p = cov_screws) translate([p[0], box_back - back_t - 1, p[1]]) rotate([-90, 0, 0]) {
-        cylinder(d = 2.2, h = back_t + 2, $fn = 16);
-        translate([0, 0, back_t + 1 - csk_h]) cylinder(d1 = 2.2, d2 = csk_d, h = csk_h + 0.01, $fn = 24);   // countersink
+        cylinder(d = cscr_d, h = back_t + 2, $fn = 24);
+        translate([0, 0, back_t + 1 - csk_h]) cylinder(d1 = cscr_d, d2 = csk_d, h = csk_h + 0.01, $fn = 24);   // countersink
     }
 }
-// the back cover's screws: countersunk M2 x 6 (DIN 965, head d 3.8), flush with the back face
-// (which faces the stored discant's keys), 4.4 into the pillars' 6 deep pilots
-csk_d = 4.0; csk_h = (csk_d - 2.2) / 2;   // 90 deg countersink: 0.9 deep, 0.7 of the 1.6 left
+// the back cover's screws: countersunk M3 x 8 (DIN 965, head d 5.5), flush with the back face
+// (which faces the stored discant's keys), 6.4 into the pillars, through the insert
+cscr_d = 3.4;
+csk_d = 5.6; csk_h = (csk_d - cscr_d) / 2;   // 90 deg countersink: 1.1 deep, 0.5 of the 1.6 left
 module cover_screws() for (p = cov_screws) translate([p[0], box_back, p[1]]) rotate([90, 0, 0]) {
-    cylinder(d1 = 3.8, d2 = 2.0, h = 0.9, $fn = 24);
-    cylinder(d = 2.0, h = 6, $fn = 12);
+    cylinder(d1 = 5.5, d2 = 3.0, h = 1.25, $fn = 24);
+    cylinder(d = 3.0, h = cscr_l, $fn = 16);
 }
 if (part == "cover_screws") cover_screws();

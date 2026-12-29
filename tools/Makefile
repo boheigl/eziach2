@@ -6,7 +6,7 @@
 
 OPENSCAD ?= openscad
 B     := ../build/tools
-PARTS := $(foreach p,pusher anvil magnet_tray rod_base rod_guide,$(B)/print_$(p).stl)
+PARTS := $(foreach p,pusher anvil collar_pusher magnet_tray rod_base rod_guide,$(B)/print_$(p).stl)
 BAMBU ?= $(firstword $(wildcard $(HOME)/Applications/BambuStudio.AppImage $(HOME)/.local/bin/bambu-studio) flatpak)
 
 all: $(B)/plate.3mf

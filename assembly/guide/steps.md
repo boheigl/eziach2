@@ -31,7 +31,7 @@ Alle Teile in PETG. Die Lage auf dem Druckbett ist für die Passungen gewählt:
 - **Diskant-Deckel** flach, die Platte auf dem Bett, die Rohre nach oben (sie stehen 10,6° schräg), diagonal; Stützen höchstens unter den Enden der Daumenleiste.
 - **Bass-Gehäuse** stehend auf der Handfläche (die inneren Halter stehen dann auf ihren Brücken).
 - **Bass-Deckel**, **Rückdeckel** (auf seiner Innenseite) und **Spannhebel** (kopfüber auf seiner flachen Oberseite).
-- 64 **Kappen** und 64 **Kragen** für die Tasten, davon 9 lange Kragen (13 mm) für die hintere Bassreihe.
+- 64 **Kappen** und 64 **Kragen** für die Tasten, davon 9 lange Kragen (13,5 mm) für die hintere Bassreihe.
 
 **Glatte Rohre für die Federn** (beide Deckel): Im Slicer die Rohre und Hülsen mit einem Höhenbereich ab der Deckelplatte auf 0,12 mm Schichthöhe stellen (der Rest bleibt bei 0,2), die Scarf-Naht für die Außenwände einschalten und die Außenwand auf höchstens 80 mm/s bremsen. Das PETG vorher trocknen (65 °C, 4–6 h). Sonst schleift die Feder hörbar über die Schichtrillen.
 
@@ -56,7 +56,7 @@ cam: 25 12 1.05
 caption: Von oben: Kappe, O-Ring 4 × 1,5, Feder, Stift, Rohr im Deckel, Bronzebuchse, Anschlagscheibe (O-Ring 2,5 × 1), Kragen, Magnet
 ```
 
-Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5 (in die Kappe, unterer Anschlag); O-Ring 2,5 × 1 als Anschlagscheibe (auf den Stift, oberer Anschlag, oder eine Scheibe ⌀4,5 / ⌀2,5 aus 1 mm Silikon); Magnet ⌀3 × 1 N52; Kappe und Kragen (Druck, die hintere Bassreihe mit 13 mm langem Kragen); Zweikomponenten-Epoxid, langsam
+Teile: Passstift ⌀3 × 14; Sinterbronzebuchse 3 × 5 × 4; Druckfeder UY8-25; O-Ring 4 × 1,5 (in die Kappe, unterer Anschlag); O-Ring 2,5 × 1 als Anschlagscheibe (auf den Stift, oberer Anschlag, oder eine Scheibe ⌀4,5 / ⌀2,5 aus 1 mm Silikon); Magnet ⌀3 × 1,5 N52; Kappe und Kragen (Druck, die hintere Bassreihe mit 13,5 mm langem Kragen); Zweikomponenten-Epoxid, langsam
 
 ### Stift vorbereiten, Kappe kleben
 
@@ -115,8 +115,9 @@ caption: Feder auf den Sitz, O-Ring über den Stift in die Kappe, beides von obe
 1. Den Deckel auf die Kappen umdrehen: Die Federn halten alle Tasten in Ruhelage.
 2. Das untere Stiftende mit Isopropanol abwischen (es kommt gerade aus der geölten Buchse) und trocknen lassen.
 3. Die Anschlagscheibe, also den kleinen O-Ring 2,5 × 1, über das Stiftende bis an die Buchse schieben (er hält von selbst).
-4. Etwas Epoxid nur in die Bohrung des Kragens, Kragen aufsetzen, bis der Stift auf dem Magnetsteg sitzt. Die Feder zieht den Kragen gegen die Buchse, eine Vorrichtung braucht es nicht.
-5. Den Deckel 12 h auf den Kappen liegen lassen.
+4. Der Magnet im Kragen muss schon ausgehärtet sein. Einen kleinen Tropfen Epoxid nur in die Stiftbohrung des Kragens geben, den Kragen mit dem Magneten nach vorn an den Kragendrücker (`tools/spec.md`) hängen. Hält er nicht, sitzt sein Magnet falsch herum: nicht einbauen.
+5. Den Kragen gerade ins Rohr führen und aufdrücken, bis der Stift auf dem Magnetsteg sitzt, nicht fester, der Steg ist nur 0,5 mm dick. Den Drücker gerade abheben. Ohne ihn nur auf den Rand des Kragens drücken, nie auf den Magneten. Die Feder zieht den Kragen gegen die Buchse, bis der Kleber fest ist.
+6. Den Deckel 12 h auf den Kappen liegen lassen.
 
 ```view
 frame: key
@@ -357,7 +358,8 @@ Zum Schluss den Schultergurt mit seinen Karabinern in die beiden Ösen unten an 
 
 1. Das Loch für die Klinke (⌀5,3 gedruckt) mit **M6 × 0,75** (Feingewinde) nachschneiden.
 2. In den Boden jedes Blocks neben den inneren Haltern einen M3-Gewindeeinsatz von unten einsetzen; dort sitzt später die Madenschraube M3 × 4 (S1).
-3. In die beiden Druckschuhe der Klemmung je eine Madenschraube **M2 × 3** eindrehen (Gewinde M2 vorher schneiden). Sie stellen später die Klemmkraft ein.
+3. In die Enden der drei Pfeiler für den Rückdeckel je einen M3-Gewindeeinsatz (Loch ⌀4,0, 4 lang) von hinten mit dem Lötkolben gerade und bündig einsetzen. Steht einer vor, klemmt später der Rückdeckel beim Einschieben.
+4. In die beiden Druckschuhe der Klemmung je eine Madenschraube **M2 × 3** eindrehen (Gewinde M2 vorher schneiden). Sie stellen später die Klemmkraft ein.
 
 ```view
 frame: bass
@@ -491,7 +493,7 @@ caption: Der Akku zwischen Vorderwand und Rückdeckel, Stecker links oben, der N
 
 ### Rückdeckel
 
-Den Rückdeckel von rechts (−x) in seiner Ebene einschieben, bis er links an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M2 × 6** in die Pfeiler schrauben.
+Den Rückdeckel von rechts (−x) in seiner Ebene einschieben, bis er links an der Wand der Klinke anstößt; unten gleitet er auf die 45°-Rampe. Oben mit **3 Senkschrauben M3 × 8** in die Gewindeeinsätze der Pfeiler schrauben, nur handfest: Unter den Köpfen ist der Deckel 0,5 mm dünn.
 
 ```view
 frame: bass

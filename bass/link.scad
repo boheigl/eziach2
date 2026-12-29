@@ -248,13 +248,15 @@ module discant_side() to_bass() {
 // [given 2026-11-14: never cut]. Measured again 2026-11-21 (the keys taller since, the
 // caps 3.2 for the 14 mm dowel pins): nearest -21.494 (the caps' tops; -18.546 was stale,
 // the caps ran 2 mm into the back cover), farthest 6.24 (the housing), lowest -15.92
-// (front_d kept at -16.47: 0.55 more over the playing mount).
+// (front_d kept at -16.47: 0.55 more over the playing mount). Measured again 2026-12-27 (the
+// keys 0.5 taller, 1.5 mm magnets): nearest -21.986 (the caps' tops), farthest as before.
 socket_e   = 8.3;                 // holder y -16.7 .. -4.2: from y -12.5 (the STEP's bottom edge of the W; the
                                   // bought cell's is -10.8, the holder kept its length) to the tongue's tip
 travel     = socket_e + 1;
 store_tilt = atan(3 / 16);
-store_gap  = 1;
-wall_d     = -21.494;
+store_gap  = 0.5;                 // caps to back cover; 1 before 2026-12-27: the caps grew 0.5 towards it, so the stored
+                                  // discant and its sockets stay in place (at 1 they stood 0.6 out of the deck's back)
+wall_d     = -21.986;
 front_d    = -16.47;
 // its front edge travel + 0.3 above the playing holders' tops (with the lugs)
 store_at   = [(deck_x[0] + deck_x[1]) / 2, box_back + store_gap - wall_d, z_bot + hold_lo + hold_hi + 0.3 + travel - front_d];

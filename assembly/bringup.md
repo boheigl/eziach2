@@ -12,7 +12,7 @@ Diskant-Tastenplatine, zuletzt die Messplatten. Jeder Schritt hat **Erwartet** u
 ## Ausrüstung
 
 - **Nötig:** Multimeter (Spannung, Widerstand, Durchgang), USB-C-Kabel, ein PC mit ESP-IDF
-  5.5.6 (`firmware/spec.md` §6), ein Magnet wie in den Tasten (⌀3 × 1 N52), Kopfhörer und
+  5.5.6 (`firmware/spec.md` §6), ein Magnet wie in den Tasten (⌀3 × 1,5 N52), Kopfhörer und
   eine 3,5-mm-Buchse (die Switchcraft oder irgendeine), dünne Litze, Lötkolben.
 - **Hilfreich:** ein USB-C-Messadapter (Spannung, Strom), ein Labornetzteil mit
   Strombegrenzung, ein Oszilloskop (nur für Test 9), ein USB-Seriell-Adapter 3,3 V (nur,

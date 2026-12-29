@@ -46,7 +46,7 @@ is above the board, and **the board has no key holes**.
 - **Joints on the rod** [given 2026-11-15]: the rod is glued 2.7 mm deep
   into the cap (socket ⌀3.15 [2026-12-26: 2.95 before, every cap had to be drilled]; ⌀3.0 in the
   collar, which presses on well [given 2026-12-26]; 3.2 mm thick, 0.5 over the socket; 3 and 2.5 with the 13.8 mm rod cut
-  from bar before 2026-11-21) and glued 1.5 mm deep into the collar (3 mm high, over the magnet's 1 and a 0.5 web). Both carry the spring's force at rest.
+  from bar before 2026-11-21) and glued 1.5 mm deep into the collar (3.5 mm high, over the magnet's 1.5 and a 0.5 web; 3 with the 1 mm magnet before 2026-12-27). Both carry the spring's force at rest.
 - **Spring:** a stock compression spring stands on a seat round the tube and pushes
   the cap up.
 
@@ -88,7 +88,7 @@ is above the board, and **the board has no key holes**.
    bushing, and epoxy holds poorly on oily steel; this joint carries the spring at rest],
    let it dry, then the stop washer over the rod's end (it holds itself), then the collar
    glued on until the rod sits on the web over the magnet. The spring pulls the collar against the
-   bushing while the glue sets; no jig. No glue may reach washer or bushing: little glue, in the collar's hole
+   bushing while the glue sets; no jig, but a pusher that takes the collar by its edge (`../tools/spec.md`). No glue may reach washer or bushing: little glue, in the collar's hole
    only. Leave the cover on its caps until the glue is firm (12 h).
 7. When all keys are in: the cover onto the board, the brass screws (27 on the discant); then each key
    calibrated once at rest and once pressed.
@@ -164,20 +164,20 @@ flat.
 **Bass back row** [chosen]: the bass board lies flat under both rows
 (`board_tilt = 0`) and the back row stands 10 mm higher. `riser` in key.scad
 raises the stop washer, the bushing, the spring seat, the tube top and everything above
-by that much, and the printed collar grows by it (⌀4.4 × **13** instead of 3; the rod
+by that much, and the printed collar grows by it (⌀4.4 × **13.5** instead of 3.5; the rod
 still glued 1.5 deep into its top, the magnet in its lower face); the magnet keeps its
 place at the board. So the rod is the same 3 × 14 as everywhere [given 2026-12-05; it was
 3 × 24, with collar, washer and bushing at the board], and everything from the stop washer
 up is the front row's key, 10 mm higher; spring, stops, field and guide are the same
-(cap top 30.1 instead of 20.1 above the board's middle). Taking such a key apart works
-the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14 mm under
+(cap top 30.6 instead of 20.6 above the board's middle). Taking such a key apart works
+the same way. **Room round the long collar** [2026-12-05]: its lower end hangs 14.5 mm under
 the bushing, so a collar glued 1° askew (0.23 mm) and the rod's play in the bushing
 (about 0.1 mm there [estimated]) take up most of the 0.45 mm gap of the ⌀5.3 bore. Below
 the spring seat the tube is solid out to the shroud (⌀11.0), so the bore opens to **⌀6.0**
-there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 12.8), with a 45° lead-in back to
+there (0.8 gap, 2.1 mm wall), up to 1 mm under the seat (z 13.3), with a 45° lead-in back to
 ⌀5.3 for the bushing on its way up; only the collar's top 3.9 mm under the stop washer run
-in ⌀5.3, where they hardly move sideways. The discant's and the bass's front row's 3 mm
-collars hang only 4 mm under the bushing (about 0.08 mm sideways) and keep ⌀5.3. Only part that differs: 9 long collars. The Makefile builds
+in ⌀5.3, where they hardly move sideways. The discant's and the bass's front row's 3.5 mm
+collars hang only 4.5 mm under the bushing (about 0.08 mm sideways) and keep ⌀5.3. Only part that differs: 9 long collars. The Makefile builds
 both rows as `bass0_*` / `bass1_*`.
 
 | | z | |
@@ -185,22 +185,22 @@ both rows as `bass0_*` / `bass1_*`.
 | Board, no hole | −0.8 … 0.8 | |
 | Hall sensor, underside | −1.935 … −0.835 | element assumed 0.55 below its mounting face [unverified; the datasheet's Figure 6-5 gives 0.65 ± 0.08 in the SOT-23, about 0.1 mm off, not acted on] |
 | Cover plate | 0.8 … 3.2 | |
-| Spring seat, between tube and shroud | 4.25 (§5) | |
-| Tube ⌀6.4 [2026-12-26: ⌀6.6 before], its top edge drawn in to ⌀6.0 over 0.8: lower bore ⌀5.3, bushing seat ⌀5.15 [2026-12-26: ⌀5.2 and ⌀5.0 before], rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.35; bushing 8.55 … 12.55, rim 12.55 … 13.35 | |
-| Collar ⌀4.4 × 3 with magnet ⌀3 × 1 and a 0.5 web over it | 4.55 … 7.55 | 0.3 above the tilted board at its edge, lower stop |
-| Rod ⌀3 × 14 (dowel pin) | 6.05 … 20.05 | 1.5 into the collar, 2.7 into the cap |
-| Silicone washer ⌀4.5 / ⌀2.5 × 1 on the collar | 7.55 … 8.55 | upper stop |
-| O-ring 4 × 1.5 in the cap | 16.35 … 17.85 | lands on the tube's top after 3 mm |
-| Cap ⌀15 × 3.2, R0.5 | 17.35 … 20.55 | |
+| Spring seat, between tube and shroud | 4.75 (§5) | |
+| Tube ⌀6.4 [2026-12-26: ⌀6.6 before], its top edge drawn in to ⌀6.0 over 0.8: lower bore ⌀5.3, bushing seat ⌀5.15 [2026-12-26: ⌀5.2 and ⌀5.0 before], rim with ⌀3.8 [2026-12-26: ⌀3.4 before, printed under ⌀3] | 0.8 … 13.85; bushing 9.05 … 13.05, rim 13.05 … 13.85 | |
+| Collar ⌀4.4 × 3.5 with magnet ⌀3 × 1.5 and a 0.5 web over it | 4.55 … 8.05 | 0.3 above the tilted board at its edge, lower stop |
+| Rod ⌀3 × 14 (dowel pin) | 6.55 … 20.55 | 1.5 into the collar, 2.7 into the cap |
+| Silicone washer ⌀4.5 / ⌀2.5 × 1 on the collar | 8.05 … 9.05 | upper stop |
+| O-ring 4 × 1.5 in the cap | 16.85 … 18.35 | lands on the tube's top after 3 mm |
+| Cap ⌀15 × 3.2, R0.5 | 17.85 … 21.05 | |
 
-- **Height** from the cap top to the board's underside is **21.4 mm** on the discant
-  (21.0 on the bass's flat board); 2.8 more than before the rim (0.8), the longer
-  collar (1) and the thicker cap (1) [2026-11-15], and 0.2 for the 14 mm dowel pin
-  [2026-11-21]. Only the sensor (1.1 mm) is below
+- **Height** from the cap top to the board's underside is **21.9 mm** on the discant
+  (21.5 on the bass's flat board); 3.3 more than before the rim (0.8), the longer
+  collar (1) and the thicker cap (1) [2026-11-15], 0.2 for the 14 mm dowel pin
+  [2026-11-21] and 0.5 for the 1.5 mm magnet [2026-12-27]. Only the sensor (1.1 mm) is below
   the board.
 - For comparison, the switch key is 27.1 mm (cap top to its guide tube's bottom),
   and the leaf version was 19.6 mm.
-- Relative to its own board, the cap top stands 6.6 mm higher than with the
+- Relative to its own board, the cap top stands 7.1 mm higher than with the
   switch key. The housing under the boards no longer needs key guides, so the
   staircase can be built correspondingly flatter.
 
@@ -238,8 +238,8 @@ per-key calibration takes the rest out (§6).
 - **Seat** [given 2026-11-15]: a level floor between the tube (⌀6.4) and the shroud
   (⌀9.4), 13.1 mm under the cap's underside (`spring_rest`), so the force stays as
   chosen whatever the heights below. Since the rim, the longer collar and the thicker
-  cap raised the cap by 2.8 mm, the seat stands 1 mm above the plate's top (z 4.25),
-  about 2.6 mm of material under it at its thinnest. It may not come lower than
+  cap raised the cap by 2.8 mm, and the 1.5 mm magnet by 0.5 more, the seat stands 1.5 mm above the plate's top (z 4.75),
+  about 3.1 mm of material under it at its thinnest. It may not come lower than
   0.8 mm above the board at its outer edge up the discant's slope (`seat_floor`,
   asserted); that limit was reached when the seat was a groove in the plate.
 - **Centring boss** [2026-12-13]: round the tube's foot on the seat, ⌀6.8 × 1.0 with a
@@ -273,33 +273,34 @@ Before: a spring-steel ⌀8 × 0.4 × 25 with 8 coils, 105 → 128 g (+22 %).
 
 ## 6. Sensor [estimated, field of a cylinder magnet on its axis]
 
-- **Magnet:** ⌀3 × 1 N52 in the collar [2026-11-23: the bought ones, 200 from
-  yourmagnets.net; ⌀3 × 1.5 before]. Same material, two thirds the volume, so about
-  three quarters of the field at these distances. It sits in the collar's lower face as
-  before, a printed web 0.5 over it, and the rod on the web, so nothing else moved. The
-  web also helps: pushing the collar on until the rod sits presses on PETG, not on the
+- **Magnet:** ⌀3 × 1.5 N52 in the collar [given 2026-12-27: more signal at the top of
+  the stroke; ⌀3 × 1 since 2026-11-23, ⌀3 × 1.5 before that]. About a third more field
+  change at rest than ⌀3 × 1. It sits in the collar's lower face, as near the sensor as
+  before, a printed web 0.5 over it, and the rod on the web; the collar is 0.5 longer for
+  it, so bushing, cap and all above stand 0.5 higher. The web helps: pushing the collar on until the rod sits presses on PETG, not on the
   brittle sintered magnet; the glue stays off the magnet; the rod sits at the same depth
   whatever the magnet's tolerance; and it keeps a soldering iron's heat from the magnet
   (Taking a key apart). Its
   lower face is 6.0 mm from the sensor element at rest and 3.0 mm at the bottom (along
   the axis, through the tilted board).
-- **Field:** discant 5.9 mT at rest, 32.4 mT at the bottom (the magnets' measured ⌀3.1;
-  5.6 and 30.8 for ⌀3.0, 7.6 and 39.9 with ⌀3 × 1.5), inside the DRV5055A2's ±42 mT
-  range; the bass, its board flat, the magnet 0.45 closer: 7.3 and 45.7 mT, past 42 mT in
-  the last 0.1 mm of the stroke, where the sensor clips [chosen 2026-11-26: the A2, twice
+- **Field:** discant 8.1 mT at rest, 41.9 mT at the bottom (the magnets' measured ⌀3.1;
+  5.9 and 32.4 with ⌀3 × 1), just inside the DRV5055A2's ±42 mT
+  range; the bass, its board flat, the magnet 0.45 closer: 9.9 and 58.6 mT, past 42 mT in
+  the last 0.45 mm of the stroke (0.1 with ⌀3 × 1), where the sensor clips [chosen 2026-11-26: the A2, twice
   the A3's 15 mV/mT; the A3 (±85 mT) kept on 2026-11-23 for its margin. The clipping is
   harmless: the keys switch at the top (`../firmware/spec.md` §3); key.scad checks the
-  range up to 90 % of the stroke].
+  range up to 80 % of the stroke, 90 % with ⌀3 × 1].
 - **Calibration:** the field rises monotonically but not linearly with travel.
   The firmware stores each key's rest and bottom readings and maps the reading
   back to travel. Switching itself does not use it [given 2026-11-20]: a key goes
   on a fixed number of ADC counts above its rest reading and off below a smaller one,
   so it switches at the top of the stroke whatever happens at the bottom (see Early
   actuation; `../firmware/spec.md` §3).
-- **Early actuation:** at rest the field rises by 2.5 mT/mm (3.3 with ⌀3 × 1.5);
-  0.1 / 0.2 / 0.5 mT above the rest reading are reached after 40 / 79 / 191 µm
-  (30 / 60 / 146). One ADC step (12 bit, DRV5055A2 at 3.3 V) is about 0.027 mT, about
-  11 µm here (0.05 mT and 20 µm with the A3). The limit is
+- **Early actuation:** at rest the field rises by 3.5 mT/mm on the discant, 4.5 on the bass
+  (2.6 and 3.4 with ⌀3 × 1);
+  0.1 / 0.2 / 0.5 mT above the rest reading are reached after 29 / 57 / 138 µm
+  on the discant (38 / 75 / 181 with ⌀3 × 1). One ADC step (12 bit, DRV5055A2 at 3.3 V) is about 0.027 mT, about
+  8 µm here. The limit is
   not the field but noise, temperature drift and how exactly the key returns to
   its rest on the soft washer: the firmware tracks each key's rest reading while
   the key is up and triggers a little above it, e.g. on at 0.15 mm and off at

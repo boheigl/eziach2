@@ -8,8 +8,8 @@
 // cases drawn see-through; ARROW: a force arrow on the hand plate along y (N, sign:
 // + push), GLOW: the gauges highlighted (+ push: blue, - pull: orange).
 include <../../bass/layout.scad>
-d_cap_top = 20.5475;  // as ../assembly.scad
-b_cap_top = 20.135;
+d_cap_top = 21.0475;  // as ../assembly.scad
+b_cap_top = 20.635;
 
 RD = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
 DB = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];

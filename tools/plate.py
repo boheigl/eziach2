@@ -20,6 +20,7 @@ PLATE = [  # part, count, centres
     ("rod_guide",   1, [(150, 160)]),
     ("anvil",       1, [(175, 60)]),
     ("pusher",      1, [(225, 60)]),
+    ("collar_pusher", 1, [(225, 100)]),
 ]
 
 if __name__ == "__main__":

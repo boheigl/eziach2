@@ -2,6 +2,7 @@
 //
 //   pusher, anvil          press a bushing into its tube, straight, up against the rim
 //   magnet_tray            holds the collars while the magnets are glued in, all the same way up
+//   collar_pusher          presses the finished collar onto the rod, by its edge only
 //   rod_base, rod_guide    hold rods square in 16 caps while the glue sets
 //
 // All sizes come from ../switch_hall/key.scad; the tools fit discant and bass.
@@ -11,7 +12,7 @@
 
 include <../switch_hall/key.scad>
 
-part = "none";       // pusher, anvil, magnet_tray, rod_base, rod_guide (key.scad draws nothing for these)
+part = "none";       // pusher, anvil, collar_pusher, magnet_tray, rod_base, rod_guide (key.scad draws nothing for these)
 $fa = 4; $fs = 0.2;
 
 // ---------------------------------------------------------------- bass and discant
@@ -35,17 +36,27 @@ an_base  = 60;
 an_deep  = 1.1;      // the tube's end stands this deep in it
 an_fit   = 0.4;      // over the tube's diameter
 
+/* [The tools' own magnets: d3 x 1, of the 200 bought; the keys' are 1.5 long since 2026-12-27] */
+fm_l     = 1;
+
+/* [Collar pusher: hollow in front, a magnet set back in it holds the collar] */
+cp_d     = 4.8;      // in the 5.3 bore
+cp_in    = 3.6;      // presses on the collar's edge, clear of its magnet and the glue round it
+cp_gap   = 2.5;      // its own magnet so far back: about 0.2 N, holds the collar, lets go of it in the tube
+cp_stem  = 12;       // the collar's face lies 3.7 deep; the discant's cover leans under the knob
+cp_knob  = [20, 14];
+
 /* [Magnet tray] */
 mt_fit   = 0.4;      // over the collar's diameter
 mt_floor = 1;        // under the fixed magnets
-mt_pocket = mag_l + 0.1;   // the fixed magnets a hair below the well's floor
+mt_pocket = fm_l + 0.1;   // the fixed magnets a hair below the well's floor
 mt_n     = [11, 5];  // the short collars: 55
 mt_p     = 10;
-mt_well  = 1.6;      // the short collars stand 1.4 out: magnet and glue stay above the tray
+mt_well  = 1.6;      // the short collars stand 1.9 out: magnet and glue stay above the tray
 mt_ln    = 9;        // the long collars, the bass's back row
 mt_lp    = 12;
 mt_side  = 4.7;      // their fixed magnets: two beside each collar, across the row ...
-mt_down  = 1.25;     // ... and so much lower than the collar's own, so they pull it down
+mt_down  = 1.5;      // ... and so much lower than the collar's own, so they pull it down
 mt_edge  = 4;
 
 /* [Rod jig] */
@@ -61,15 +72,18 @@ rj_post  = 6;
 rj_peg   = [4, 3];
 
 // ---------------------------------------------------------------- derived, checked
-al_long   = collar_h + bass_riser;                       // 13
+al_long   = collar_h + bass_riser;                       // 13.5
 mt_top    = mt_floor + mt_pocket + mt_well;              // the tray over the short collars
-mt_ltop   = mt_floor + al_long - mag_l / 2 - mt_down + mag_l / 2;   // the side magnets flush with the block's top
+mt_ltop   = mt_floor + al_long - mag_l / 2 - mt_down + fm_l / 2;   // the side magnets flush with the block's top
 rj_z      = cap_roof + rod_l - rj_out - bush_l;          // guide's underside over the pocket's floor
 rj_ring_h = 1;
 
 assert(pu_stem >= z_step + bass_riser - z_top + 3, "pusher too short for the bass's back row");
 assert(pu_d <= bore_lo - 0.3 && pu_d > bush_d + 1.5, "pusher's stem: in the bore, on the bushing's face");
 assert(rod_l - pu_pin >= bush_l + rim_t + 1, "the pilot does not reach the anvil");
+cp_deep = (z_cb - z_top) + cp_knob[0] / 2 * tan(board_tilt);   // the collar's face under the cover, the knob's edge
+assert(cp_stem >= cp_deep + 3, "collar pusher's knob meets the cover");
+assert(cp_d <= bore_lo - 0.4 && cp_in >= mag_pocket + 0.3 && cp_in <= collar_d - 0.7, "collar pusher: in the bore, on the collar's edge only");
 assert(an_deep <= tube_out - 0.2, "the anvil meets the shroud before the tube");
 assert(mt_side - mag_pocket / 2 - (collar_d + mt_fit) / 2 >= 0.6, "wall between long collar and side magnet");
 assert(mt_well <= collar_h - mag_l - 0.2, "the magnet's joint inside the tray's well: glue would hold the collar in it");
@@ -89,6 +103,17 @@ module pusher() let(k = pu_knob) difference() {
         cylinder(d = pu_d, h = k[1] + pu_stem);
     }
     translate([0, 0, k[1] + pu_stem - pu_pin]) cylinder(d = cap_sock_d, h = pu_pin + 1);   // as the cap's socket
+}
+module collar_pusher() let(k = cp_knob, top = k[1] + cp_stem) difference() {
+    union() {
+        cylinder(d1 = k[0] - 2, d2 = k[0], h = 1);
+        translate([0, 0, 1]) cylinder(d = k[0], h = k[1] - 4);
+        translate([0, 0, k[1] - 3]) cylinder(d1 = k[0], d2 = k[0] - 6, h = 3);
+        translate([0, 0, k[1]]) cylinder(d1 = 9, d2 = cp_d, h = 2.1);   // the stem's foot
+        cylinder(d = cp_d, h = top);
+    }
+    translate([0, 0, top - cp_gap]) cylinder(d = cp_in, h = cp_gap + 1);
+    translate([0, 0, top - cp_gap - fm_l]) cylinder(d = mag_pocket, h = fm_l + 1);   // its magnet
 }
 module anvil() difference() {
     union() {
@@ -117,7 +142,7 @@ module magnet_tray() difference() {
         }
     for (i = [0 : mt_ln - 1]) translate([mt_x(i, mt_ln, mt_lp), mt_size[1] + mt_lw / 2, 0]) {
         translate([0, 0, mt_floor]) cylinder(d = collar_d + mt_fit, h = mt_ltop);
-        for (s = [-1, 1]) translate([0, s * mt_side, mt_ltop - mag_l]) cylinder(d = mag_pocket, h = 2);
+        for (s = [-1, 1]) translate([0, s * mt_side, mt_ltop - fm_l]) cylinder(d = mag_pocket, h = 2);
     }
     // which way up the fixed magnets go
     translate([0, -mt_mark / 2 + 1, mt_top - 0.6]) mt_text("FIXED MAGNETS: MARK UP");
@@ -158,6 +183,7 @@ module rod_guide() difference() {
 
 if (part == "pusher")           pusher();
 else if (part == "anvil")       anvil();
+else if (part == "collar_pusher") collar_pusher();
 else if (part == "magnet_tray") magnet_tray();
 else if (part == "rod_base")    rod_base();
 else if (part == "rod_guide")   rod_guide();

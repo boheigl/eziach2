@@ -12,10 +12,10 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Compression spring **Misumi UY8-25** (stainless, ⌀8 × 0.45 × 25) | 1 | 64 | stock: 20 ordered 2026-11-26 from Misumi; **44 still to order** [open] |
 | Sleeve bearing, sintered bronze, oil-impregnated, d3 × D5 × 4 | 1 | 64 | stock: ordered 2026-11-21 from the Bambu Lab store, "Oil Impregnated Bronze Bushings" ED002 3 × 5 × 4 (packs of 20); else 123kugellager.de BMG03-05-04 (about 5 € each); the bought ones measure D5.05: the tube's way in is ⌀5.3, its seat ⌀5.15 [2026-12-26] |
 | Rod: dowel pin ISO 2338 ⌀3 h8 × 14, stainless A1 (every key, the bass's back row too [2026-12-05]) | 1 | 64 | stock: 55 ordered 2026-11-21 from MBO Oßwald (mbo-osswald.de, 3 h8 × 14, 1.4305); **9 more still to order** [open] (the same; 3 × 24 for the bass's back row before, no longer needed); not m6, not ISO 8734 (hardened, magnetic) |
-| Magnet ⌀3 × **1**, N52, magnetised axially | 1 | 64 | stock: 200 ordered 2026-11-23 from yourmagnets.net; the collar takes ⌀3 × 1 under a 0.5 web [2026-11-23; ⌀3 × 1.5 before, ordered 2026-11-21 from magnethandel.de]; they measure ⌀3.1; its pocket is ⌀3.25, the magnet glued (slow epoxy) [2026-11-26] |
+| Magnet ⌀3 × **1.5**, N52, magnetised axially | 1 | 64 | stock: ordered 2026-11-21 from magnethandel.de (whether 64 + 8 for the prototype are there: to check); the collar takes ⌀3 × 1.5 under a 0.5 web [given 2026-12-27; ⌀3 × 1 before, 200 ordered 2026-11-23 from yourmagnets.net, now only for the tools]; they measure ⌀3.1; its pocket is ⌀3.25, the magnet glued (slow epoxy) [2026-11-26] |
 | O-ring 4 × 1.5 (silicone about 50 Shore A, or NBR 70) | 1 | 64 | stock: ordered 2026-11-26 |
 | Stop washer ⌀4.5 / ⌀2.5 | 1 | 64 | stock: **100 ordered 2026-12-23** as O-rings 2.5 × 1 (4.5 × 2.5 × 1; BOM had them as ordered 2026-11-26 before); or punched from 1 mm silicone or PU sheet, `switch_hall/spec.md` §2 |
-| Cap, collar | 1 each | 64 + 64 | printed; 9 of the collars long (⌀4.4 × 13, the bass's back row) |
+| Cap, collar | 1 each | 64 + 64 | printed; 9 of the collars long (⌀4.4 × 13.5, the bass's back row) |
 | Adhesive for the rod in cap and collar: slow 2-component epoxy, e.g. UHU plus endfest | a drop each | 1 pack | ordered 2026-11-26; not cyanoacrylate (creeps into the bushing); `switch_hall/spec.md` §2. Or, nothing to mix: a one-part MS polymer (e.g. UHU Max Repair), cured 1–2 days; try it on the prototype first [2026-11-23] |
 
 ## Discant — `discant/spec.md`
@@ -39,7 +39,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 
 | Part | Count | |
 |---|---|---|
-| Heat-set insert M3, for a ⌀4.0 hole, 4 long | 4 | in stock (M3 × 4) [given 2026-11-26]; one per side in the bass's block floor (S1), one in the discant's tongue (S2), both from below [unverified: the hole the bought ones want; ⌀4.0 assumed] |
+| Heat-set insert M3, for a ⌀4.0 hole, 4 long | 7 | in stock (M3 × 4) [given 2026-11-26; whether 7 are there: to check]; three in the back cover's pillars [2026-12-27]; one per side in the bass's block floor (S1), one in the discant's tongue (S2), both from below [unverified: the hole the bought ones want; ⌀4.0 assumed] |
 | Grub screw **M3 × 4**, ISO 4026, flat point | 2 | **ordered 2026-11-26**; S1, its tip against the tongue (push down) |
 | Grub screw **M3 × 6**, ISO 4026, flat point | 2 | **ordered 2026-11-26**; S2, its tip against the slot's roof (push up) |
 | Medium threadlocker | a drop each | **bought 2026-11-26**; on the screw only, kept off the plastic (anaerobic threadlockers crack PETG); or a second grub screw as a lock in the same insert |
@@ -52,7 +52,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Cam lever's axle ⌀2 × 73, **silver steel** (hardened, e.g. 115CrV3 h8) | 1 | **ordered 2026-11-26**; bar stock, cut to length, through the four lugs and the lever; soft stainless bends [estimate, `assembly/spec.md` Latches] |
 | Grub screw **M2 × 3**, ISO 4026, flat point | 2 | **ordered 2026-11-26**; in the cams' shoes (tapped M2), sets the clamping force |
 | Countersunk screw **M2 × 6**, DIN 965, brass (as the discant's) | 12 | **ordered 2026-11-26**; cover (2.4) and board (1.67) into ⌀1.6 pilots in the case: 1.9 mm of thread, the tip 0.5 above the pilot's end; × 8 would be too long |
-| Countersunk screw M2 × 6, DIN 965 | 3 | **ordered 2026-11-26**; back cover |
+| Countersunk screw **M3 × 8**, DIN 965, stainless A2 | 3 | [given 2026-12-27; whether in stock: to check; M2 × 6 before]; back cover, into M3 inserts; × 6 fits too |
 | Pan head screw **M2 × 3**, ISO 7045, stainless A2 | 3 | **ordered 2026-11-26**; main board: board (1.0) and pad (0.47) into ⌀1.7 pilots 2 mm into the front wall: 2.0 mm of thread, the tip 0.5 above the pilot's end, 1 mm of wall left to the hand's face; × 4 would go too deep. Head ⌀4 × 1.6 in the ⌀4.4 copper keepout, 3.5 short of the back cover |
 | LiPo cell 1S, pouch 606090, 4000 mAh, with PCM and 10k NTC, 3 wires (e.g. DNK606090; 92 × 60 × 6.0 with the PCM) | 1 | [checked 2026-11-15: datasheet] |
 | or: the same cell with 2 wires (e.g. EREMIT 606090), and Kapton tape | 1 | **ordered 2026-11-26** (the Kapton tape bought); variant, `bass/spec.md`; no 3-wire cell found [2026-11-26], so this one |
@@ -81,7 +81,7 @@ themselves are listed. Collected 2026-11-15 from the specs named in each section
 | Tap **M2** | the cams' shoes (⌀1.6), for the M2 × 3 grub screws | **bought 2026-11-26** |
 | Drill ⌀5.3 | to ream the keys' bushing bore, only if the bushings do not go in | if needed |
 | Hex keys 0.9 and 1.5 mm | the M2 and M3 grub screws | |
-| Printed key tools: bushing pusher and anvil, magnet tray, rod jig | the keys (`tools/spec.md`); take 1 dowel pin 3 × 14, up to 73 magnets ⌀3 × 1 (of the 200) and up to 16 bushings (borrowed from the keys') | to print |
+| Printed key tools: bushing pusher and anvil, collar pusher, magnet tray, rod jig | the keys (`tools/spec.md`); take 1 dowel pin 3 × 14, up to 74 magnets ⌀3 × 1 (of the 200) and up to 16 bushings (borrowed from the keys') | to print |
 | Multimeter with continuity tester | the battery's polarity, the jack's lugs | |
 
 ## Boards to order (their parts: each board's `fab/*-bom.csv`)

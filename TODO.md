@@ -114,7 +114,8 @@ JST-PH ([example](https://zaitronics.com.au/products/3-7v-4000mah-lipo-battery-l
      socket ⌀3.15 in the cap (the collar's stays ⌀3.0), 0.7 round the shroud under the skirt;
      for the spring the tube ⌀6.4 with a drawn-in top edge, the boss ⌀6.8 × 1, the shroud ⌀11. The
      spring must be quieter, the thinner tube (0.62 at the seat) stand the pressing. The
-     bushing must hold, the rod pass and go in without drilling. Before the big covers. On the
+     bushing must hold, the rod pass and go in without drilling. Before the big covers. Since 2026-12-27 collar and tube are
+     0.5 longer (magnets ⌀3 × 1.5): older prints do not go with new ones. On the
      8-key prototype then the board screws in their new ⌀1.6 pilots (one stripped at 1.7): do they
      hold after five times out and in?
 

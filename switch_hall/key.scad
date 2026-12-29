@@ -92,7 +92,8 @@ cap_sock_d = rod_d + 0.15;   // its socket in the cap, glued; holes print small 
 col_sock_d = rod_d;          // and in the collar: 3.0 presses on well [given 2026-12-26]
 pin_d    = rod_d;    // (the rod, as the cap and the O-ring see it)
 collar_d = 4.4;      // printed: carries magnet and stop washer, no longer guides
-collar_h = 3;        // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat);
+collar_h = 3.5;      // the rod glued 1.5 deep into it, over the magnet and its web (mag_seat) [3 before
+                     //   2026-12-27, with the 1 mm magnet: bushing, cap and all above stand 0.5 higher now];
                      //   collar_len (below) adds the bass back row's riser
 floor_gap = 0.3;     // collar above the board at the lower stop
 mu       = 0.1;      // steel in oiled sintered bronze [estimated]
@@ -151,15 +152,14 @@ sens_h   = 1.1;
 sens_el  = 0.55;     // element below the mounting face [unverified]
 
 /* [Magnet — NdFeB N52, axial, in the collar's lower face] */
-// [2026-11-23: the bought ones are 3 x 1 (yourmagnets.net, 200 pieces), 3 x 1.5 before]: the
-// magnet stays in the collar's lower face, as near the sensor as before, and a printed web
-// mag_web over it takes the half millimetre, so the rod, the cap and every height above
-// stay as they were (mag_seat = 1.5, the old magnet's length)
+// [given 2026-12-27: 3 x 1.5, for more signal at the top of the stroke; 3 x 1 since 2026-11-23,
+// 3 x 1.5 before that]: its lower face stays as near the sensor as before; the collar is 0.5
+// longer (collar_h) for it, so the printed web mag_web and the rod's glued length stay too
 mag_d    = 3.1;      // nominal 3, the bought ones measure 3.1 [given 2026-11-26]
 mag_c    = 0.15;     // the pocket over it: a slip fit, glued (slow epoxy) [given 2026-11-26: it
                      // was 0.05 over a nominal 3, a press fit the magnets did not go into]
 mag_pocket = mag_d + mag_c;   // 3.25: the collar's wall 0.58 round it, printed holes come out a little small
-mag_l    = 1;
+mag_l    = 1.5;
 mag_web  = 0.5;      // the collar's floor between the magnet's pocket and the rod
 mag_seat = mag_l + mag_web;   // where the rod's end sits, over the collar's lower face
 mag_Br   = 1.44;     // T
@@ -179,7 +179,7 @@ z_bot    = -pcb_t / 2 - cu_t;
 spring_lift = collar_h + stop_t + bush_l + rim_t - 4.5 - (cover_t - 1.2);
 z_lvl    = pcb_t / 2 + cover_t + riser + spring_lift;   // the level the shroud and skirt are reckoned from
 z_cb     = z_top + floor_gap + collar_d / 2 * tan(board_tilt) + stroke;   // collar's lower face at rest
-collar_len = collar_h + riser;           // the collar as printed: 13 in the bass's back row
+collar_len = collar_h + riser;           // the collar as printed: 13.5 in the bass's back row
 z_step   = z_cb + collar_len + stop_t;     // the bushing's lower face: the upper stop
 z_bush   = [z_step, z_step + bush_l];      // the bushing
 z_tt     = z_bush[1] + rim_t;              // tube top: the rim over the bushing (the bass's back row: riser higher, with it)
@@ -281,8 +281,9 @@ assert(mag_pocket <= collar_d - 1.1 && mag_seat <= collar_h - 1.5, "magnet does 
 assert(mag_web >= 0.4, "the web over the magnet is too thin to print (two layers)");
 // [2026-11-26, the A2's +-42 mT]: the keys switch near the top, so only the stroke's top part
 // must stay inside the range; the bass's flat board brings the magnet 0.45 closer, and its
-// field passes 42 mT in the last 0.1 mm (45.7 at the stop), where the sensor clips, harmlessly
-assert(bz(s_rest - 0.9 * stroke) <= sens_range, "field beyond the sensor's range before 90 % of the stroke");
+// field passes 42 mT in the last 0.45 mm (58.6 at the stop), where the sensor clips, harmlessly
+// [2026-12-27, the 3 x 1.5 magnets; the last 0.1 mm and a limit of 90 % with 3 x 1]
+assert(bz(s_rest - 0.8 * stroke) <= sens_range, "field beyond the sensor's range before 80 % of the stroke");
 assert(sens_l / 2 < margin_n, "sensor beyond the board's edge");
 // staircase: the next board's caps and cover must stay clear of this cap
 assert(stair[1] - margin_n - cap_d / 2 >= 0.5, "cap runs into the next board's front edge");
@@ -343,7 +344,7 @@ module tube_body() {
 // further up there), and a 45 deg lead-in into the seat instead of a step
 entry_c    = 0.5;
 entry_lean = (bore_lo / 2 + entry_c) * tan(board_tilt);
-// [2026-12-05] The bass's back row: its long collar reaches 13 below the stop washer, where a
+// [2026-12-05] The bass's back row: its long collar reaches 13.5 below the stop washer, where a
 // collar glued 1 deg askew and the rod's play in the bushing move its lower end some 0.35
 // sideways, about the 0.4 gap in the bore. Below the spring seat the tube is solid out to
 // the shroud (d11.0), so the bore opens to bore_wide there, up to 1 under the seat, with a

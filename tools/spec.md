@@ -1,11 +1,12 @@
 # Key assembly tools
 
-Three printed tools for the keys (`../switch_hall/spec.md` §2) [given 2026-12-24]. They fit
+Four printed tools for the keys (`../switch_hall/spec.md` §2) [given 2026-12-24; the collar
+pusher 2026-12-26]. They fit
 discant and bass; `tools.scad` takes every size from `../switch_hall/key.scad` and asserts
 the clearances. Tags as in `../switch_hall/spec.md`. **None of them has been printed or
 tried yet**: try them on the 8-key prototype (`../key_proto/`) first.
 
-`make -C tools` writes `../build/tools/plate.3mf` (all five parts, one plate);
+`make -C tools` writes `../build/tools/plate.3mf` (all six parts, one plate);
 `make -C tools bambu` the sliced X2D project `plate_x2d.3mf`. PETG, 0.2 mm layers, no
 support, every part as it lies.
 
@@ -13,10 +14,12 @@ support, every part as it lies.
 |---|---|
 | pusher | 1 dowel pin 3 × 14, glued in |
 | anvil | – |
-| magnet tray | 73 magnets ⌀3 × 1, glued in: 55 for the short collars, 18 for the 9 long ones (fill only as many places as you want to use) |
+| magnet tray | 73 magnets ⌀3 × **1**, glued in: 55 for the short collars, 18 for the 9 long ones (fill only as many places as you want to use) |
+| collar pusher | 1 magnet ⌀3 × 1, glued in |
 | rod base, rod guide | 1 bronze bushing 3 × 5 × 4 per place used, up to 16 |
 
-Magnets: 200 bought, 64 in the keys and 8 in the prototype leave 128. The guide's
+Magnets: the tools' own are the ⌀3 × **1** ones, 200 bought and no longer used in the keys, which take
+⌀3 × 1.5 [2026-12-27]. Do not mix them up. The guide's
 bushings can be ones meant for the keys: press them out again when the rods are done.
 
 ## Pusher and anvil: bushing into the tube
@@ -39,7 +42,8 @@ Every place has fixed magnets that pull the loose one down against the collar's 
 right way up. A magnet the wrong way round is pushed out, so it shows at once.
 
 Make once: the bought magnets come as a stick, all lying the same way. Mark one end of the
-stick, and mark each magnet's same face before sliding it off. Glue them in with slow epoxy, flush:
+stick (the tools' and the keys' sticks the same end: hold the two together, they must attract end to
+end with the marks pointing the same way), and mark each magnet's same face before sliding it off. Glue them in with slow epoxy, flush:
 
 - **short collars** (55 wells): mark **up**;
 - **long collars** (the raised block, two small pockets beside each well): mark **down**.
@@ -51,11 +55,26 @@ its mark up.
 
 Use: collars in, magnet pocket up; a little slow epoxy in each pocket; magnet in with
 plastic or brass tweezers (steel ones hold it); wipe off the excess; 12 h. The collars
-stand 1.4 mm (long ones 1.25) out of the tray, so the magnet's joint is above it. Glue that runs
+stand 1.9 mm (long ones 1.75) out of the tray, so the magnet's joint is above it. Glue that runs
 down the collar would stick it to the tray.
 
-Pull on the loose magnet [computed, charged-disc model, N52]: about 0.14 N or more in the
-short wells, about 0.09 N in the long ones; its weight is 0.0006 N.
+Pull on the loose magnet [computed, charged-disc model, N52]: about 0.27 N in the
+short wells, about 0.12 N in the long ones [2026-12-27, the 1.5 mm magnets]; its weight is 0.0008 N.
+
+## Collar pusher: finished collar onto the rod
+
+The stem is hollow in front and presses on the collar's edge only (⌀3.6 … 4.4), never on its
+magnet. Its own magnet, 2.5 mm back, holds the collar while it goes in: about 0.2 N [computed];
+the collar pressed on the rod stays there when the tool is lifted.
+
+Make once: a magnet marked as for the tray into the pocket, mark **inwards** (down into the
+stem), glued with slow epoxy, none on the wall in front of it. Check: a finished collar clings
+to the tool, magnet towards it; turned away means that one of the two is the wrong way up.
+
+Use, with the cover upside down on its caps on a flat table: washer on the rod, a small drop
+of epoxy in the collar's hole, collar on the tool, straight down the tube and press until the
+rod stands on the web. Not harder: the web is 0.5. Lift off straight. A collar that does not
+cling has its magnet the wrong way round: do not fit it.
 
 ## Rod base and guide: rod into the cap
 
@@ -80,4 +99,7 @@ bushing requires anyway.
 
 By solid intersection of the built STLs, controls overlapping: pusher and anvil at all 46
 keys of the discant's cover and all 18 of the bass's; discant and bass caps with rod, base
-and guide; a short collar in the tray. The magnets' pull was computed, not measured.
+and guide; a short collar in the tray. The magnets' pull was computed, not measured. Collar pusher
+[2026-12-26]: the same way, home on the collar in the discant's key and both of the bass's. For the 1.5 mm
+magnets [2026-12-27] checked again: a short and a long collar in the tray, the pusher on the
+discant's key.
