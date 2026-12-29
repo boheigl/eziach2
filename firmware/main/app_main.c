@@ -38,6 +38,7 @@
 #include "usb_console.h"
 #include "esp_console.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -51,6 +52,11 @@ static const char *TAG = "eziach";
 static const float channel_volumes[CONF_NUM_CHANNELS] = CONF_CHANNEL_VOLUMES;
 static SemaphoreHandle_t lock;          // the control loop against console commands
 static volatile bool log_notes = false;
+// the control loop's rounds, start to start, since the last `status`: count and longest.
+// A command holding the loop (play, demo, i2c ...) starts them afresh when it lets go, or
+// its whole run would count as one round.
+static int64_t loop_n = 0, loop_max = 0, loop_since = 0;
+static portMUX_TYPE loop_mux = portMUX_INITIALIZER_UNLOCKED;
 static volatile bool log_force = false; // the drift log: a CSV line every FORCE_LOG_MS (force.h)
 #define FORCE_LOG_MS 100
 static force_avg_t force_avg;
@@ -108,12 +114,31 @@ static bool any_key_down(void) {
 	return false;
 }
 
+// a console command lets the control loop go on
+static void console_unlock(void) {
+	portENTER_CRITICAL(&loop_mux);
+	loop_n = loop_max = 0;
+	loop_since = 0;                           // the round that waited is not counted
+	portEXIT_CRITICAL(&loop_mux);
+	xSemaphoreGive(lock);
+}
+
 static void control_task(void *arg) {
 	(void)arg;
 	TickType_t last_check = 0;
 	static char line[96];
+	int64_t round_start = 0;
 	for(;;) {
 		int line_len = 0;
+		int64_t t = esp_timer_get_time();
+		portENTER_CRITICAL(&loop_mux);
+		if(round_start && loop_since) {
+			loop_n++;
+			if(t - round_start > loop_max) loop_max = t - round_start;
+		} else if(!loop_since)
+			loop_since = t;
+		portEXIT_CRITICAL(&loop_mux);
+		round_start = t;
 		xSemaphoreTake(lock, portMAX_DELAY);
 		// the discant comes and goes with the plug: its ADCs and the gauges then too
 		TickType_t now = xTaskGetTickCount();
@@ -160,6 +185,15 @@ static int cmd_status(int argc, char **argv) {
 	       power_discant_on() ? "in" : "out", keyio_board_up(1) ? "up" : "down", nau7802_up() ? "up" : "down");
 	printf("force %+.2f N (%s), cells %ld / %ld, sign %+d%s\n", newtons, instrument_is_push() ? "push" : "pull",
 	       (long)cells[0], (long)cells[1], force_get_sign(), force_tracking() ? "" : ", zero tracking off");
+	int64_t now = esp_timer_get_time();
+	portENTER_CRITICAL(&loop_mux);
+	int64_t n = loop_n, longest = loop_max, span = loop_since ? now - loop_since : 0;
+	loop_n = loop_max = 0;
+	if(loop_since)
+		loop_since = now;
+	portEXIT_CRITICAL(&loop_mux);
+	printf("control loop: %.0f rounds/s, longest %.1f ms\n", span > 0 ? n * 1e6 / span : 0.0,
+	       longest / 1000.0);
 	printf("synth: %d voices, load %.0f %% avg, %.0f %% peak; MIDI %s\n", synthesizer_voices(),
 	       avg * 100, peak * 100, midi_mounted() ? "mounted" : "not mounted");
 	printf("battery %d mV, USB %s (offers %d mA, charger input %d mA); transpose %d%s\n", power_battery_mv(),
@@ -186,12 +220,12 @@ static int cmd_cal(int argc, char **argv) {
 		xSemaphoreTake(lock, portMAX_DELAY);
 		out_all_notes_off();
 		keys_cal_begin();
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("press every key once to the bottom, then: cal end\n");
 	} else if(argc == 2 && !strcmp(argv[1], "end")) {
 		xSemaphoreTake(lock, portMAX_DELAY);
 		int good = keys_cal_end();
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("%d of %d keys calibrated%s\n", good, KEYMAP_NUM_KEYS, settings_save() == ESP_OK ? ", saved" : "");
 	} else {
 		printf("cal begin | cal end\n");
@@ -217,7 +251,7 @@ static int cmd_tare(int argc, char **argv) {
 	(void)argc; (void)argv;
 	xSemaphoreTake(lock, portMAX_DELAY);
 	tare();
-	xSemaphoreGive(lock);
+	console_unlock();
 	return 0;
 }
 
@@ -236,13 +270,13 @@ static int cmd_force(int argc, char **argv) {
 	} else if(argc == 3 && !strcmp(argv[1], "track") && (on || off)) {
 		force_set_tracking(on);
 	} else if(argc != 1) {
-		xSemaphoreGive(lock);
+		console_unlock();
 		printf("force | force log on|off | force track on|off\n");
 		return 1;
 	}
 	float z = force_zero();
 	bool tr = force_tracking();
-	xSemaphoreGive(lock);
+	console_unlock();
 	printf("force %+.2f N, zero %.1f counts; zero tracking %s; log %s\n", newtons, z, tr ? "on" : "off (not saved)",
 	       log_force ? "on" : "off");
 	return 0;
@@ -258,11 +292,72 @@ static int cmd_play(int argc, char **argv) {
 	if(argc != 4) { printf("play <board 0|1> <row> <key>\n"); return 0; }
 	int i = mapping_find(atoi(argv[1]), atoi(argv[2]), atoi(argv[3]));
 	if(i < 0) { printf("no such key\n"); return 0; }
+	// the control loop sets the volume from the bellows every round (0 without force), so it
+	// waits while the key sounds [2026-12-13: on the bench, without gauges, play was silent]
+	xSemaphoreTake(lock, portMAX_DELAY);
 	mapping_entry_t e = mapping_map(instrument_is_push(), i);
 	out_volume(100);
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), CONF_VELOCITY, true, e.cents[n]);
 	vTaskDelay(pdMS_TO_TICKS(700));
 	for(int n = 0; n < e.nkeys; n++) out_note(e.channel, e.keys[n] + instrument_transpose(), 0, false, 0.0f);
+	console_unlock();
+	return 0;
+}
+
+// a short waltz in C as the instrument plays it (bass note, two chord beats, a melody in
+// thirds; thirds of the bar's chord tuned low), ending on 14 notes at once, the most the
+// instrument sounds: to hear the synth with many voices, `status` shows the load after.
+// The volume swells like the bellows: full at each bass note, falling over the bar, back up
+// in its last 100 ms (a jump clicks: TinySoundFont sets a volume at once, per 64 frames).
+static void demo_tones(int ch, const int *k, int n, int root, bool on) {
+	for(int i = 0; i < n; i++)
+		out_note(ch, k[i], on ? CONF_VELOCITY : 0, on,
+		         on && (k[i] - root + 120) % 12 == 4 ? CONF_THIRD_CENTS : 0.0f);
+}
+
+// waits ms in 5 ms steps, *t ms into a swell of span_ms: the volume falls from 100 to 30,
+// and in the last rise_ms goes back to 100
+static void demo_wait(int ms, int *t, int span_ms, int rise_ms) {
+	for(int w = 0; w < ms; w += 5, *t += 5) {
+		int fall_ms = span_ms - rise_ms, v;
+		if(*t < fall_ms) v = 100 - 70 * *t / fall_ms;
+		else v = 30 + 70 * (*t - fall_ms) / (rise_ms ? rise_ms : 1);
+		out_volume((uint8_t)(v > 100 ? 100 : v));
+		vTaskDelay(pdMS_TO_TICKS(5));
+	}
+}
+
+static int cmd_demo(int argc, char **argv) {
+	(void)argc; (void)argv;
+	static const struct { int root, bass; int mel[3][2]; } bars[] = {
+		{48, 48, {{76, 79}, {72, 76}, {67, 72}}},       // C
+		{43, 43, {{74, 77}, {71, 74}, {67, 71}}},       // G7
+		{43, 38, {{71, 74}, {74, 77}, {77, 83}}},       // G7, bass D
+		{48, 48, {{76, 79}, {72, 76}, {72, 76}}},       // C
+	};
+	static const int full[14] = {36, 43, 48, 52, 55, 60, 64, 67, 72, 76, 79, 84, 88, 91};
+	const int beat_ms = 400;
+	xSemaphoreTake(lock, portMAX_DELAY);    // the control loop would set the volume from the bellows
+	out_volume(100);
+	for(int rep = 0; rep < 2; rep++)
+		for(unsigned b = 0; b < sizeof(bars) / sizeof(bars[0]); b++) {
+			int r = bars[b].root, chord[3] = {r + 12, r + 16, r + 19}, t = 0;
+			for(int beat = 0; beat < 3; beat++) {
+				demo_tones(0, bars[b].mel[beat], 2, r, true);
+				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, true);
+				else demo_tones(2, chord, 3, r, true);
+				demo_wait(beat_ms - 60, &t, 3 * beat_ms, 100);
+				if(beat == 0) demo_tones(1, &bars[b].bass, 1, r, false);
+				else demo_tones(2, chord, 3, r, false);
+				demo_wait(60, &t, 3 * beat_ms, 100);
+				demo_tones(0, bars[b].mel[beat], 2, r, false);
+			}
+		}
+	int t = 0;
+	demo_tones(0, full, 14, 48, true);
+	demo_wait(2000, &t, 2000, 0);
+	demo_tones(0, full, 14, 48, false);
+	console_unlock();
 	return 0;
 }
 
@@ -295,8 +390,14 @@ static int cmd_i2c(int argc, char **argv) {
 			if(bus_probe(bus, a)) { printf("%s %02Xh %s", n ? "," : "", a, i2c_name(bus, a)); n++; }
 		printf(n ? "\n" : " nothing\n");
 	}
-	xSemaphoreGive(lock);
+	console_unlock();
 	printf("expected: bus 1 10h-15h, 2Ah (discant plugged, or DET to GND); bus 2 10h-12h, 18h\n");
+	return 0;
+}
+
+static int cmd_bench(int argc, char **argv) {
+	(void)argc; (void)argv;
+	synthesizer_bench();
 	return 0;
 }
 
@@ -323,9 +424,11 @@ static void console_init(void) {
 		{.command = "force", .help = "force log on|off: a CSV line every 100 ms (drift); force track on|off: follow the zero", .func = cmd_force},
 		{.command = "log", .help = "log on | off: print notes", .func = cmd_log},
 		{.command = "play", .help = "play <board> <row> <key>: the key's tones for the current direction", .func = cmd_play},
+		{.command = "demo", .help = "a waltz in C, ending on 14 notes at once (then status: the synth load)", .func = cmd_demo},
 		{.command = "history", .help = "the log since the last power-on (kept over restarts and crashes)", .func = cmd_history},
 		{.command = "crash", .help = "crash | crash erase: the stored crash's task, address and backtrace", .func = cmd_crash},
 		{.command = "i2c", .help = "scan both buses: who answers (bring-up)", .func = cmd_i2c},
+		{.command = "bench", .help = "the synth render time for 1, 3, 7, 14 notes (hold no keys)", .func = cmd_bench},
 		{.command = "download", .help = "restart into the ROM's download mode over USB, to flash", .func = cmd_download},
 	};
 	for(unsigned i = 0; i < sizeof(cmds) / sizeof(cmds[0]); i++)

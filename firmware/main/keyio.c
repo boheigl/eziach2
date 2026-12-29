@@ -50,6 +50,7 @@ typedef struct adc_t {
 
 static adc_t adcs[KEYMAP_NUM_BOARDS][KEYMAP_NUM_ADDR];
 static bool up[KEYMAP_NUM_BOARDS];
+static bool warned[KEYMAP_NUM_BOARDS];   // its missing ADC logged once, until it is up again
 static uint16_t raw[KEYMAP_NUM_KEYS];
 
 static esp_err_t reg_write(i2c_master_dev_handle_t d, uint8_t reg, uint8_t v) {
@@ -93,11 +94,16 @@ esp_err_t keyio_init_board(int b) {
 		}
 		esp_err_t e = init_adc(x->dev);
 		if(e != ESP_OK) {
-			ESP_LOGW(TAG, "board %d: ADC %02Xh does not answer (%s)", b, addr, esp_err_to_name(e));
+			// retried every round: once is enough, or the console drowns in it
+			if(!warned[b])
+				ESP_LOGW(TAG, "board %d: ADC %02Xh does not answer (%s); quiet until it does", b, addr,
+				         esp_err_to_name(e));
+			warned[b] = true;
 			return e;
 		}
 	}
 	up[b] = true;
+	warned[b] = false;
 	ESP_LOGI(TAG, "board %d: %d ADCs up", b, keymap_num_adc[b]);
 	return ESP_OK;
 }

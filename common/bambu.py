@@ -48,7 +48,7 @@ PROCESS_SET = {
 }
 OUTER_WALL_SPEED = 80    # mm/s, every extruder variant (the profile's 200 / 500; 50 stays 50)
 # objects (the plate.py files' part names) that carry the keys' tubes and shrouds, and their layer height
-TUBE_OBJECTS = {"cover", "tube", "tubes"}
+TUBE_OBJECTS = {"cover", "tube", "tubes", "springs"}
 TUBE_LAYER = "0.12"
 
 

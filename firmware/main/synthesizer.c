@@ -26,6 +26,7 @@
 #include "esp_log.h"
 #include "esp_partition.h"
 #include "esp_timer.h"
+#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -172,4 +173,46 @@ void synthesizer_load(float *avg, float *peak) {
 
 int synthesizer_voices(void) {
 	return voices;
+}
+
+void synthesizer_bench(void) {
+	static const int steps[] = {1, 3, 7, 14};
+	static const int keys[14] = {43, 48, 50, 52, 55, 59, 60, 62, 64, 67, 71, 72, 76, 79};
+	enum { WARM = 20, BLOCKS = 200 };
+	const float period_us = 1e6f * CONF_PERIOD_SIZE / CONF_SAMPLE_RATE;
+	static int16_t buf[CONF_PERIOD_SIZE * 2];
+	tsf *b = sf ? tsf_copy(sf) : NULL;      // shares the samples, its own voices and channels
+	if(!b) {
+		printf("no synthesizer\n");
+		return;
+	}
+	tsf_set_max_voices(b, MAX_VOICES);
+	tsf_channel_set_bank_preset(b, 0, 0, 0);
+	printf("notes voices  block us min / avg / max  load avg  per voice us\n");
+	for(unsigned s = 0; s < sizeof(steps) / sizeof(steps[0]); s++) {
+		for(int k = 0; k < steps[s]; k++)
+			tsf_channel_note_on(b, 0, keys[k], CONF_VELOCITY / 127.0f);
+		for(int i = 0; i < WARM; i++)
+			tsf_render_short(b, buf, CONF_PERIOD_SIZE, 0);
+		int64_t sum = 0, lo = INT64_MAX, hi = 0;
+		for(int i = 0; i < BLOCKS; i++) {
+			if(i % 50 == 0)
+				vTaskDelay(1);                  // let the idle task run (task watchdog)
+			int64_t t0 = esp_timer_get_time();
+			tsf_render_short(b, buf, CONF_PERIOD_SIZE, 0);
+			int64_t dt = esp_timer_get_time() - t0;
+			sum += dt;
+			if(dt < lo) lo = dt;
+			if(dt > hi) hi = dt;
+		}
+		int v = tsf_active_voice_count(b);
+		float avg = (float)sum / BLOCKS;
+		printf("%5d %6d  %6lld / %6.0f / %6lld  %6.0f %%  %8.1f\n", steps[s], v, lo, avg, hi,
+		       avg / period_us * 100, v ? avg / v : 0.0f);
+		tsf_channel_note_off_all(b, 0);
+		for(int i = 0; i < WARM; i++)               // let the releases end
+			tsf_render_short(b, buf, CONF_PERIOD_SIZE, 0);
+	}
+	tsf_close(b);
+	printf("blocks of %d frames, %.0f us each\n", CONF_PERIOD_SIZE, period_us);
 }
