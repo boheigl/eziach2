@@ -5,10 +5,8 @@ copper half-rings; in the git history) and builds lower.
 Tags: **[given]**, **[datasheet]**, **[chosen]**,
 **[estimated]**, **[unverified]**.
 
-`key.scad` is the source and asserts every check below; `viewer.html` (three.js)
-rebuilds the same geometry from parameters copied at the top of its script.
-**Change a value in both places.** `make` writes the parts to
-`../build/switch_hall/`.
+`key.scad` is the source and asserts every check below. `make` writes the parts to
+`../build/switch_hall/`; `make video` shows the key, its assembly and a press in section.
 
 ## 1. Requirements [given]
 

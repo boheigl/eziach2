@@ -274,10 +274,11 @@ deviation below 0.001 mm, both meshes watertight.
 
 - Force introduction on the inner holder — nothing to attach a loading rod to.
 - Lead wires appear in `viewer.html` only, as straight runs for clearance — they are not a manufactured part and have no `.scad`.
+- `viewer.html` draws the holders without the crush ribs, the cam clamp and the detent of 2026-11-25; the `.scad` files are right.
 
 ## 11. Files
 
 The `.scad` files are the sources. `make` in `strain_gauge/` builds
 `strain_gauge_plate.stl`, `inner_holder.stl` and `outer_holder.stl` into
 `build/strain_gauge/` at the top of the repository (not in git), rebuilding
-only what changed. `make` at the top builds this project and `switch/`.
+only what changed. `make` at the top builds this project too.
