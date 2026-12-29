@@ -9,9 +9,11 @@ bottom part's angle as seen from the top; JLCPCB shows the bottom seen from belo
 angle is mirrored (-rot). 0402s at 45 and 135 deg stood 90 deg off in the preview without it.
 ROT_FIX and POS_FIX add JLCPCB's own offsets per part, as the previews showed them.
 
-    python3 jlc.py            all boards
+    python3 common/jlc.py     all boards (from any folder)
 """
 import os, re, csv, glob, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 BOARDS = {"main_pcb": ("main_pcb/fab", "main_pcb"), "hall_discant": ("hall_pcb/discant/fab", "discant"),
           "hall_bass": ("hall_pcb/bass/fab", "bass"), "contact_panel": ("contact_pcb/fab", "contact")}
@@ -59,6 +61,7 @@ def expand(refs):
 
 
 def main():
+    os.chdir(ROOT)
     for name, (fab, base) in BOARDS.items():
         out = f"build/jlc/{name}"
         os.makedirs(out, exist_ok=True)

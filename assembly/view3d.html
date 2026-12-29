@@ -84,7 +84,7 @@
 
 <!-- parts: filled in by embed_parts.py -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../discant/viewer_nav.js"></script>
+<script src="../common/viewer_nav.js"></script>
 <script>
 (function () {
   var statusEl = document.getElementById('status');
@@ -162,7 +162,7 @@
     ['discant cover', function () { grp('dcover').add(mesh('D_COVER', 0x5b6f86)); }],
     ['keys', function () { keysB = mesh('KEYS_B', 0x4a6fa5); keysD = mesh('KEYS_D', 0x4a6fa5); grp('keys').add(keysB, keysD); }],
     ['cables and gauges', function () {
-      // the wires one mesh per colour (../strands.scad): the bass's eight, the discant's five
+      // the wires one mesh per colour (../common/strands.scad): the bass's eight, the discant's five
       WIRE_COLS.forEach(function (c) { grp('cables').add(mesh('B_W_' + c[0], c[1])); });
       WIRE_COLS.slice(0, 5).forEach(function (c) { grp('cables').add(mesh('D_W_' + c[0], c[1])); });
       grp('cables').add(mesh('D_CABLES', 0x8a8f96), mesh('B_STRAP', 0x6b4a32), mesh('B_ROD', 0xb8bcc2), mesh('B_LEVER', 0x3f7f6a)); }]
@@ -178,7 +178,7 @@
   function draw() { dirty = true; }
   window.addEventListener('resize', function () { size(); draw(); });
 
-  // turning, zooming, moving, the centre by double tap: ../discant/viewer_nav.js
+  // turning, zooming, moving, the centre by double tap: ../common/viewer_nav.js
   // the start view from -x, -y, +z of the discant [given 2026-11-21], which stands turned
   // 180 deg about z in the bass's frame drawn here: from +x, +y, +z of the bass (the page's
   // world is (x, z, -y)); an isometric corner view, atan(1/sqrt 2) = 35.26 deg up

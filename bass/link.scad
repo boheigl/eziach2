@@ -67,7 +67,7 @@ module box(x, y, z) translate([x[0], y[0], z[0]]) cube([x[1] - x[0], y[1] - y[0]
 pin_px   = 2.54;  pin_pz = 3.0;  // as ../contact_pcb/gen_pcb.py (PX, PZ)
 pcb      = [5.0, 3.5, 1.6];      // the board: half width (x), half height (z), thickness
 pin_work = 4.5;                  // the pins' working height, 1.0 short of free 5.5; limit 4.2 [datasheet]
-// [chosen 2026-11-18, review/contact_pcb.md MAJOR 1]: 4.7, 0.8 pressed, not the working
+// [chosen 2026-11-18, docs/review/contact_pcb.md MAJOR 1]: 4.7, 0.8 pressed, not the working
 // height: the stack's tolerances (both boards' thickness ±0.16, the printed ledge and boss)
 // come to about ±0.35, which then stays within 0 .. 1.3 of travel instead of bottoming
 // out (a stiff second force path past the gauges). The force is about 100 g a pin there.

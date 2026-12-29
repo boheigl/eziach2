@@ -38,15 +38,15 @@ VIEW_PARTS := B_CASE=$(BB)/case.stl B_LID=$(BB)/back_cover.stl B_CSCREW=$(BB)/co
                D_HOUSING=$(B)/d_housing.stl D_COVER=$(B)/d_cover.stl D_BOARDS=$(B)/d_boards.stl D_PARTS=$(B)/d_parts.stl \
                D_CABLES=$(B)/d_cables.stl $(foreach c,$(D_COLS),D_W_$(c)=$(B)/d_wires_$(c).stl) \
                KEYS_B=$(B)/keys_bass.stl KEYS_D=$(B)/keys_discant.stl
-BASS_STL := $(addprefix $(BB)/,case.stl back_cover.stl cover_screws.stl battery.stl cover.stl boards.stl connectors.stl elec.stl wires.stl $(foreach c,$(B_COLS),wires_$(c).stl) strap.stl latch_rod.stl lever.stl contact_pins.stl)
+BASS_STL := $(addprefix $(BB)/,case.stl back_cover.stl cover_screws.stl battery.stl cover.stl boards.stl connectors.stl elec.stl wires.stl $(foreach c,$(B_COLS),wires_$(c).stl) strap.stl latch_rod.stl lever.stl stop_screws.stl contact_pins.stl)
 $(BASS_STL): parts ;
-$(B)/view3d.html: view3d.html ../discant/embed_parts.py ../discant/viewer_nav.js $(PIECES) $(BASS_STL)
+$(B)/view3d.html: view3d.html ../common/embed_parts.py ../common/viewer_nav.js $(PIECES) $(BASS_STL)
 	@echo "  EMBED    $@"
-	@$(PYTHON) ../discant/embed_parts.py $< $@ $(VIEW_PARTS)
+	@$(PYTHON) ../common/embed_parts.py $< $@ $(VIEW_PARTS)
 
 # the guide: rendered from the built parts (bass, discant, assembly, the key) and the sources'
 # modules its views name; guide.py caches each picture by what goes into it
-$(B)/guide.html: guide/guide.py guide/steps.md guide/page.html $(PIECES) $(BASS_STL) $(D_STL) $(wildcard ../switch_hall/*.scad ../bass/*.scad ../discant/*.scad)
+$(B)/guide.html: guide/guide.py guide/steps.md guide/page.html $(PIECES) $(BASS_STL) $(D_STL) $(wildcard ../switch_hall/*.scad ../bass/*.scad ../discant/*.scad ../common/*.scad)
 	@echo "  GUIDE    $@"
 	@$(PYTHON) guide/guide.py $@
 guide: $(B)/guide.html

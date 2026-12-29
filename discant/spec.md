@@ -125,7 +125,7 @@ and rim, in the slab frame. Nothing of it goes below the board's top face.
 ### 3.2 Thumb bar [given: on the −y side]
 
 Part of the cover, along its whole front edge. Its section is
-`../thumb-bar/profile.scad`'s `thumb_profile()` (a straight back; one curve with two
+`thumb_bar.scad`'s `thumb_profile()` (a straight back; one curve with two
 lobes and a waist touching the back). Its parameters and place come from the thumb bar
 of the earlier DiscantCase (`../shape/OrderOnShape20260107/DiscantCase - Case.step`,
 converted with FreeCAD, cut at x −60). That section was put into row 0's frame by
@@ -134,7 +134,7 @@ z 8 over hole 1), then the profile was fitted to its outer contour from the top 
 z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.9 mm max.
 
 - Profile: back 21.7, back angle 86.1°, small radius 1.2, large radius 20.6 (blend
-  0.8). The defaults in `profile.scad` (40, 57°, 4, 15) only serve its own preview.
+  0.8). The defaults in `thumb_bar.scad` (40, 57°, 4, 15) only serve its own preview.
 - Place, relative to the first row as fitted (hole axis y 0, caps ⌀15 with their front
   edge at y −7.5 and their top at z 8): the back upright at y −13.9, z −18.8 … +2.9 (top
   5.1 below the caps' top); the lobes out to y −15.0 at z +1.0 and −17.1; the waist
@@ -221,7 +221,7 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   **Smooth tubes and shrouds** [2026-12-13: the spring scraped audibly along the shroud's
   layer ridges]: in the slicer a height-range modifier at 0.12 mm layers from the plate's
   top up over the tubes (the rest at 0.2), scarf seam on the outer walls, outer walls at
-  80 mm/s at most, the PETG dried; as `../key_proto/bambu.py` does for the test prints.
+  80 mm/s at most, the PETG dried; as `../common/bambu.py` does for the test prints.
   The bass's cover the same.
 - **Test print** [given 2026-12-06: one print for both]: `make test_print_bambu` (about
   3 h 2 min, 44.5 g, the tubes at 0.12 mm [2026-12-13; 2 h 7 min before]; `make test_view` shows it in 3D) puts the two tests below on one plate,
@@ -277,9 +277,9 @@ rebuilding only what changed; it first has `../switch_hall/` build the key's par
 | `board.scad`, `board.stl`, `board_parts.stl` | the board's laminate with its holes, and the parts' bodies on its underside |
 | `keys.scad`, `keys.stl`, `keys_down.stl` | the 46 keys in place, at rest and pressed (springs left out) |
 | `gauge_link.scad`, `gauge_link.stl` | two strain gauges (plates) with their pins, the contact board, and the wires from contacts and gauges to the board's pads; the outer holders, pad, groove and channels are in the housing (§7) |
-| `view3d.html`, `embed_parts.py`, `viewer_nav.js` | 3D view of the discant: board, parts, housing, cover, link and the keys, with Press, a section and gestures. `make` writes `build/discant/view3d.html` with every part embedded by `embed_parts.py`, one file that loads nothing else, so it also works in the claude.ai viewer on a phone |
+| `view3d.html`, `../common/embed_parts.py`, `../common/viewer_nav.js` | 3D view of the discant: board, parts, housing, cover, link and the keys, with Press, a section and gestures. `make` writes `build/discant/view3d.html` with every part embedded by `embed_parts.py`, one file that loads nothing else, so it also works in the claude.ai viewer on a phone |
 | `print.scad`, `plate.py` | the housing as printed (standing, holders up) and its test piece `print_holder_test.stl` (Printing); `plate.py` puts the test piece on the X2D's plate, `holder_test.3mf` |
-| `Makefile` | builds the files above; `make bambu` also the sliced Bambu Studio project `holder_test_x2d.3mf` (X2D, PETG, 0.2 mm; `../key_proto/bambu.py`, needs the AppImage) |
+| `Makefile` | builds the files above; `make bambu` also the sliced Bambu Studio project `holder_test_x2d.3mf` (X2D, PETG, 0.2 mm; `../common/bambu.py`, needs the AppImage) |
 
 ## 6. The key board's bus [given 2026-11-13: one Hall-sensor board for all 46 keys; the electronics in the bass]
 
@@ -360,7 +360,7 @@ git history.
   pad's groove and straight on through the channel at x = 0 (which reaches on under the groove to its front, where the wires turn down into it [2026-11-26]) to the key board's J1
   (28 mm). The board is glued onto the boss, its edges flush with the boss's (the same
   outline): that locates it within a few tenths, and the pins' tips stay on the pads up
-  to ±0.65 mm [given 2026-11-20: glue only; review/contact_pcb.md MINOR 5].
+  to ±0.65 mm [given 2026-11-20: glue only; docs/review/contact_pcb.md MINOR 5].
   The latches in the inner holders carry the load, not the contacts.
   `../assembly/spec.md`, Contacts.
 - **Overload stops** [given 2026-11-20: adjustable screw stops; replaces "no stop needed" of

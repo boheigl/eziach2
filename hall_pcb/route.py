@@ -86,7 +86,7 @@ def stamp_rect(layers, cx, cy, w, h, ang, n):
         for L in layers: stamp(o, L, i0, j0, m, n)
 
 # No via hole in or at an SMD pad, its own net's neither: solder would run down it
-# (review/hall_pcb.md). The vias are tented (mask over both faces) and the pads' mask
+# (docs/review/hall_pcb.md). The vias are tented (mask over both faces) and the pads' mask
 # openings are their copper, so a via's drill keeps HOLE_GAP from the pad's copper (the
 # fab's mask expansion and a mask web); its ring may touch the pad, or a short neck
 # joins them. Exposed thermal pads are the exception: there vias are wanted (GND, at

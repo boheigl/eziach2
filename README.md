@@ -37,7 +37,8 @@ halves together and packing away (1 min). Click the preview for the full video.
 | [`contact_pcb/`](contact_pcb/spec.md) | spring-pin contacts that join power and I²C as the halves slide together |
 | [`key_proto/`](key_proto/spec.md) | a test print: 2 rows of 4 keys on a board stand-in in the discant's tray, with the plate for a Bambu Lab X2D |
 | [`tools/`](tools/spec.md) | printed tools for the keys' assembly: bushing pusher and anvil, collar pusher, magnet tray, rod jig |
-| [`thumb-bar/`](thumb-bar/profile.scad) | the discant's thumb bar profile |
+| [`common/`](common/) | shared by several projects: the wires (`strands.scad`), the 3D views' page builder and navigation, the 3MF plate writer and the Bambu Studio slicing, the JLCPCB packages (`jlc.py`) |
+| [`docs/review/`](docs/review/README.md) | the boards' review of 2026-11-18 before the order, and what was fixed |
 | [`BOM.md`](BOM.md) | everything to buy, print or make for one instrument |
 | [`TODO.md`](TODO.md) | open items |
 

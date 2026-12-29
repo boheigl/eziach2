@@ -90,7 +90,7 @@ Settings [chosen; values the printer's profile does not fix]:
   lie in the plate's plane, and the firmware takes each key's rest as it finds it.
   **The parts with the tubes at 0.12** [2026-12-13: the spring scraped audibly along the
   shroud's layer ridges]: the cover, the fit test's tube and the test print's tubes, as
-  a per-object layer height (`bambu.py`, TUBE_OBJECTS); the rest stays at 0.2.
+  a per-object layer height (`../common/bambu.py`, TUBE_OBJECTS); the rest stays at 0.2.
 - **Smooth walls** [2026-12-13]: scarf seam on the outer walls (every hole's surface too),
   outer walls at 80 mm/s at most (the profile's 200). The same for the cases' covers when
   they are sliced by hand. Dry the PETG (65 °C, 4–6 h): wet, it leaves pimples on the walls.
@@ -102,7 +102,7 @@ Settings [chosen; values the printer's profile does not fix]:
 **Bambu Studio projects:** `make bambu` (needs the Bambu Studio AppImage, `BAMBU=`) turns both
 into projects for the X2D, `plate_x2d.3mf` and `fit_test_x2d.3mf`: printer "Bambu Lab X2D
 0.4 nozzle", filament "Bambu PETG HF @BBL X2D 0.4 nozzle", process "0.20mm Standard @BBL
-X2D" with the settings above laid over it (`bambu.py`), textured PEI plate, the layout kept,
+X2D" with the settings above laid over it (`../common/bambu.py`), textured PEI plate, the layout kept,
 sliced, then sliced again with the tubes' objects at 0.12. Bambu Studio estimates 20 min and
 2.2 g for the fit test, 1 h 47 min and 34.0 g for the plate [2026-12-13; 11 min and 1 h 12 min
 at 0.2 throughout and full-speed outer walls]. Press "Slice plate" once more before sending: the command line leaves the

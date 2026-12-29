@@ -34,7 +34,7 @@ TW, TW_P = 0.2, 0.3          # tracks: signal, supply
 CLR = 0.15
 # the nets per grid point (column -1..1 along x, row 1 / -1 along z); DET under GND, so the
 # pad board ties them with a short track on the back [2026-11-26: the grid chosen so that the
-# wires, drawn one by one (../strands.scad), come from the wire pads into the bores' bundles
+# wires, drawn one by one (../common/strands.scad), come from the wire pads into the bores' bundles
 # without crossing, on both boards (searched; ../bass/elec.scad, ../discant/gauge_link.scad);
 # was 3V3 SDA SCL / GND DET INT]
 GRID = {(-1, 1): "3V3", (0, 1): "SCL", (1, 1): "GND",
@@ -53,7 +53,7 @@ WIRES_DISCANT = {"3V3": (-1, 1), "SCL": (0, 1), "GND": (1, 1), "INT": (-1, -1), 
 # off), each board held by one tab on either side (x edges, TAB long, its middle TAB_Z
 # from the board's middle towards the panel's end); mouse bites: BITE_N holes BITE_D on
 # the tab's board side, touching the board's edge, across the whole tab.
-# [2026-11-18, review/contact_pcb.md MAJOR 2] JLCPCB asks for tabs of 5 mm with mouse
+# [2026-11-18, docs/review/contact_pcb.md MAJOR 2] JLCPCB asks for tabs of 5 mm with mouse
 # bites (was 2 mm): seven holes at 0.75 fill them; TAB_Z keeps the nearest hole 0.45 mm
 # from the copper of the via at the middle row (x 4.4, z 0) [2026-11-25: with six pins the
 # outer vias are at x 4.1, 0.68 from the holes whatever z, so the tab sits in the middle]

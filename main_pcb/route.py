@@ -82,7 +82,7 @@ def stamp_rect(layers, cx, cy, w, h, ang, n):
         for L in layers: stamp(o, L, i0, j0, m, n)
 
 # No via hole in or at an SMD pad, its own net's neither: solder would run down it
-# (review/hall_pcb.md). The vias are tented (mask over both faces) and the pads' mask
+# (docs/review/hall_pcb.md). The vias are tented (mask over both faces) and the pads' mask
 # openings are their copper, so a via's drill keeps HOLE_GAP from the pad's copper (the
 # fab's mask expansion and a mask web); its ring may touch the pad, or a short neck
 # joins them. Exposed thermal pads are the exception: there vias are wanted (GND, at
@@ -123,7 +123,7 @@ for f in b.GetFootprints():
             terms.setdefault(p.GetNetname(), []).append(dict(ref=f.GetReference(), num=p.GetNumber(), x=x, y=y, layers=cu, w=w, h=h, ang=ang))
 name_of = {v: k for k, v in netid.items()}
 
-# Power nets run W_PWR wide (review/main_pcb.md). Near their own pads, within NECK of the
+# Power nets run W_PWR wide (docs/review/main_pcb.md). Near their own pads, within NECK of the
 # copper, a power track may run W_SIG wide: fine-pitch neighbours leave no room for a
 # wide track at the pin; from there on it widens. The neck is short, so its resistance
 # is small.
@@ -385,7 +385,7 @@ rips[netid["GND"]] = MAX_RIPS
 gnd_early = [t for t in terms["GND"] if not route_gnd_pad(t)]
 print("GND fan-out:", len(terms["GND"]) - len(gnd_early), "of", len(terms["GND"]), flush=True)
 
-# Thermal pads get a grid of vias into the plane [2026-11-19, review/main_pcb.md MINOR 3: the
+# Thermal pads get a grid of vias into the plane [2026-11-19, docs/review/main_pcb.md MINOR 3: the
 # BQ24074's pad had one via, about 1.3 W while charging]: pitch at least 0.75 (hole to hole
 # 0.25 and more), each via inside the pad by 0.05.
 def thermal_vias():

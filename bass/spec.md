@@ -355,7 +355,7 @@ keys: `../BOM.md`.
   the box; then the board goes into the pocket from the front, where the pins' force
   (about 6 N, 0.8 mm pressed) holds it on the ledge round the cavity; a drop of
   neutral-curing silicone at two corners keeps it in while the halves are apart
-  [given 2026-11-20: glue only, no detent; review/contact_pcb.md MINOR 5]
+  [given 2026-11-20: glue only, no detent; docs/review/contact_pcb.md MINOR 5]
   (`link.scad`, `../assembly/spec.md`).
 - **Reading** [given: the gauges are bent by the push, which works]: the hand pushes the
   plate along y, above the gauges, so the push bends their flexure plates as a force
@@ -384,6 +384,6 @@ touch nothing at rest and pressed 2.9 mm.
 | `link.scad` | the gauges' inner holders on their mount with the contacts' block, the cam lever's axle (`latch_rod.stl`) and the lever (`lever.stl`, locked), the spring-pin board (`contact_pins.stl`), and the discant's side (plates, pins, outer holders: `discant_link.stl`) |
 | `cover.scad` → `cover.stl` | the cover, one piece |
 | `keys.scad` → `keys.stl` | the 18 keys at rest |
-| `array.scad`, `lam.scad` | the boards, their copper and connectors |
+| `array.scad` → `boards.stl`, `connectors.stl` | the key board: laminate and the parts on its underside |
 | `view3d.html` → `../build/bass/view3d.html` | the assembly in 3D, made by `make` |
 | `ref/` | the example case, for measuring |

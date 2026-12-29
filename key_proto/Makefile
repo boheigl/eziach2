@@ -31,7 +31,7 @@ $(B)/print_tray.stl $(B)/print_board.stl $(B)/print_cover.stl: $(B)/print_%.stl:
 	$(call scad,$<,-D 'part="$*"')
 $(B)/print_cap.stl $(B)/print_collar.stl $(B)/print_tube.stl: $(B)/print_%.stl: print.scad $(B)/%.stl
 	$(call scad,$<,-D 'part="$*"')
-$(B)/plate.3mf: plate.py $(PRINT)
+$(B)/plate.3mf: plate.py ../common/plate3mf.py $(PRINT)
 	@echo "  PLATE    $@" && python3 plate.py $(B)
 $(B)/keys.stl: proto.scad $(KEY_STL)
 	$(call scad,$<,-D 'part="keys"')
@@ -44,12 +44,12 @@ key:
 clean:
 	rm -rf $(B)
 
-# Bambu Studio projects for the X2D in PETG, sliced (bambu.py; needs Bambu Studio: the AppImage or the Flathub app; not part of all)
-# the AppImage if there is one (or the extracted one linked as ~/.local/bin/bambu-studio), else the Flathub app (bambu.py)
+# Bambu Studio projects for the X2D in PETG, sliced (../common/bambu.py; needs Bambu Studio: the AppImage or the Flathub app; not part of all)
+# the AppImage if there is one (or the extracted one linked as ~/.local/bin/bambu-studio), else the Flathub app (../common/bambu.py)
 BAMBU ?= $(firstword $(wildcard $(HOME)/Applications/BambuStudio.AppImage $(HOME)/.local/bin/bambu-studio) flatpak)
 bambu: $(B)/plate_x2d.3mf
-$(B)/plate_x2d.3mf: bambu.py $(B)/plate.3mf
-	@python3 bambu.py $(BAMBU) $(B)
+$(B)/plate_x2d.3mf: ../common/bambu.py $(B)/plate.3mf
+	@python3 ../common/bambu.py $(BAMBU) $(B)
 
 # the plate's project and PRINTING.txt in one zip, for someone printing on an X2D
 zip: $(B)/key_proto_x2d.zip

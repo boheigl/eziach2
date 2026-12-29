@@ -95,7 +95,7 @@ part("U2", "USBLC6-2SC6", SOT236,
 
 # --- charger with power path ------------------------------------------------------
 # BQ24074: OUT carries the system from USB or battery; EN1/EN2 from the ESP32 [2026-11-19,
-# review/main_pcb.md MINOR 4: before EN2 on VBUS, EN1 on GND, so 1 A from any port, and EN2
+# docs/review/main_pcb.md MINOR 4: before EN2 on VBUS, EN1 on GND, so 1 A from any port, and EN2
 # saw VBUS beyond its 7 V abs. max]: pulled to 500 mA (EN2 low, EN1 high, SLUS810 Table 7-2)
 # until the firmware reads CC1/CC2 (IO2, IO4) and finds a source offering 1.5 A or more,
 # then EN2 high, EN1 low: input current set by ILIM (1.5k: about 1.0 A); ISET 1k: about 0.9 A charge; TS to the cell's
@@ -121,7 +121,7 @@ R("R8", "68k", "TMR", "GND", (13.6, 16.1, 0), "charger")
 # charge light [given 2026-11-15: red while charging, green when full; red too when the
 # battery runs low]: a side-emitting red/green LED with a common anode on VSYS (USB or
 # battery), LiteOn LTST-S326KGJRKT, through a hole in the side wall (elec.scad led_z).
-# Its pads [datasheet DS22-2000-287 rev. E, checked 2026-11-20; review/main_pcb.md MAJOR 1:
+# Its pads [datasheet DS22-2000-287 rev. E, checked 2026-11-20; docs/review/main_pcb.md MAJOR 1:
 # before, the middle pad was taken for the anode and the light could never come on]: the
 # package drawing puts the anode at one end, C2 (green's cathode, the "reinforcing pin")
 # in the middle and C1 (red's cathode, the marked end) at the other; the tape drawing,
@@ -173,7 +173,7 @@ part("U5", "TPS63001DRCR", "Package_SON:Texas_DRC0010J", {"1": "+3V3", "2": "L2"
      "5": "VSYS", "6": "EN_SYS", "7": "VSYS", "8": "VINA", "9": "GND", "10": "+3V3", "11": "GND"}, (19.8, 21.3, 180),
      pinfo={"1": "VOUT", "2": "L2", "3": "PGND", "4": "L1", "5": "VIN", "6": "EN", "7": "PS/SYNC", "8": "VINA",
             "9": "GND", "10": "FB", "11": "PGND"}, group="power", title="3.3 V")
-# Its power loop as SLVS520C 8.2.2.3 asks [review/main_pcb.md, 2026-11-18]: U5 turned so
+# Its power loop as SLVS520C 8.2.2.3 asks [docs/review/main_pcb.md, 2026-11-18]: U5 turned so
 # its power pins (VOUT, L2, PGND, L1, VIN) face +X; the inductor upright beside L1/L2, the
 # input cap at VIN above, the output caps at VOUT below, their GND ends at the
 # exposed pad; the VINA filter on the other side, at pin 8
@@ -239,7 +239,7 @@ for i, (net, name) in enumerate((("EAR_L", "jack tip (left)"), ("EAR_R", "jack r
 # --- I2C: bus 1 to the discant through the contacts, bus 2 in the bass ----------------
 R("R23", "2k2", "SDA1_C", "+3V3_D", (21.0, 14.6, 0), "i2c")
 R("R24", "2k2", "SCL1_C", "+3V3_D", (21.0, 13.4, 0), "i2c")
-# 33 R between the contacts and the module [2026-11-19, review/contact_pcb.md MINOR 4]: as the
+# 33 R between the contacts and the module [2026-11-19, docs/review/contact_pcb.md MINOR 4]: as the
 # discant comes off, its ground pins may part before its 3.3 V; the return current then
 # runs through the bus into the module's pins, which these limit (33 R x 4.7 mA: 0.15 V
 # more on a low level)
@@ -265,7 +265,7 @@ part("U8", "SRV05-4", SOT236, {"1": "SDA1_C", "2": "GND", "3": "SCL1_C", "4": "I
 WIRE_PAD = "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
 WIRE_X0, WIRE_DX, WIRE_Y = 1.2, 1.25, (1.05, 3.45)  # X of the first, the step, the rows' Y
 # [2026-11-26: the order within a group so that the wires, drawn one by one
-# (../strands.scad), come into their bundles without crossing (searched for the least
+# (../common/strands.scad), come into their bundles without crossing (searched for the least
 # overlap of the wires' fans; ../bass/elec.scad); was 3.3 V, GND, SDA, SCL, INT(, DET)]
 WIRES = [("INT1_C", "contacts INT"), ("+3V3_D", "contacts 3.3 V"), ("SCL1_C", "contacts SCL"), ("GND", "contacts GND"),
          ("DET", "contacts DET"), ("SDA1_C", "contacts SDA"),

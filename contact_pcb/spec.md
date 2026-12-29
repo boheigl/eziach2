@@ -9,7 +9,7 @@ not blade or card-edge contacts: `../assembly/spec.md`, Contacts.
 
 | | |
 |---|---|
-| Panel | 17.2 × 22.8 mm, 2 layers, 1.6 mm, **ENIG** (the pads are contacts): both boards in a 2 mm frame, 1.6 mm milled gaps round them (1.0 before 2026-11-19: JLCPCB's least slot; 1.6–2 advised), each held by a 5 mm tab on either side (JLCPCB's minimum with mouse bites; 2 mm before 2026-11-18, review/contact_pcb.md) with seven ⌀0.5 mouse-bite holes at 0.75 along the board's edge, the nearest 0.68 mm from a via's copper (the tabs in the boards' middle) [given 2026-11-15: tabs, not V-cut] |
+| Panel | 17.2 × 22.8 mm, 2 layers, 1.6 mm, **ENIG** (the pads are contacts): both boards in a 2 mm frame, 1.6 mm milled gaps round them (1.0 before 2026-11-19: JLCPCB's least slot; 1.6–2 advised), each held by a 5 mm tab on either side (JLCPCB's minimum with mouse bites; 2 mm before 2026-11-18, docs/review/contact_pcb.md) with seven ⌀0.5 mouse-bite holes at 0.75 along the board's edge, the nearest 0.68 mm from a via's copper (the tabs in the boards' middle) [given 2026-11-15: tabs, not V-cut] |
 | Each board | 10.0 × 7.0 mm [2026-11-25: 10 × 9 with nine pins] |
 | Grid | 2 × 3: 2.54 mm across (x), 3.0 mm up (z), the rows at ±1.5; the strips are 2.5 wide, so 3.0 leaves them 0.5 apart [2026-11-25: six pins, one per net; was 3 × 3, the 3.3 V doubled and GND tripled, so nine wires ran to the main board] |
 | Pads | ⌀2.2 on both boards (the strip's recommended pad) |
@@ -53,7 +53,7 @@ board, seen from the bass, shows it mirrored.
 | −1.5 | INT | SDA | DET |
 
 [2026-11-26; was 3V3 SDA SCL / GND DET INT] Chosen so that the wires, modelled one by one
-(`../strands.scad`), come from the wire pads (the same grid, z ±1.6) into the bores'
+(`../common/strands.scad`), come from the wire pads (the same grid, z ±1.6) into the bores'
 bundles without crossing on both boards: searched over the assignments with DET next to
 GND for the least overlap of the wires' fans (none on either board; was 3.4 mm³ in
 eleven pairs). The main board's P1–P6 follow (`../main_pcb/design.py`, WIRES).
@@ -65,7 +65,7 @@ eleven pairs). The main board's P1–P6 follow (`../main_pcb/design.py`, WIRES).
   DRC; run `build.sh` and look at the DRC line.
 - **One GND pin** [2026-11-25: there were three]: as the discant comes off, its ground may
   part before its 3.3 V, and the return current then runs through the bus; the 33 R in
-  the bus lines on the main board limit it (`../main_pcb/spec.md`, review/contact_pcb.md
+  the bus lines on the main board limit it (`../main_pcb/spec.md`, docs/review/contact_pcb.md
   MINOR 4). Before, two more GND pins made that less likely.
 - DET closes no later than the other pins: all six pins are alike. The main board turns
   the discant's 3.3 V on 3–7 ms after DET, fully after about 12 ms, which covers the pins'

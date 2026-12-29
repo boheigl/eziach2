@@ -37,7 +37,7 @@ includes. The scripts come from `../hall_pcb/` and from the discant's old main b
 - **Four layers** [chosen]: top, ground plane, signals, bottom. The bottom carries no
   parts, so it routes freely; all four are filled with ground where nothing else runs.
   Tracks 0.127 mm, power 0.4 mm where it fits; vias 0.45 / 0.2.
-- **Routing rules** [2026-11-18/19, review/main_pcb.md]:
+- **Routing rules** [2026-11-18/19, docs/review/main_pcb.md]:
   - **Power width per connection:** a power net's connection runs 0.4 mm, within 0.8 mm
     of its own pads 0.127 (a neck: fine-pitch neighbours leave no room at the pin), and
     0.127 at both ends of a wide path (it may start on a narrow part of its net). Before,
@@ -101,7 +101,7 @@ Sunlord SWPA252012S2R2MT (2.2 µH, Isat 2.07 A), F1 SMD1206P150TF, FB1 Murata BL
 - **Battery protection in the cell** [chosen 2026-11-14]: the pouch cell comes with
   its own protection board (PCM), as cells with leads usually do; the board only adds
   the fuse. This saves the DW01A and its two FETs, for which the board had no room.
-  The cell [checked 2026-11-15: DNK606090 datasheet]: 4000 mAh, 4.2 V at 0.2 C
+  The cell ([DNK606090 datasheet](https://www.dnkpower.com/wp-content/uploads/2023/11/DNK606090-3.7V-4000mAh-Lipo-Battery-Specification.pdf), checked 2026-11-15): 4000 mAh, 4.2 V at 0.2 C
   recommended (0.5 C max), 0–45 °C charging; its PCM trips at 4.275 V, 2.5 V, 3–5 A and
   on a short. A 3-wire variant, with a 10k NTC.
 - **Charger settings** [datasheet: SLUS810]: ISET 1k ≈ 0.89 A charge (0.22 C for
@@ -127,7 +127,7 @@ Sunlord SWPA252012S2R2MT (2.2 µH, Isat 2.07 A), F1 SMD1206P150TF, FB1 Murata BL
     about 5–6 h for a full charge at 0.89 A.
 - **Charge light** [given 2026-11-15: red while charging, green when full, red also when
   the battery runs low]: a side-emitting red/green LED with a common anode on VSYS
-  (LiteOn LTST-S326KGJRKT; height 1.6; pads from datasheet DS22-2000-287 rev. E [checked 2026-11-20, review/main_pcb.md MAJOR 1]: anode at one end, green's cathode C2 in the middle, red's cathode C1 at the marked end; in KiCad's footprint pad 1 C1, pad 2 C2, pad 3 the anode, which `design.py` before had on the middle pad), its lens
+  (LiteOn LTST-S326KGJRKT; height 1.6; pads from datasheet DS22-2000-287 rev. E [checked 2026-11-20, docs/review/main_pcb.md MAJOR 1]: anode at one end, green's cathode C2 in the middle, red's cathode C1 at the marked end; in KiCad's footprint pad 1 C1, pad 2 C2, pad 3 the anode, which `design.py` before had on the middle pad), its lens
   at the board's edge behind the wall's ⌀1.6 hole. About 1.5 mA each [estimated].
   - **Red** through R9 (1k5) into the charger's ~CHG, low while charging; and into Q5
     (DMG1012T), which the ESP32 turns on through IO42 (LOW_BAT, R28 100k down, so it
@@ -141,7 +141,7 @@ Sunlord SWPA252012S2R2MT (2.2 µH, Isat 2.07 A), F1 SMD1206P150TF, FB1 Murata BL
   - [unverified: no current into an unpowered charger's ~CHG from VSYS through red and
     R9; the BQ24074's ~CHG and ~PGOOD sink current for the LED, datasheet]
 - **3.3 V:** TPS63001, PS/SYNC high: fixed frequency, no power-save bursts near the
-  audio. Its power loop as SLVS520C 8.2.2.3 asks [2026-11-18, review/main_pcb.md: the
+  audio. Its power loop as SLVS520C 8.2.2.3 asks [2026-11-18, docs/review/main_pcb.md: the
   output caps were 5 mm off on the far side, the input cap 4.5 mm, L2 through two vias]:
   U5 turned so its power pins face +X, the inductor upright beside L1/L2, the input cap
   C10 at VIN above, the output caps C12/C13 at VOUT below (2 mm), their GND ends at the
@@ -186,7 +186,7 @@ Sunlord SWPA252012S2R2MT (2.2 µH, Isat 2.07 A), F1 SMD1206P150TF, FB1 Murata BL
 
 | | ESP32 | |
 |---|---|---|
-| bus 1, through the contacts | IO13 SDA1, IO14 SCL1, IO21 INT1 | discant's ADCs 10h–15h, the gauges' NAU7802 (2Ah); pull-ups 2k2 to the discant's 3.3 V, so the pins carry nothing apart; 33 R in each line between the contacts (and their ESD array U8) and the module [2026-11-19, review/contact_pcb.md MINOR 4: as the discant comes off, its ground may part first, and the return current then runs through the bus into the module's pins] |
+| bus 1, through the contacts | IO13 SDA1, IO14 SCL1, IO21 INT1 | discant's ADCs 10h–15h, the gauges' NAU7802 (2Ah); pull-ups 2k2 to the discant's 3.3 V, so the pins carry nothing apart; 33 R in each line between the contacts (and their ESD array U8) and the module [2026-11-19, docs/review/contact_pcb.md MINOR 4: as the discant comes off, its ground may part first, and the return current then runs through the bus into the module's pins] |
 | bus 2, in the bass | IO47 SDA2, IO48 SCL2, IO38 INT2 | bass's ADCs 10h–12h, the DAC (18h); pull-ups 2k2 to 3.3 V |
 | I²S | IO9 MCLK, IO10 BCLK, IO11 WCLK, IO12 DOUT | DAC [2026-11-19: in the DAC's pin order on module pins 17–20, so the lines run straight down to it; before IO10–IO13, and DOUT had to cross under the DAC's other pins to pin 21] |
 | charger | IO2 CC1, IO4 CC2 (ADC1), IO5 EN1, IO6 EN2 | what the USB source offers; the charger's input current (§2) |
@@ -210,7 +210,7 @@ only 0.47 over the front wall. In groups along X from the side wall:
 | P7–P11 | 8.7–13.7 | the bass key board's five: 3.3 V, GND, INT, SCL, SDA [2026-11-26: was 3.3 V, GND, SDA, SCL, INT] |
 
 [2026-11-26] The order within the groups is chosen so that the wires, modelled one by one
-(`../strands.scad`), fan into their bundles with the least overlap: searched with the
+(`../common/strands.scad`), fan into their bundles with the least overlap: searched with the
 contact boards' grid (`../contact_pcb`); left 0.45 mm³ in four pairs at P1–P6 (was 1.2 in
 six) and 0.25 at P7–P11 (was 0.79), 0.70 at the key board's plug (pins 1.0 apart, fixed).
 `../bass/elec.scad` (`c_wpad`, `k_wpad`) follows.
@@ -237,7 +237,7 @@ track, D2 to the regulator.
   VINA through 100 Ω); 10 µF in (≥ 4.7 µF), 3 × 22 µF out (15 µF nominal) are within
   its advice. L1 is 2.2 µH as in all the datasheet's examples [chosen 2026-11-15; was
   1.5 µH], 1008, Isat 2 A (peak about 0.82 A at 3.0 V, by Equation 4).
-- **Routing** [2026-11-19, after review/main_pcb.md: no vias in pads, power 0.4 mm per
+- **Routing** [2026-11-19, after docs/review/main_pcb.md: no vias in pads, power 0.4 mm per
   connection, the regulator's new layout, the QFN fan-out; FB1, C19, C21 0.6 further from
   the DAC (SDA2 and SCL2 leave between); I²S on IO9–IO12 in the DAC's pin order (§4)]:
   all nets routed in the first try; KiCad's DRC finds no clearance or edge errors,

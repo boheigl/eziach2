@@ -185,7 +185,7 @@ fine for PETG, too much for PLA; whether the cam's friction holds in play (test 
 
 Every run is loose wire, bundled and lightly twisted, soldered to pads except at the bass
 Hall board's J1 (JST SH, 1.0 mm, 5 pins: INT, 3V3, SDA, SCL, GND). Every wire is modelled on
-its own [given 2026-11-26] (`../strands.scad`): along a run's way the wires lie side by side
+its own [given 2026-11-26] (`../common/strands.scad`): along a run's way the wires lie side by side
 (packed round the way, carried along it without twisting, mitred at the bends), and each
 has its own end at its pad, pin or lug; where they fan out from a row of pads into the
 bundle they may cross, as loose wires do (the model's strands touch there, at most about

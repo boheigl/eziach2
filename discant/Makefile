@@ -20,7 +20,7 @@ BODY_STL := $(addprefix $(B)/,housing.stl cover.stl gauge_link.stl)
 KEY_STL  := $(addprefix $(KEY)/,cap.stl plunger.stl magnet.stl oring.stl stop.stl \
                                 cap_down.stl plunger_down.stl magnet_down.stl oring_down.stl stop_down.stl)
 
-# the wires one colour each, for the 3D views [2026-11-26] (gauge_link.scad, ../strands.scad)
+# the wires one colour each, for the 3D views [2026-11-26] (gauge_link.scad, ../common/strands.scad)
 WIRE_COLS := red black blue yellow green
 WIRE_STL  := $(B)/wires.stl $(foreach c,$(WIRE_COLS),$(B)/wires_$(c).stl)
 
@@ -32,9 +32,9 @@ scad = @mkdir -p $(B)/.deps && echo "  OPENSCAD $@" && \
 
 $(BODY_STL): $(B)/%.stl: %.scad
 	$(call scad,$<)
-$(B)/wires.stl: gauge_link.scad ../strands.scad
+$(B)/wires.stl: gauge_link.scad ../common/strands.scad
 	$(call scad,$<,-D 'part="wires"')
-$(B)/wires_%.stl: gauge_link.scad ../strands.scad
+$(B)/wires_%.stl: gauge_link.scad ../common/strands.scad
 	$(call scad,$<,-D 'part="wires"' -D '$$wire_color="$*"')
 
 # gauge_link.scad imports the gauge's STLs, built in ../strain_gauge/; the outer
@@ -61,18 +61,18 @@ $(KEY_STL): key ;
 key:
 	@$(MAKE) --no-print-directory -C ../switch_hall
 
-# --- 3D view: view3d.html with every part embedded (embed_parts.py), one
+# --- 3D view: view3d.html with every part embedded (../common/embed_parts.py), one
 # file that loads nothing else; NAME=stl as the page reads them
 VIEW_PARTS := BOARD_TRIS=$(B)/board.stl PARTS_TRIS=$(B)/board_parts.stl \
                HOUSING_TRIS=$(B)/housing.stl COVER_TRIS=$(B)/cover.stl LINK_TRIS=$(B)/gauge_link.stl $(foreach c,$(WIRE_COLS),W_$(c)=$(B)/wires_$(c).stl) \
                CAP_TRIS=$(KEY)/cap.stl PLUNGER_TRIS=$(KEY)/plunger.stl MAGNET_TRIS=$(KEY)/magnet.stl \
                ORING_TRIS=$(KEY)/oring.stl STOP_TRIS=$(KEY)/stop.stl
-$(B)/view3d.html: view3d.html embed_parts.py viewer_nav.js $(BODY_STL) $(WIRE_STL) $(B)/board.stl $(B)/board_parts.stl $(KEY_STL) ../hall_pcb/discant/board.scad
+$(B)/view3d.html: view3d.html ../common/embed_parts.py ../common/viewer_nav.js $(BODY_STL) $(WIRE_STL) $(B)/board.stl $(B)/board_parts.stl $(KEY_STL) ../hall_pcb/discant/board.scad
 	@echo "  EMBED    $@"
-	@$(PYTHON) embed_parts.py $< $@ --keys ../hall_pcb/discant/board.scad $(VIEW_PARTS)
+	@$(PYTHON) ../common/embed_parts.py $< $@ --keys ../hall_pcb/discant/board.scad $(VIEW_PARTS)
 
 # --- printing (print.scad, spec.md Printing): the holder's test piece as printed, on the plate
-# (plate.py), and as a sliced Bambu Studio project for the X2D in PETG (../key_proto/bambu.py;
+# (plate.py), and as a sliced Bambu Studio project for the X2D in PETG (../common/bambu.py;
 # needs Bambu Studio: the AppImage or the Flathub app; not part of all)
 $(B)/print_holder_test.stl: print.scad $(B)/housing.stl
 	$(call scad,$<,-D 'part="holder_test"')
@@ -83,13 +83,13 @@ $(B)/print_lever_one.stl: print.scad ../bass/link.scad ../strain_gauge/inner_hol
 	$(call scad,$<,-D 'part="lever_one"')
 $(B)/print_inner_detent.stl: print.scad $(GAUGE_STL) ../build/strain_gauge/inner_holder_detent.stl
 	$(call scad,$<,-D 'part="inner_detent"')
-$(B)/holder_test.3mf: plate.py ../key_proto/plate.py $(B)/print_holder_test.stl $(B)/print_inner_cam.stl $(B)/print_inner_detent.stl $(B)/print_lever_one.stl
+$(B)/holder_test.3mf: plate.py ../common/plate3mf.py $(B)/print_holder_test.stl $(B)/print_inner_cam.stl $(B)/print_inner_detent.stl $(B)/print_lever_one.stl
 	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
-# the AppImage if there is one, else the Flathub app (bambu.py)
+# the AppImage if there is one, else the Flathub app (../common/bambu.py)
 BAMBU ?= $(firstword $(wildcard $(HOME)/Applications/BambuStudio.AppImage $(HOME)/.local/bin/bambu-studio) flatpak)
 bambu: $(B)/holder_test_x2d.3mf
-$(B)/holder_test_x2d.3mf: ../key_proto/bambu.py $(B)/holder_test.3mf
-	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) holder_test
+$(B)/holder_test_x2d.3mf: ../common/bambu.py $(B)/holder_test.3mf
+	@$(PYTHON) ../common/bambu.py $(BAMBU) $(B) holder_test
 
 # --- the test print [2026-12-06] (spec.md Printing), one plate: the keys' tubes with other sizes
 # of the bushing's way in (bush_slip) and its seat (bush_fit) and the screws' holes (fit_test.scad),
@@ -116,15 +116,15 @@ $(SCREW_STL): $(B)/print_%.stl: screw_test.scad
 	$(call scad,$<,-D 'part="$*"')
 TEST_STL := $(B)/print_tubes.stl $(B)/print_screws_h.stl $(B)/print_screws_v.stl $(SCREW_STL)
 test_print: $(B)/test_print.3mf
-$(B)/test_print.3mf: plate.py ../key_proto/plate.py $(TEST_STL)
+$(B)/test_print.3mf: plate.py ../common/plate3mf.py $(TEST_STL)
 	@echo "  PLATE    $@" && $(PYTHON) plate.py $(B)
 test_print_bambu: $(B)/test_print_x2d.3mf
-$(B)/test_print_x2d.3mf: ../key_proto/bambu.py $(B)/test_print.3mf
-	@$(PYTHON) ../key_proto/bambu.py $(BAMBU) $(B) test_print
+$(B)/test_print_x2d.3mf: ../common/bambu.py $(B)/test_print.3mf
+	@$(PYTHON) ../common/bambu.py $(BAMBU) $(B) test_print
 
 # the test print in 3D, as it lies on the plate [2026-12-06] (test_view.py)
 test_view: $(B)/test_view3d.html
-$(B)/test_view3d.html: test_view3d.html test_view.py plate.py embed_parts.py viewer_nav.js $(TEST_STL)
+$(B)/test_view3d.html: test_view3d.html test_view.py plate.py ../common/embed_parts.py ../common/viewer_nav.js $(TEST_STL)
 	@echo "  EMBED    $@" && $(PYTHON) test_view.py $(B) $@
 
 clean:

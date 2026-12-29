@@ -40,7 +40,7 @@
 include <layout.scad>
 include <../main_pcb/board.scad>
 use <link.scad>
-use <../strands.scad>
+use <../common/strands.scad>
 
 pcb_tk  = 1.0;
 brd_y   = [plate_y[1] + 0.47, plate_y[1] + 0.47 + pcb_tk];   // -9.03 .. -8.03
@@ -291,7 +291,7 @@ module bat_wires() {
 }
 function path_len(p) = len(p) < 2 ? 0 : norm(p[1] - p[0]) + path_len([for (i = [1 : len(p) - 1]) p[i]]);
 // --- SINGLE WIRES [given 2026-11-26: every wire of every run modelled on its own, as the
-// loose single wires they are] (../strands.scad): along each run's way above they lie side by
+// loose single wires they are] (../common/strands.scad): along each run's way above they lie side by
 // side, and each has its own end at its pad or pin. The ways and their lengths (the cable
 // list) stay the bundles' above.
 awg30 = 0.55;                           // AWG 30 PTFE, thin wall (../assembly/spec.md, Wiring)

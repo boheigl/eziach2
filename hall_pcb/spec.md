@@ -97,7 +97,7 @@ JLCPCB/LCSC part numbers: `LCSC` in `design.py`, into the schematic and the BOM
   1k5 sinks about 2 mA at 0.4 V, within I²C's 3 mA (R ≥ 1 kΩ). To check: the rise time
   on SCL/SDA with a scope on the assembled instrument (bus 1 with the discant plugged);
   if it stays under 120 ns without them, they can come off. Also at bring-up: the
-  NAU7802's low level [review/hall_pcb.md F5]: its VOL is specified only at 1 mA
+  NAU7802's low level [docs/review/hall_pcb.md F5]: its VOL is specified only at 1 mA
   (≤ 0.2 DVDD, Rev 1.7 §7.2), 1k5 asks it for about 1.9 mA (its own optional 1.6 kΩ
   pull-up suggests it is meant to); above about 0.6 V during its ACK and data bits,
   R12/R13 come off (and the rise time is checked again).
@@ -167,7 +167,7 @@ JLCPCB/LCSC part numbers: `LCSC` in `design.py`, into the schematic and the BOM
 
 - Two layers, 1.6 mm. Tracks 0.2 mm, clearance 0.2 mm; 3.3 V asks for 0.4 mm but the
   router writes a net at one width, and one connection that only fits narrow makes
-  the whole of +3V3 0.2 mm (so it is on both boards, review/hall_pcb.md): about 46 mV
+  the whole of +3V3 0.2 mm (so it is on both boards, docs/review/hall_pcb.md): about 46 mV
   drop at the discant's far end, 14 mV on the bass [computed in the review], harmless
   for the sensors' ratiometric outputs and the ADCs. Vias 0.6 / 0.3. Copper to the
   edge 0.3 mm.
@@ -186,7 +186,7 @@ JLCPCB/LCSC part numbers: `LCSC` in `design.py`, into the schematic and the BOM
   more than the underside, and the underside costs it 1.6; it drops to the pins
   through vias. The lanes form a tree, so the ground plane stays one piece round
   their ends; the bus's 400 kHz and the slow sensor signals do not mind the slot.
-- **No via in a pad** [2026-11-18, review/hall_pcb.md MAJOR]: the router dropped vias
+- **No via in a pad** [2026-11-18, docs/review/hall_pcb.md MAJOR]: the router dropped vias
   into or against SMD pads (182 on the discant, 72 on the bass), where solder runs down
   them. The vias are tented and the pads' mask openings are their copper, so a via's
   drill now keeps 0.15 mm from any SMD pad's copper (`novia` in `route.py`); its ring

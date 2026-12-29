@@ -9,7 +9,7 @@
 // below the board's top face.
 //
 // THUMB BAR [given: on the discant's -y side; unchanged relative to the keys' tops]: its
-// section is ../thumb-bar/profile.scad's thumb_profile(), fitted to the earlier
+// section is thumb_bar.scad's thumb_profile(), fitted to the earlier
 // DiscantCase's bar (0.2 mm rms) with the first row's caps' top at z = 8 and their front
 // edge at y = -7.5: the back upright at y = -13.9 from z = -18.8 up 21.7 (its top 5.1
 // below the caps' top), solid from there back to 0.4 in front of the caps (y = -7.9, as
@@ -33,7 +33,7 @@
 
 include <hall.scad>
 use <../switch_hall/key.scad>
-use <../thumb-bar/profile.scad>   // thumb_profile(): the thumb bar's section
+use <thumb_bar.scad>   // thumb_profile(): the thumb bar's section
 
 /* [As in housing.scad: hall.scad's case dimensions] */
 fit      = case_fit;

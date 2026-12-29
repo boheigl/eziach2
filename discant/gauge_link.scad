@@ -48,7 +48,7 @@
 // housing.scad uses gauge_housing_pads(), gauge_holders() and gauge_housing_cuts().
 
 include <hall.scad>
-use <../strands.scad>
+use <../common/strands.scad>
 
 /* [The gauge frame: local numbers, as before; do not change (../bass/link.scad)] */
 back_y   = 59.3;                 // the pad's back, local
@@ -192,7 +192,7 @@ function contact_pts() = concat([[0, contact_y - contact_t - 0.2, gz]], to_pads(
 // a gauge's three leads (E+, E-, middle): from the plate's middle at the pad, to J2 / J3
 function lead_pts(d) = to_pads(gauge_x + d * gauge_dx, d < 0 ? "J2" : "J3");
 module wire(p, dw) for (i = [0 : len(p) - 2]) hull() { translate(p[i]) sphere(d = dw, $fn = 12); translate(p[i + 1]) sphere(d = dw, $fn = 12); }
-// SINGLE WIRES [given 2026-11-26: every wire modelled on its own] (../strands.scad): along the
+// SINGLE WIRES [given 2026-11-26: every wire modelled on its own] (../common/strands.scad): along the
 // ways above side by side, each with its own end at its pad. AWG 30 PTFE, d 0.55.
 awg30 = 0.55;
 // a wire's end at the board's wire pad X of row r: from under the board up through it

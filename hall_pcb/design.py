@@ -239,7 +239,7 @@ if BOARD == "discant":
     # main board's 2k2: 1k5 together, see spec.md
     for i, (r, v, n) in enumerate([("R11", "10k", "INT"), ("R12", "4k7", "SDA"), ("R13", "4k7", "SCL")]):
         part(r, v, R0402, {"1": n, "2": "+3V3"}, (-2.2 + 1.2 * i, 40.8), rot=90, group="bus")
-    # ESD on the bus [2026-11-19, review/hall_pcb.md MINOR: the contact pads lie open while the
+    # ESD on the bus [2026-11-19, docs/review/hall_pcb.md MINOR: the contact pads lie open while the
     # halves are apart, straight to the ADCs]: SRV05-4 as on the main board, in the middle lane
     # the bus takes from J1 (nearer J1 the wire pads and the NAU7802 leave no room)
     part("U8", "SRV05-4", SOT236, {"1": "SDA", "2": "GND", "3": "SCL", "4": "INT", "5": "+3V3", "6": None},
