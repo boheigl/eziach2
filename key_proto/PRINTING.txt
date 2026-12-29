@@ -37,6 +37,6 @@ WHAT TO EXPECT
   1 board      100 x 34 mm, 1.6 mm thin plate with 5 holes
   1 cover      103 x 37 mm plate with 8 tubes about 13 mm high
   8 caps       15 mm across, 9.5 mm high, printed upside down (flat top on the plate)
-  8 collars    4.4 mm across, 3 mm high, very small - don't lose them
+  8 collars    4.4 mm across, 3.5 mm high, very small - don't lose them
 
 Thank you!

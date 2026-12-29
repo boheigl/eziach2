@@ -34,7 +34,7 @@ Die Tests der Hauptplatine (0–8) gibt es auch grafisch, jeder Messpunkt auf de
 - [ ] Lade-LED D1: liegt sie richtig herum? Die markierte Seite ist C1 (rot)
       (`main_pcb/spec.md` §2, Charge light).
 - [ ] Diskant-Tastenplatine: **U7 (NAU7802)** mit Pin 1 an der Markierung im Bestückungsdruck.
-      Die Drehung wurde vor der Bestellung zweimal korrigiert (`jlc.py`); hier zuerst nachsehen.
+      Die Drehung wurde vor der Bestellung zweimal korrigiert (`common/jlc.py`); hier zuerst nachsehen.
 - [ ] Hall-Sensoren (46 + 18, SOT-23) alle da, keiner verdreht (Pin 1 einheitlich).
 - [ ] Kontaktplatinen ausbrechen und entgraten; die Federstifte der Stiftplatine gehen frei
       und federn zurück.
@@ -198,7 +198,7 @@ TODO 24, `main_pcb/spec.md` §3.
 Die beiden Wägezellen an J2 und J3 der Diskant-Platine (E+, Mitte, E−): gelb ist die Mitte,
 rot und schwarz die Enden der Brücke (`strain_gauge/spec.md` §4a, `guide/steps.md` #3).
 Welches Ende E+ ist, ist egal: Das Vorzeichen stellt später `sign` ein. Vorher je Zelle messen:
-rot–gelb und schwarz–gelb etwa 1 kΩ, schwarz–rot etwa 2 kΩ (TODO 20).
+rot–gelb und schwarz–gelb etwa 1 kΩ, schwarz–rot etwa 2 kΩ (an den gekauften Zellen am 21.11.2026 gemessen).
 
 - [ ] `i2c`: Bus 1 zeigt jetzt auch **2Ah** (Messplatten).
 - [ ] `status`: `gauges up`; `cells` zeigen zwei ruhige Zahlen.
@@ -222,5 +222,5 @@ rot–gelb und schwarz–gelb etwa 1 kΩ, schwarz–rot etwa 2 kΩ (TODO 20).
 ## Danach
 
 Die Ergebnisse (Abweichungen, gemessene Werte) in die Specs und in `TODO.md` eintragen:
-TODO 20, 23 und 24 werden hier erledigt, TODO 21 (Drift) und 26 (Inbetriebnahme am
+TODO 23 und 24 werden hier erledigt, TODO 21 (Drift) und 26 (Inbetriebnahme am
 Instrument) folgen nach dem Einbau. Dann weiter mit `guide/steps.md` (Tasten, Verkabelung).

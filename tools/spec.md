@@ -1,6 +1,6 @@
 # Key assembly tools
 
-Four printed tools for the keys (`../switch_hall/spec.md` §2) [given 2026-12-24; the collar
+Five printed tools for the keys (`../switch_hall/spec.md` §2) [given 2026-12-24; the collar
 pusher 2026-12-26]. They fit
 discant and bass; `tools.scad` takes every size from `../switch_hall/key.scad` and asserts
 the clearances. Tags as in `../switch_hall/spec.md`. **None of them has been printed or
