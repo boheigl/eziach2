@@ -7,7 +7,7 @@ plus 8 key caps and 8 small collars. Everything is PETG.
 
 FILE
 ----
-  plate_x2d.3mf      all parts for one prototype, one plate     about 1 h 30 min, 35 g PETG
+  plate_x2d.3mf      all parts for one prototype, one plate     about 2 h, 34 g PETG
 
 A finished Bambu Studio project: printer, filament and settings are set, the parts
 already lie the right way up and are placed on the plate.
@@ -15,7 +15,7 @@ already lie the right way up and are placed on the plate.
 HOW TO PRINT
 ------------
 1. Open the file in Bambu Studio (File > Open Project, or drag it in).
-2. Check the top left: printer "Bambu Lab X2D 0.4 nozzle", filament "Bambu PETG HF"
+2. Check the top left: printer "Bambu Lab X2D 0.4 nozzle", filament "Bambu PETG Basic"
    (another PETG is fine: pick its profile), plate "Textured PEI Plate".
 3. Press "Slice plate", then "Print plate" (or export to SD card).
    Always slice again before printing: the files were made by Bambu Studio's command

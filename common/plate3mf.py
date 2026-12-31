@@ -1,9 +1,12 @@
 """Writes 3MF files any slicer opens (OrcaSlicer, Bambu Studio, PrusaSlicer) with printed
 parts arranged on the Bambu Lab X2D's plate: one object per part, already lying as printed,
-set on the bed and placed. Used by the plate.py of ../key_proto/, ../discant/ and ../tools/.
+set on the bed and placed. Used by the plate.py of ../key_proto/, ../discant/, ../tools/ and ../print/.
 
     write_3mf(path, layout, build, title)
         layout  [(part, count, [(cx, cy), ...]), ...]; each part from build/print_<part>.stl
+                a fourth value True adds build/print_<part>_support.stl, volumes in the part's
+                place, as a second mesh of the object, <part>_support; bambu.py makes it the
+                object's support enforcer. Another slicer takes it for a solid: set it there
 
 Plate: the X2D's main nozzle prints 256 x 256 (the left part of the plate is the second
 nozzle's too; these plates use only one). Positions are part centres in mm, origin at the
@@ -30,9 +33,9 @@ def read_stl(path):
     return [v[i:i + 3] for i in range(0, len(v), 3)]
 
 
-def mesh_xml(tris):
-    """Vertices (shared, set on the bed and centred in x, y) and triangles."""
-    xs = [p[0] for t in tris for p in t]; ys = [p[1] for t in tris for p in t]; zs = [p[2] for t in tris for p in t]
+def mesh_xml(tris, place=None):
+    """Vertices (shared, set on the bed and centred in x, y; or as the triangles `place`) and triangles."""
+    xs, ys, zs = ([p[i] for t in place or tris for p in t] for i in range(3))
     dx, dy, dz = -(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -min(zs)
     index, verts, faces = {}, [], []
     for t in tris:
@@ -55,11 +58,18 @@ def mesh_xml(tris):
 
 def write_3mf(path, layout, build, title):
     objects, items = [], []
-    for oid, (name, count, centres) in enumerate(layout, start=1):
-        xml, size = mesh_xml(read_stl(os.path.join(build, "print_%s.stl" % name)))
+    for oid, (name, count, centres, *support) in enumerate(layout, start=1):
+        tris = read_stl(os.path.join(build, "print_%s.stl" % name))
+        xml, size = mesh_xml(tris)
         for cx, cy in centres:
             assert size[0] / 2 <= cx <= BED - size[0] / 2 and size[1] / 2 <= cy <= BED - size[1] / 2, \
                 "%s off the plate at (%g, %g)" % (name, cx, cy)
+        if support and support[0]:
+            sup, _ = mesh_xml(read_stl(os.path.join(build, "print_%s_support.stl" % name)), tris)
+            a, b = 1000 + 2 * oid, 1001 + 2 * oid
+            objects.append('<object id="%d" name="%s" type="model">%s</object>' % (a, escape(name), xml))
+            objects.append('<object id="%d" name="%s_support" type="model">%s</object>' % (b, escape(name), sup))
+            xml = '<components><component objectid="%d"/><component objectid="%d"/></components>' % (a, b)
         objects.append('<object id="%d" name="%s" type="model">%s</object>' % (oid, escape(name), xml))
         items += ['<item objectid="%d" transform="1 0 0 0 1 0 0 0 1 %g %g 0"/>' % (oid, cx, cy) for cx, cy in centres]
         print("  %-7s %d x  %.1f x %.1f x %.1f mm" % (name, count, *size))

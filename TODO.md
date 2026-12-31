@@ -16,9 +16,10 @@ firmware and `assembly/bringup.md` cite them.
 17. Detent: root strain (1.6–2.0 %, estimated) and the stored hold (about 30 N,
     estimated); the cam's hold in play (about 55 N, estimated).
 18. Room for the JST cable's splice in the bass's tunnel.
-18a. Standing print of the discant housing: stable at 101 mm on its front edge
-     (`discant/spec.md`, Printing).
-18b. Supports under the thumb bar's lobes when printing the cover (`discant/spec.md` §3.2).
+18a. Standing print of the discant housing: stable at 101 mm on its front edge,
+     a strip 1.6 mm wide with brim and support beside it (`print/spec.md`).
+18b. Support under the discant cover's whole plate (`print/spec.md`): comes off cleanly, and
+     the cover sits flat on the board and rim.
 18c. Bass back cover and earphone jack (`bass/spec.md`, Back cover and Electronics):
      - the cover slides in from −x over its 45° ramp, past pillars and ribs (0 and 0.2
        clear), and hits nothing on the way;

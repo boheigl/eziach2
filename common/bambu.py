@@ -21,7 +21,8 @@ a seam's ridge, outer walls at no more than OUTER_WALL_SPEED, and the objects wi
 tubes and shrouds (TUBE_OBJECTS) at TUBE_LAYER, half the steps of the 0.20 layers. A
 per-object layer height is read only from Bambu Studio's own projects, so those plates are
 sliced twice: once as they come, then again from that project with the objects' layer
-height set in its model_settings.config.
+height set in its model_settings.config. So are plates whose objects have settings of
+their own (OBJECT_SET) or support enforcers (SUPPORT_SET).
 
 The command line leaves the plate's printer_model_id empty (the G-code itself names the
 X2D); pressing "Slice plate" in Bambu Studio before sending fills it, as for any project.
@@ -30,7 +31,7 @@ import glob, json, os, re, subprocess, sys, zipfile
 
 MACHINE  = "Bambu Lab X2D 0.4 nozzle"
 PROCESS  = "0.20mm Standard @BBL X2D"
-FILAMENT = "Bambu PETG HF @BBL X2D 0.4 nozzle"
+FILAMENT = "Bambu PETG Basic @BBL X2D 0.4 nozzle"   # [given 2026-12-31; PETG HF before, an assumption]
 # the spec's settings over the system process [chosen, spec.md]
 PROCESS_SET = {
     "wall_loops": "3",
@@ -48,8 +49,18 @@ PROCESS_SET = {
 }
 OUTER_WALL_SPEED = 80    # mm/s, every extruder variant (the profile's 200 / 500; 50 stays 50)
 # objects (the plate.py files' part names) that carry the keys' tubes and shrouds, and their layer height
-TUBE_OBJECTS = {"cover", "tube", "tubes", "springs"}
+TUBE_OBJECTS = {"cover", "tube", "tubes", "springs", "discant_cover", "bass_cover"}
 TUBE_LAYER = "0.12"
+# objects with settings of their own (../print/): a brim for what stands on a narrow foot
+OBJECT_SET = {
+    "discant_housing": {"brim_type": "outer_only", "brim_width": "8"},
+    "collar_long":     {"brim_type": "outer_only", "brim_width": "3"},
+}
+# objects with support enforcers (plate3mf.py): support there and nowhere else
+SUPPORT_SET = {"enable_support": "1", "support_type": "normal(manual)"}
+# plates printed slower than the process, mm/s at most: the housing stands 101 tall on a narrow edge
+PLATE_SPEED = {"discant_housing": {"outer_wall_speed": 50, "inner_wall_speed": 100, "sparse_infill_speed": 100,
+                                   "internal_solid_infill_speed": 100}}
 
 
 def profiles(root):
@@ -140,26 +151,42 @@ def main(bambu, build, names=("plate", "fit_test")):
 
     for src, dst in ((n + ".3mf", n + "_x2d.3mf") for n in names):
         print("  BAMBU   ", os.path.join(build, dst), flush=True)
+        own = dict(process)
+        for key, top in PLATE_SPEED.get(src[:-4], {}).items():
+            own[key] = ["%g" % min(float(v), top) for v in process[key]]
+        json.dump(own, open(paths["process"], "w"), indent=1)
         slice_(src, dst)
         tmp = dst.replace(".3mf", "_layers.3mf")
-        if set_tube_layer(os.path.join(build, dst), os.path.join(build, tmp)):
+        if set_objects(os.path.join(build, dst), os.path.join(build, tmp)):
             slice_(tmp, dst, settings=False)
             os.remove(os.path.join(build, tmp))
 
 
-def set_tube_layer(project, out):
-    """Copies the project with TUBE_LAYER on its TUBE_OBJECTS; False if it has none."""
+def set_objects(project, out):
+    """Copies the project with its objects' own settings (TUBE_LAYER on TUBE_OBJECTS, OBJECT_SET,
+    the support enforcers); False if no object has any."""
     z = zipfile.ZipFile(project)
     cfg = z.read("Metadata/model_settings.config").decode()
     hit = []
     def obj(m):
         name = re.search(r'<metadata key="name" value="([^"]*)"/>', m.group(0)).group(1)
-        if name not in TUBE_OBJECTS:
-            return m.group(0)
-        hit.append(name)
-        o = re.sub(r'\n\s*<metadata key="layer_height" value="[^"]*"/>', "", m.group(0))
+        own = dict(OBJECT_SET.get(name, {}))
+        if name in TUBE_OBJECTS:
+            own["layer_height"] = TUBE_LAYER
+        o = m.group(0)
+        parts = re.findall(r'<part id="[^"]*" subtype="[^"]*"', o)
+        if len(parts) > 1:                        # the second mesh: the enforcers (plate3mf.py)
+            assert len(parts) == 2, name
+            own.update(SUPPORT_SET)
+            o = o.replace(parts[1], parts[1].replace("normal_part", "support_enforcer"))
+        if not own:
+            return o
+        hit.append("%s (%s)" % (name, ", ".join("%s %s" % kv for kv in own.items())))
+        for key in own:
+            o = re.sub(r'\n\s*<metadata key="%s" value="[^"]*"/>' % key, "", o)
         return re.sub(r'(<metadata key="name" value="[^"]*"/>)',
-                      r'\1\n    <metadata key="layer_height" value="%s"/>' % TUBE_LAYER, o, count=1)
+                      lambda n: n.group(1) + "".join('\n    <metadata key="%s" value="%s"/>' % kv for kv in own.items()),
+                      o, count=1)
     cfg = re.sub(r"<object id=.*?</object>", obj, cfg, flags=re.S)
     if not hit:
         return False
@@ -169,7 +196,7 @@ def set_tube_layer(project, out):
                 w.writestr(i, cfg)
             elif not i.filename.startswith("Metadata/plate_1.gcode"):   # sliced again
                 w.writestr(i, z.read(i.filename))
-    print("            %s at %s mm layers" % (", ".join(sorted(set(hit))), TUBE_LAYER), flush=True)
+    print("            " + ", ".join(sorted(set(hit))), flush=True)
     return True
 
 

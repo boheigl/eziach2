@@ -345,7 +345,8 @@ keys: `../BOM.md`.
   between the holders to release); stored, a detent holds (`../assembly/spec.md`,
   Latches) [2026-11-25: the cam replaces the spring lock and its rod]. Printed with the bass standing on its hand face [given 2026-11-15], so the
   holders stand on their bridges as `../strain_gauge` recommends. [unverified: the
-  holder's fits, printed as part of the large case]
+  holder's fits, printed as part of the large case] [2026-12-31: the playing position's two stand
+  12 mm out from the wall, 29 mm over the bed, so their bridges print on support, `../print/spec.md`]
 - **Contacts** [chosen 2026-11-15]: the pin half of `../contact_pcb/` (two strips of
   three spring pins, one per net [2026-11-25: three strips, nine pins]) in a pocket of a
   block on the mount between the inner holders, against the discant's pad board; the

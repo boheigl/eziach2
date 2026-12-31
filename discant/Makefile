@@ -81,6 +81,9 @@ $(B)/print_inner_cam.stl: print.scad $(GAUGE_STL)
 	$(call scad,$<,-D 'part="inner_cam"')
 $(B)/print_lever_one.stl: print.scad ../bass/link.scad ../strain_gauge/inner_holder.scad
 	$(call scad,$<,-D 'part="lever_one"')
+# the bass's lever, for both holders (../print/)
+$(B)/print_lever.stl: print.scad ../bass/link.scad ../strain_gauge/inner_holder.scad
+	$(call scad,$<,-D 'part="lever"')
 $(B)/print_inner_detent.stl: print.scad $(GAUGE_STL) ../build/strain_gauge/inner_holder_detent.stl
 	$(call scad,$<,-D 'part="inner_detent"')
 $(B)/holder_test.3mf: plate.py ../common/plate3mf.py $(B)/print_holder_test.stl $(B)/print_inner_cam.stl $(B)/print_inner_detent.stl $(B)/print_lever_one.stl

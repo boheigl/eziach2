@@ -36,6 +36,7 @@ halves together and packing away (1 min). Click the preview for the full video.
 | [`firmware/`](firmware/spec.md) | the ESP32-S3's firmware (ESP-IDF): Hall keys, load cells, the tuning table from the first eziach, TinySoundFont on the recorded Steirische to the earphone jack, USB-MIDI |
 | [`contact_pcb/`](contact_pcb/spec.md) | spring-pin contacts that join power and I²C as the halves slide together |
 | [`key_proto/`](key_proto/spec.md) | a test print: 2 rows of 4 keys on a board stand-in in the discant's tray, with the plate for a Bambu Lab X2D |
+| [`print/`](print/spec.md) | the real instrument's parts on six plates for the Bambu Lab X2D, with their supports |
 | [`tools/`](tools/spec.md) | printed tools for the keys' assembly: bushing pusher and anvil, collar pusher, magnet tray, rod jig |
 | [`common/`](common/) | shared by several projects: the wires (`strands.scad`), the 3D views' page builder and navigation, the 3MF plate writer and the Bambu Studio slicing, the JLCPCB packages (`jlc.py`) |
 | [`docs/review/`](docs/review/README.md) | the boards' review of 2026-11-18 before the order, and what was fixed |
@@ -50,6 +51,7 @@ make -C bass            # the bass and its 3D view
 make -C assembly        # both halves together, build/assembly/view3d.html, and the
                         # illustrated assembly guide build/assembly/guide.html (assembly/guide/)
 make -C key_proto       # the 8-key test print, build/key_proto/plate.3mf
+make -C print -j6 bambu  # the real instrument's print plates, sliced, build/print/
 make -C firmware/test   # the firmware's host tests (the firmware itself: idf.py build in firmware/)
 make -C switch_hall video   # the key video (about half an hour)
 make -C assembly promo      # the promo video (about an hour)

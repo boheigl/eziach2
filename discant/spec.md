@@ -169,8 +169,8 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
   ends at their front face. Fit [given 2026-11-21; 0 before]: 0.3 to the tray's front face
   and the shelf's front and ends (`tb_gap`, the case's fit), 0.1 over the shelf (`tb_gap_s`):
   the cover sits on the rim and the bosses, pressed hard the bar comes down onto the shelf.
-- Printing: the bar makes the cover's front heavier; the lobes overhang when the cover
-  prints top down [unverified: supports needed].
+- Printing: the bar makes the cover's front heavier; its foot stands
+  4.5 mm below the plate's underside, so the plate prints on support (Printing).
 
 ## 4. Open points
 
@@ -191,14 +191,15 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
    until the lever snaps down firmly and the plate sits without play; it should not pull
    off by hand. Into the detent's: the tongues click in; it lets go to a firm pull (about
    15 N for one holder with its two [estimated]). Print with `make bambu` again.
-2. **Thumb bar lobes:** supports when printing the cover (§3.2) [unverified].
+2. **Support under the cover's plate** (Printing): whether it comes off cleanly [unverified].
 3. **Standing print's stability** (below) [unverified]: 101 mm tall on a narrow edge.
 
 ## Printing [given 2026-11-20: standing, on a 256 × 256 bed (Bambu Lab X2D, PETG)]
 
 - **Housing: standing on its front edge, the outer holders up, diagonal on the bed.**
-  271 × 100 × 27 mm, too long for the bed lying straight; standing it takes 271 × 11 mm,
-  about 200 mm along the diagonal, 101 mm high.
+  262.5 × 100 × 16 mm, too long for the bed lying straight; standing it takes
+  about 190 mm along the diagonal, 101 mm high. Only a strip 1.6 mm wide touches the bed; the
+  shelf (2.5 up) and the gauge pad (69 up) need support [found 2026-12-31] (`../print/spec.md`).
   - Why [computed from `housing.stl`]: lying flat, the holders stand 2.5 mm below the
     tray's bottom, so the whole bottom (about 17 500 mm² of overhang) would print on
     supports, and the plate's fit (0.15 mm a face) would lie in the layer height with the
@@ -216,8 +217,9 @@ z −19 (the old foot below, which held the old cover, left out): 0.2 mm rms, 0.
     outer walls in the top third, and a few break-off ribs at the sides, added in the
     slicer.
 - **Cover: flat, underside down, diagonal** (271 × 73 × 29 mm, about 214 mm along the
-  diagonal): the plate on the bed, the tubes up, leaning 10.6°; supports only under the
-  thumb bar's lobes if needed (point 2). [2026-12-06: "top down" before, which meant this]
+  diagonal): the tubes up, leaning 10.6°. It stands on the thumb bar's foot, the plate
+  4.5 mm over the bed: support under the whole plate, none in the tubes [found 2026-12-31;
+  "the plate on the bed" before] (`../print/spec.md`). [2026-12-06: "top down" before, which meant this]
   **Smooth tubes and shrouds** [2026-12-13: the spring scraped audibly along the shroud's
   layer ridges]: in the slicer a height-range modifier at 0.12 mm layers from the plate's
   top up over the tubes (the rest at 0.2), scarf seam on the outer walls, outer walls at
